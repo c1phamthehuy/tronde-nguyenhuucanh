@@ -205,9 +205,9 @@
                     </button>
                 </nav>
 
-                <button type="button" onclick="openApiKeyModal()" title="Cấu hình Gemini API Key (lưu trình duyệt để chạy độc lập trên GitHub Pages)" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold transition-all">
+                <button type="button" id="header-apikey-btn" onclick="openApiKeyModal()" title="Cấu hình Gemini API Key (lưu trình duyệt để chạy độc lập trên GitHub Pages)" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-bold transition-all cursor-pointer">
                     <i data-lucide="key-round" class="w-4 h-4 text-amber-300"></i>
-                    <span class="hidden md:inline">Cấu hình API Key AI</span>
+                    <span id="header-apikey-label">Chưa có API Key - Bấm để nhập</span>
                 </button>
             </div>
         </div>
@@ -342,8 +342,8 @@
                                 <div class="font-extrabold">3. Toán Lớp 9 / THCS (90 phút - KH 9373)</div>
                                 <div class="text-[11px] opacity-80 mt-0.5">70% TNKQ (12 câu 4LC, 2 Đ/S, 4 TLN) + 30% TL (4 bài)</div>
                             </button>
-                            <button type="button" onclick="applyPreset('thcs-khtn')" class="text-left text-xs p-2.5 rounded-xl bg-white hover:bg-[#0f4c5c] hover:text-white text-[#0f4c5c] border border-cyan-800/20 font-semibold transition-all shadow-2xs">
-                                <div class="font-extrabold">4. KHTN / Tin học / LS&ĐL THCS (45-60 phút)</div>
+                            <button type="button" onclick="applyPreset('thcs-van-anh')" class="text-left text-xs p-2.5 rounded-xl bg-white hover:bg-[#0f4c5c] hover:text-white text-[#0f4c5c] border border-cyan-800/20 font-semibold transition-all shadow-2xs">
+                                <div class="font-extrabold">4. Ngữ văn / Tiếng Anh THCS (60-90 phút)</div>
                                 <div class="text-[11px] opacity-80 mt-0.5">Chuẩn Biết 40% – Hiểu 30% – Vận dụng 30% (Làm tròn 0,1)</div>
                             </button>
                         </div>
@@ -360,12 +360,18 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
                         <span class="text-xs text-slate-500">
                             <i data-lucide="shield-check" class="w-3.5 h-3.5 inline mr-1 text-[#0f4c5c]"></i>
-                            AI tự gắn điểm từng câu (tổng 10,0đ), mức độ M1/M2/M3 và chuyển ngay sang Kiểm duyệt.
+                            Tự gắn điểm từng câu (tổng 10,0đ), mức độ M1/M2/M3 và chuyển ngay sang Kiểm duyệt.
                         </span>
-                        <button type="button" id="btn-ai-create" onclick="createExamWithAI()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0f4c5c] to-[#16697a] hover:from-[#09323d] hover:to-[#0f4c5c] text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
-                            <span>Tạo đề bằng AI & Kiểm duyệt ngay</span>
-                        </button>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="generateBuiltInStandardExam()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                                <i data-lucide="file-check" class="w-4 h-4 text-amber-600"></i>
+                                <span>Tạo đề mẫu chuẩn (Không cần API Key)</span>
+                            </button>
+                            <button type="button" id="btn-ai-create" onclick="createExamWithAI()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#0f4c5c] to-[#16697a] hover:from-[#09323d] hover:to-[#0f4c5c] text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                                <span>Tạo đề bằng AI (Gemini)</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Loading AI -->
@@ -898,27 +904,46 @@
     <div id="print-area" class="hidden"></div>
 
     <!-- MODAL CẤU HÌNH GEMINI API KEY -->
-    <div id="apikey-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+    <div id="apikey-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 border-t-4 border-[#0f4c5c]">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h3 class="text-sm sm:text-base font-extrabold text-[#0f4c5c] flex items-center gap-2">
                     <i data-lucide="key-round" class="w-5 h-5 text-amber-600"></i>
-                    <span>Cấu hình Gemini API Key</span>
+                    <span>Cấu hình Gemini API Key (Chạy trực tuyến)</span>
                 </h3>
-                <button onclick="closeApiKeyModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+                <button type="button" onclick="closeApiKeyModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-                Khi chạy độc lập trên <strong>GitHub Pages</strong>, thầy/cô nhập khóa <strong>Google Gemini API Key</strong> miễn phí tại đây (lưu cục bộ trên trình duyệt) để kích hoạt <em>Tạo đề AI</em> và <em>Kiểm duyệt chuyên môn AI</em>.
-            </p>
-            <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Gemini API Key:</label>
-                <input type="password" id="custom-gemini-key-input" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono focus:border-[#0f4c5c] focus:outline-none">
+            <div class="bg-tealbrand-soft/80 border border-cyan-800/15 rounded-xl p-3.5 text-xs text-slate-700 space-y-1.5">
+                <p>Để dùng tính năng <strong>Tạo đề AI</strong> và <strong>Kiểm duyệt chuyên môn AI</strong> trên GitHub Pages, thầy/cô dán khóa <strong>Google Gemini API Key</strong> miễn phí vào ô dưới đây (khóa được lưu an toàn ngay trên trình duyệt của thầy/cô).</p>
+                <p>
+                    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-extrabold text-[#0f4c5c] underline hover:text-amber-700">
+                        <span>→ Bấm vào đây để lấy Gemini API Key miễn phí tại Google AI Studio</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </p>
             </div>
-            <div class="flex justify-end gap-2 pt-2">
-                <button type="button" onclick="clearCustomApiKey()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50">Xóa khóa</button>
-                <button type="button" onclick="saveCustomApiKey()" class="px-5 py-2 rounded-xl bg-[#0f4c5c] text-white text-xs font-bold">Lưu cấu hình</button>
+            <div>
+                <label for="custom-gemini-key-input" class="block text-xs font-bold text-slate-700 mb-1">Dán Gemini API Key của thầy/cô:</label>
+                <div class="flex gap-2">
+                    <input type="password" id="custom-gemini-key-input" placeholder="AIzaSy..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm font-mono focus:border-[#0f4c5c] focus:outline-none">
+                    <button type="button" onclick="toggleApiKeyVisibility()" id="btn-toggle-key-vis" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700">
+                        Hiện
+                    </button>
+                </div>
+            </div>
+            <div id="apikey-test-result" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="clearCustomApiKey()" class="px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50">Xóa khóa</button>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-test-apikey" onclick="testGeminiApiKeyConnection()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold">
+                        Kiểm tra kết nối
+                    </button>
+                    <button type="button" onclick="saveCustomApiKey()" class="px-5 py-2 rounded-xl bg-[#0f4c5c] hover:bg-[#09323d] text-white text-xs font-bold shadow-sm">
+                        Lưu cấu hình
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -998,6 +1023,7 @@
 
         window.onload = function() {
             lucide.createIcons();
+            updateApiKeyHeaderStatus();
             loadSchoolProfile();
             loadDefaultCleanExam();
             runLayer1RuleEngine(false);
@@ -1006,7 +1032,21 @@
 
         function getEffectiveApiKey() {
             if (apiKey && apiKey.trim() !== "") return apiKey.trim();
-            try { return localStorage.getItem('nhc_gemini_api_key') || ""; } catch (e) { return ""; }
+            try { return (localStorage.getItem('nhc_gemini_api_key') || "").trim(); } catch (e) { return ""; }
+        }
+
+        function updateApiKeyHeaderStatus() {
+            const btn = document.getElementById('header-apikey-btn');
+            const label = document.getElementById('header-apikey-label');
+            if (!btn || !label) return;
+            const hasKey = getEffectiveApiKey().length > 10;
+            if (hasKey) {
+                btn.className = "flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-100 text-xs font-bold transition-all cursor-pointer";
+                label.textContent = "Đã cấu hình API Key ✓";
+            } else {
+                btn.className = "flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-xs font-bold transition-all cursor-pointer";
+                label.textContent = "Chưa có API Key - Bấm để nhập";
+            }
         }
 
         // =========================================================================
@@ -1029,7 +1069,7 @@
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
-            }, 4200);
+            }, 4500);
         }
 
         function switchTab(tabNum) {
@@ -1078,19 +1118,86 @@
 
         function openApiKeyModal() {
             const m = document.getElementById('apikey-modal');
-            document.getElementById('custom-gemini-key-input').value = getEffectiveApiKey();
-            m.classList.remove('hidden'); m.classList.add('flex');
+            const input = document.getElementById('custom-gemini-key-input');
+            const statusBox = document.getElementById('apikey-test-result');
+            input.value = getEffectiveApiKey();
+            input.type = 'password';
+            document.getElementById('btn-toggle-key-vis').textContent = 'Hiện';
+            statusBox.classList.add('hidden');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            lucide.createIcons();
+            setTimeout(() => input.focus(), 50);
         }
         function closeApiKeyModal() {
             const m = document.getElementById('apikey-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function toggleApiKeyVisibility() {
+            const input = document.getElementById('custom-gemini-key-input');
+            const btn = document.getElementById('btn-toggle-key-vis');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'Ẩn';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'Hiện';
+            }
+        }
+        async function testGeminiApiKeyConnection() {
+            const val = document.getElementById('custom-gemini-key-input').value.trim();
+            const statusBox = document.getElementById('apikey-test-result');
+            const btn = document.getElementById('btn-test-apikey');
+            if (!val) {
+                statusBox.className = "rounded-xl p-3 text-xs font-semibold bg-amber-50 border border-amber-300 text-amber-900";
+                statusBox.textContent = "Vui lòng dán Gemini API Key vào ô phía trên trước khi kiểm tra.";
+                statusBox.classList.remove('hidden');
+                return;
+            }
+            btn.disabled = true;
+            btn.textContent = "Đang kiểm tra...";
+            statusBox.className = "rounded-xl p-3 text-xs font-semibold bg-slate-100 border border-slate-300 text-slate-700";
+            statusBox.textContent = "Đang kết nối tới máy chủ Google Gemini...";
+            statusBox.classList.remove('hidden');
+
+            try {
+                await callGeminiWithFallback({
+                    contents: [{ parts: [{ text: "Trả lời ngắn gọn 2 từ: Xin chào" }] }]
+                }, val);
+                statusBox.className = "rounded-xl p-3 text-xs font-bold bg-emerald-50 border border-emerald-300 text-emerald-800";
+                statusBox.textContent = "✓ Kết nối thành công! API Key hoạt động tốt. Bấm 'Lưu cấu hình' để hoàn tất.";
+            } catch (err) {
+                statusBox.className = "rounded-xl p-3 text-xs font-semibold bg-rose-50 border border-rose-300 text-rose-800";
+                statusBox.textContent = `✕ Kết nối thất bại: ${err.message}. Thầy/cô kiểm tra lại chuỗi API Key hoặc tạo key mới tại Google AI Studio.`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Kiểm tra kết nối";
+            }
         }
         function saveCustomApiKey() {
             const val = document.getElementById('custom-gemini-key-input').value.trim();
-            try { localStorage.setItem('nhc_gemini_api_key', val); showToast("Đã lưu Gemini API Key!", "success"); closeApiKeyModal(); } catch (e) {}
+            try {
+                if (val) {
+                    localStorage.setItem('nhc_gemini_api_key', val);
+                    updateApiKeyHeaderStatus();
+                    showToast("Đã lưu Gemini API Key thành công!", "success");
+                    closeApiKeyModal();
+                } else {
+                    showToast("Vui lòng nhập chuỗi API Key hợp lệ!", "warning");
+                }
+            } catch (e) {
+                showToast("Trình duyệt đang chặn lưu localStorage.", "error");
+            }
         }
         function clearCustomApiKey() {
-            try { localStorage.removeItem('nhc_gemini_api_key'); document.getElementById('custom-gemini-key-input').value = ''; showToast("Đã xóa API Key.", "info"); } catch (e) {}
+            try {
+                localStorage.removeItem('nhc_gemini_api_key');
+                document.getElementById('custom-gemini-key-input').value = '';
+                document.getElementById('apikey-test-result').classList.add('hidden');
+                updateApiKeyHeaderStatus();
+                showToast("Đã xóa API Key khỏi trình duyệt.", "info");
+            } catch (e) {}
         }
 
         function openSafetyModal(actionFn, count) {
@@ -1316,28 +1423,232 @@
                 document.getElementById('ai-subject').value = 'Toán';
                 document.getElementById('ai-num-exams').value = 4;
                 promptEl.value = "Soạn đề kiểm tra cuối học kỳ I môn Toán lớp 9 theo Kế hoạch 9373/KH-SGDĐT và CV 7991 (SGK Kết nối tri thức với cuộc sống), thời gian 90 phút. Tổng 10,0 điểm: 70% TNKQ (7,0đ) gồm 12 câu trắc nghiệm 4 lựa chọn (3,0đ - mỗi câu 0,25đ), 2 câu Đúng/Sai (2,0đ - mỗi câu 1,0đ), 4 câu trả lời ngắn (2,0đ - mỗi câu 0,5đ); và 30% Tự luận (3,0đ) gồm 3 bài toán (mỗi bài 1,0đ) về Hệ phương trình bậc nhất hai ẩn, Căn bậc hai và Hệ thức lượng trong tam giác vuông. Đảm bảo tỷ lệ Biết 40% - Hiểu 30% - Vận dụng 30%.";
-            } else if (key === 'thcs-khtn') {
+            } else if (key === 'thcs-van-anh') {
                 document.getElementById('ai-grade').value = 'Lớp 8|THCS';
-                document.getElementById('ai-subject').value = 'Khoa học tự nhiên';
+                document.getElementById('ai-subject').value = 'Tiếng Anh';
                 document.getElementById('ai-num-exams').value = 4;
-                promptEl.value = "Soạn đề kiểm tra cuối học kỳ I môn Khoa học tự nhiên lớp 8 theo Kế hoạch 9373 và CV 7991 (SGK Kết nối tri thức với cuộc sống), thời gian 60 phút, tổng 10,0 điểm. Gồm: Phần I - 8 câu trắc nghiệm 4 lựa chọn (4,0đ, mỗi câu 0,5đ); Phần II - 2 câu Đúng/Sai (2,0đ, mỗi câu 1,0đ); Phần III - 2 câu trả lời ngắn (1,0đ, mỗi câu 0,5đ); Phần IV - 2 câu tự luận (3,0đ, mỗi câu 1,5đ) về Phản ứng hóa học, Khối lượng riêng và Áp suất. Đảm bảo tỷ lệ Biết 40% - Hiểu 30% - Vận dụng 30%.";
+                promptEl.value = "Soạn đề kiểm tra cuối học kỳ I môn Tiếng Anh lớp 8 theo Kế hoạch 9373 và CV 7991 (SGK Kết nối tri thức với cuộc sống - Global Success), thời gian 60 phút, tổng 10,0 điểm. Gồm: Phần I - 12 câu trắc nghiệm 4 lựa chọn (6,0đ, mỗi câu 0,5đ) về Ngữ âm, Từ vựng, Ngữ pháp và Đọc hiểu; Phần II - 2 câu Đúng/Sai (2,0đ, mỗi câu 1,0đ); Phần IV - 2 câu viết lại câu tự luận (2,0đ, mỗi câu 1,0đ). Đảm bảo tỷ lệ Biết 40% - Hiểu 30% - Vận dụng 30%.";
             }
             onGradeOrSubjectChanged();
             syncNumExams(document.getElementById('ai-num-exams').value);
-            showToast("Đã nạp Preset chuẩn KH 9373 & 107! Bấm 'Tạo đề bằng AI' để biên soạn.", "info");
+            showToast("Đã nạp Preset chuẩn KH 9373 & 107! Bấm 'Tạo đề bằng AI' hoặc 'Tạo đề mẫu chuẩn'.", "info");
+        }
+
+        function generateBuiltInStandardExam() {
+            const [gradeName, level] = document.getElementById('ai-grade').value.split('|');
+            const subject = document.getElementById('ai-subject').value;
+            let rawTemplate = "";
+
+            if (level === 'TH' && subject === 'Tiếng Việt') {
+                rawTemplate = `PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN
+Câu 1 [M1] (1đ): Đọc đoạn văn sau: "Buổi sớm trên cù lao Mỹ Hòa Hưng, sương mai còn đọng trên những tàu lá xoài xanh mướt. Dòng sông Hậu hiền hòa trôi, mang theo phù sa bồi đắp cho những vườn cây trĩu quả." Đoạn văn miêu tả cảnh đẹp ở đâu?
+*A. Cù lao Mỹ Hòa Hưng bên dòng sông Hậu
+B. Vùng núi cao phía Bắc
+C. Bãi biển miền Trung
+D. Thành phố công nghiệp hiện đại
+
+Câu 2 [M1] (1đ): Trong đoạn văn trên, sự vật nào được miêu tả với đặc điểm "hiền hòa trôi"?
+A. Tàu lá xoài
+*B. Dòng sông Hậu
+C. Sương mai
+D. Vườn cây
+
+Câu 3 [M1] (1đ): Từ nào dưới đây đồng nghĩa với từ "hiền hòa"?
+*A. Hiền dịu
+B. Dữ dội
+C. Ồn ào
+D. Vội vã
+
+Câu 4 [M1] (1đ): Dòng nào chỉ gồm các từ láy?
+A. Xanh mướt, phù sa
+*B. Hiền hòa, long lanh
+C. Sông Hậu, vườn cây
+D. Buổi sớm, lá xoài
+
+Câu 5 [M2] (1đ): Dấu phẩy trong câu "Buổi sớm trên cù lao Mỹ Hòa Hưng, sương mai còn đọng trên những tàu lá xoài xanh mướt." có tác dụng gì?
+*A. Ngăn cách trạng ngữ chỉ thời gian, nơi chốn với chủ ngữ và vị ngữ
+B. Ngăn cách các bộ phận cùng giữ chức vụ trong câu
+C. Ngăn cách các vế trong câu ghép
+D. Đánh dấu lời nói trực tiếp của nhân vật
+
+Câu 6 [M2] (1đ): Nội dung chính của đoạn văn trên là gì?
+A. Kể về công việc thu hoạch xoài của người dân
+*B. Ca ngợi vẻ đẹp thanh bình, trù phú của quê hương Mỹ Hòa Hưng buổi sớm mai
+C. Giới thiệu các loài cá trên sông Hậu
+D. Hướng dẫn cách chăm sóc vườn cây ăn quả
+
+PHẦN IV. TỰ LUẬN
+Câu 7 [M2] (2đ): Tìm cặp quan hệ từ thích hợp điền vào chỗ trống trong câu sau và cho biết chúng biểu thị quan hệ gì: "...... trời mưa to ...... đường đến trường vẫn sạch sẽ, khô ráo."
+Hướng dẫn chấm: Điền đúng cặp quan hệ từ "Tuy ... nhưng ..." (1đ); Nêu đúng quan hệ tương phản (1đ).
+
+Câu 8 [M3] (2đ): Viết một đoạn văn ngắn (khoảng 4 - 5 câu) tả cảnh buổi sáng ở quê hương em, trong đó có sử dụng biện pháp nhân hóa.
+Hướng dẫn chấm: Viết đúng hình thức đoạn văn tả cảnh buổi sáng, diễn đạt mạch lạc (1đ); Sử dụng đúng và sinh động biện pháp nhân hóa (1đ).`;
+            } else if (level === 'TH') {
+                rawTemplate = `PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN
+Câu 1 [M1] (1đ): Chữ số 7 trong số thập phân 24,75 có giá trị là:
+A. 7 đơn vị
+*B. 7 phần mười
+C. 7 phần trăm
+D. 7 chục
+
+Câu 2 [M1] (1đ): Số thập phân gồm "năm mươi bốn đơn vị, chín phần trăm" được viết là:
+*A. 54,09
+B. 54,9
+C. 54,009
+D. 5,49
+
+Câu 3 [M1] (1đ): Phân số thập phân 35/100 viết dưới dạng số thập phân là:
+A. 3,5
+*B. 0,35
+C. 0,035
+D. 35,0
+
+Câu 4 [M1] (1đ): Trong các số thập phân sau, số lớn nhất là:
+A. 14,89
+B. 14,9
+*C. 14,95
+D. 14,59
+
+Câu 5 [M2] (1đ): Kết quả của phép tính 28,45 + 11,55 là:
+A. 39
+*B. 40
+C. 40,1
+D. 39,9
+
+Câu 6 [M2] (1đ): Một hình tam giác có độ dài đáy 12 cm và chiều cao 5 cm. Diện tích của hình tam giác đó là:
+A. 60 cm²
+*B. 30 cm²
+C. 17 cm²
+D. 34 cm²
+
+PHẦN IV. TỰ LUẬN
+Câu 7 [M2] (2đ): Đặt tính rồi tính: a) 64,35 + 27,65   b) 14,5 × 6
+Hướng dẫn chấm: a) 64,35 + 27,65 = 92 (1đ); b) 14,5 × 6 = 87 (1đ).
+
+Câu 8 [M3] (2đ): Một thửa ruộng hình chữ nhật có chiều dài 30 m, chiều rộng bằng 2/3 chiều dài. Người ta dành 30% diện tích thửa ruộng để trồng hoa. Tính diện tích phần đất trồng hoa.
+Hướng dẫn chấm: Chiều rộng thửa ruộng: 30 × 2 : 3 = 20 m (0,5đ); Diện tích thửa ruộng: 30 × 20 = 600 m² (0,5đ); Diện tích đất trồng hoa: 600 × 30 : 100 = 180 m² (1đ).`;
+            } else {
+                rawTemplate = `PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN
+Câu 1 [M1] (0.5đ): Điều kiện xác định của biểu thức √(x - 3) là:
+A. x > 3
+*B. x ≥ 3
+C. x < 3
+D. x ≤ 3
+
+Câu 2 [M1] (0.5đ): Phương trình nào sau đây là phương trình bậc nhất hai ẩn?
+*A. 2x - y = 5
+B. x² + y = 3
+C. 0x + 0y = 4
+D. xy + x = 1
+
+Câu 3 [M1] (0.5đ): Giá trị của √81 bằng:
+A. -9
+*B. 9
+C. 81
+D. ±9
+
+Câu 4 [M1] (0.5đ): Trong tam giác vuông có góc nhọn α, tỉ số giữa cạnh đối và cạnh huyền được gọi là:
+*A. sin α
+B. cos α
+C. tan α
+D. cot α
+
+Câu 5 [M2] (0.5đ): Nghiệm của hệ phương trình { x + y = 5; x - y = 1 } là:
+A. (2; 3)
+*B. (3; 2)
+C. (4; 1)
+D. (1; 4)
+
+Câu 6 [M2] (0.5đ): Rút gọn biểu thức √(18) + √(8) ta được kết quả là:
+A. √26
+*B. 5√2
+C. 6√2
+D. 13√2
+
+Câu 7 [M2] (0.5đ): Cho tam giác ABC vuông tại A có AB = 6 cm, AC = 8 cm. Độ dài cạnh huyền BC bằng:
+A. 14 cm
+*B. 10 cm
+C. 12 cm
+D. 48 cm
+
+Câu 8 [M3] (0.5đ): Giá trị nhỏ nhất của biểu thức P = √(x - 2) + 5 với x ≥ 2 là:
+A. 2
+*B. 5
+C. 7
+D. 0
+
+PHẦN II. TRẮC NGHIỆM ĐÚNG SAI
+Câu 9 [M1] (1.0đ): Cho phương trình bậc nhất hai ẩn 3x + y = 6. Xét tính đúng sai của các khẳng định sau:
+*a) Cặp số (1; 3) là một nghiệm của phương trình.
+b) Cặp số (2; 1) là một nghiệm của phương trình.
+*c) Đồ thị của phương trình là một đường thẳng cắt trục tung tại điểm có tung độ bằng 6.
+d) Phương trình có duy nhất một nghiệm.
+
+Câu 10 [M2] (1.0đ): Cho tam giác MNP vuông tại M có đường cao MH. Xét tính đúng sai của các khẳng định sau:
+*a) sin N = MP / NP.
+*b) tan P = MN / MP.
+c) MN² + MP² = MH².
+d) cos N = MP / NP.
+
+PHẦN III. TRẢ LỜI NGẮN
+Câu 11 [M2] (0.5đ): Tính giá trị của biểu thức A = √(25) + √(16) - √(9).
+Đáp án: 6
+
+Câu 12 [M3] (0.5đ): Một chiếc thang dài 5 m tựa vào tường sao cho chân thang cách chân tường 3 m. Hỏi đầu thang chạm tường ở độ cao bao nhiêu mét?
+Đáp án: 4
+
+PHẦN IV. TỰ LUẬN
+Câu 13 [M2] (1.5đ): Giải hệ phương trình sau: { 2x + y = 7; 3x - y = 3 }.
+Hướng dẫn chấm: Cộng từng vế hai phương trình được 5x = 10 ⇔ x = 2 (0,75đ); Thay x = 2 tìm được y = 3. Vậy nghiệm của hệ là (2; 3) (0,75đ).
+
+Câu 14 [M3] (1.5đ): Hai tổ sản xuất cùng may một lô khẩu trang y tế trong 4 ngày thì xong. Nếu tổ I làm riêng trong 2 ngày và tổ II làm riêng trong 3 ngày thì hoàn thành được 7/12 lô hàng. Hỏi mỗi tổ làm riêng thì trong bao lâu hoàn thành lô hàng?
+Hướng dẫn chấm: Lập hệ phương trình 1/x + 1/y = 1/4 và 2/x + 3/y = 7/12 (0,75đ); Giải hệ tìm được x = 6 ngày, y = 12 ngày (0,75đ).`;
+            }
+
+            document.getElementById('raw-exam-input').value = rawTemplate;
+            parseInputTextAndAudit(true);
+            showToast(`Đã tạo đề mẫu chuẩn ${gradeName} - Môn ${subject} (Đạt 10,0đ chuẩn quy chế)!`, "success");
+        }
+
+        async function callGeminiWithFallback(payload, keyToUse) {
+            const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+            let lastError = null;
+
+            for (const modelName of models) {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(keyToUse)}`;
+                try {
+                    const res = await fetchWithRetry(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }, 2);
+                    const data = await res.json();
+                    if (data.error) throw new Error(data.error.message || `Lỗi từ model ${modelName}`);
+                    return data;
+                } catch (err) {
+                    lastError = err;
+                }
+            }
+            throw lastError || new Error("Không thể kết nối tới Gemini API.");
         }
 
         async function createExamWithAI() {
-            const promptText = document.getElementById('ai-prompt-text').value.trim();
-            if (!promptText) {
-                showToast("Vui lòng chọn 1 Preset hoặc nhập yêu cầu chi tiết trước khi tạo đề!", "warning");
+            const key = getEffectiveApiKey();
+            if (!key) {
+                showToast("Thầy/cô chưa nhập Gemini API Key! Vui lòng dán API Key (hoặc bấm nút 'Tạo đề mẫu chuẩn' bên cạnh).", "warning");
+                openApiKeyModal();
                 return;
             }
 
-            const key = getEffectiveApiKey();
+            let promptText = document.getElementById('ai-prompt-text').value.trim();
             const [gradeName, level] = document.getElementById('ai-grade').value.split('|');
             const subject = document.getElementById('ai-subject').value;
             const textbook = document.getElementById('ai-textbook').value || "Kết nối tri thức với cuộc sống";
+
+            if (!promptText) {
+                promptText = `Soạn đề kiểm tra định kỳ môn ${subject} ${gradeName} theo bộ sách "${textbook}", đầy đủ các mức độ nhận thức và đáp án chi tiết.`;
+                document.getElementById('ai-prompt-text').value = promptText;
+            }
 
             const btn = document.getElementById('btn-ai-create');
             const loader = document.getElementById('ai-create-loading');
@@ -1351,7 +1662,7 @@
             const systemPrompt = `Bạn là chuyên gia khảo thí của Trường TH và THCS Nguyễn Hữu Cảnh (xã Mỹ Hòa Hưng, An Giang).
 Biên soạn đề kiểm tra định kỳ theo bộ sách "${textbook}".
 ${levelRule}
-Trả về JSON là mảng các câu hỏi:
+Trả về JSON thuần túy là mảng các câu hỏi:
 - part: 1 (TN 4LC: options 4 mục, correctIndex 0..3), 2 (Đúng/Sai: subItems 4 mục gồm text và isTrue), 3 (Trả lời ngắn: shortAnswer), 4 (Tự luận: essayGuide).
 - level: "M1" (Nhận biết), "M2" (Thông hiểu), "M3" (Vận dụng).
 - points: số điểm của câu (tổng tất cả câu phải bằng 10.0).
@@ -1393,17 +1704,11 @@ Trả về JSON là mảng các câu hỏi:
                 }
             };
 
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`;
-
             try {
-                const res = await fetchWithRetry(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                const textJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (!textJson) throw new Error("Phản hồi AI không hợp lệ.");
+                const data = await callGeminiWithFallback(payload, key);
+                let textJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                textJson = textJson.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+                if (!textJson) throw new Error("Phản hồi AI trống.");
 
                 const items = JSON.parse(textJson);
                 questionBank = items.map((it, idx) => ({
@@ -1429,19 +1734,26 @@ Trả về JSON là mảng các câu hỏi:
                 switchTab(2);
             } catch (err) {
                 console.error(err);
-                showToast("Không gọi được Gemini API (hãy kiểm tra nút 'Cấu hình API Key AI' nếu đang chạy trên GitHub Pages).", "error");
+                showToast(`Lỗi khi gọi Gemini AI: ${err.message}. Thầy/cô kiểm tra lại API Key hoặc dùng nút 'Tạo đề mẫu chuẩn'.`, "error");
             } finally {
                 btn.disabled = false; btn.classList.remove('opacity-60');
                 loader.classList.add('hidden');
             }
         }
 
-        async function fetchWithRetry(url, options, retries = 3) {
+        async function fetchWithRetry(url, options, retries = 2) {
             let wait = 1000;
             for (let i = 0; i <= retries; i++) {
                 const r = await fetch(url, options);
                 if (r.ok) return r;
-                if (i === retries) throw new Error(`HTTP ${r.status}`);
+                let errMsg = `HTTP ${r.status}`;
+                try {
+                    const errBody = await r.json();
+                    if (errBody?.error?.message) errMsg = errBody.error.message;
+                } catch (e) {}
+                if (r.status === 400 || r.status === 403 || i === retries) {
+                    throw new Error(errMsg);
+                }
                 await new Promise(resolve => setTimeout(resolve, wait));
                 wait *= 2;
             }
@@ -1947,6 +2259,12 @@ Hướng dẫn chấm: (10 + 6) x 4 : 2 = 32 cm².`;
             if (questionBank.length === 0) { showToast("Chưa có câu hỏi để AI kiểm duyệt!", "warning"); return; }
 
             const key = getEffectiveApiKey();
+            if (!key) {
+                showToast("Thầy/cô chưa nhập Gemini API Key! Vui lòng cấu hình API Key để bật Kiểm duyệt chuyên môn AI.", "warning");
+                openApiKeyModal();
+                return;
+            }
+
             const grade = document.getElementById('ai-grade').value.split('|')[0];
             const subject = document.getElementById('ai-subject').value;
             const textbook = document.getElementById('ai-textbook').value || "Kết nối tri thức với cuộc sống";
@@ -1992,16 +2310,10 @@ Chỉ trả về các câu thực sự có vấn đề. Nếu đề hoàn toàn 
                 }
             };
 
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`;
-
             try {
-                const res = await fetchWithRetry(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                const data = await callGeminiWithFallback(payload, key);
+                let rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                rawJson = rawJson.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
                 if (!rawJson) throw new Error("Không nhận được phản hồi AI.");
 
                 const aiItems = JSON.parse(rawJson);
@@ -2034,7 +2346,7 @@ Chỉ trả về các câu thực sự có vấn đề. Nếu đề hoàn toàn 
                 showToast(mappedAI.length === 0 ? "AI xác nhận chuyên môn & sư phạm hoàn toàn chuẩn!" : `AI phát hiện ${mappedAI.length} điểm chuyên môn cần lưu ý.`, mappedAI.length === 0 ? "success" : "warning");
             } catch (err) {
                 console.error(err);
-                showToast("Không thể gọi AI kiểm duyệt (hãy kiểm tra nút 'Cấu hình API Key AI').", "error");
+                showToast(`Lỗi kiểm duyệt AI: ${err.message}`, "error");
             } finally {
                 btn.disabled = false; btn.classList.remove('opacity-60');
                 loader.classList.add('hidden');
