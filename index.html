@@ -165,55 +165,27 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 0 !important;
-                @top-left { content: none; }
-                @top-center { content: none; }
-                @top-right { content: none; }
-                @bottom-left { content: none; }
-                @bottom-center { content: none; }
-                @bottom-right { content: none; }
+                margin: 1.5cm 1.5cm 1.5cm 2.2cm;
             }
-            html, body {
+            body {
                 background: #ffffff !important;
                 margin: 0 !important;
                 padding: 0 !important;
             }
-            .no-print { display: none !important; }
-            #print-area {
+            #app-root, .modal-backdrop, .toast-container {
+                display: none !important;
+            }
+            #print-root {
                 display: block !important;
                 width: 100% !important;
             }
-            table.print-frame-table {
-                width: 100% !important;
-                border-collapse: collapse !important;
-                border: none !important;
-            }
-            table.print-frame-table thead { display: table-header-group; }
-            table.print-frame-table tfoot { display: table-footer-group; }
-            table.print-frame-table thead td.print-margin-top {
-                height: 1.5cm !important;
-                border: none !important;
-                padding: 0 !important;
-            }
-            table.print-frame-table tfoot td.print-margin-bottom {
-                height: 1.5cm !important;
-                border: none !important;
-                padding: 0 !important;
-            }
-            table.print-frame-table tbody td.print-content-cell {
-                padding: 0 1.5cm 0 2.2cm !important;
-                border: none !important;
-                vertical-align: top;
-            }
-            #print-area .a4-paper {
+            #print-root .a4-paper {
                 width: 100% !important;
                 min-height: auto !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 box-shadow: none !important;
-                page-break-after: always;
             }
-            #print-area .a4-paper:last-child { page-break-after: auto; }
         }
     </style>
 </head>
@@ -1373,30 +1345,17 @@
         };
 
         window.onload = function() {
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
             loadSchoolProfile();
+            updateApiKeyHeaderStatus();
             loadDefaultCleanExam();
             runLayer1RuleEngine(false);
+            generateShuffledExams(false); // Tự động sinh mã đề ngay khi khởi động
             updateRightSidebar();
         };
 
-        // Tự động xóa tiêu đề trang web khi mở hộp thoại In/PDF để tránh trình duyệt chèn vào đầu trang
-        let _savedDocTitle = document.title;
-        window.addEventListener('beforeprint', () => {
-            _savedDocTitle = document.title;
-            document.title = '\u200B';
-        });
-        window.addEventListener('afterprint', () => {
-            document.title = _savedDocTitle;
-        });
-
-        function wrapContentInPrintFrame(innerHtml) {
-            return `
-                <table class="print-frame-table">
-                    <thead><tr><td class="print-margin-top"></td></tr></thead>
-                    <tfoot><tr><td class="print-margin-bottom"></td></tr></tfoot>
-                    <tbody><tr><td class="print-content-cell">${innerHtml}</td></tr></tbody>
-                </table>`;
+        function getEffectiveApiKey() {
+            try { return (localStorage.getItem('nhc_gemini_api_key') || '').trim(); } catch (e) { return ''; }
         }
 
         function updateApiKeyHeaderStatus() {
@@ -2904,9 +2863,14 @@ Hướng dẫn chấm: (10 + 6) x 4 : 2 = 32 cm².`;
             m.classList.add('hidden'); m.classList.remove('flex');
         }
         function printAppraisalPDF() {
-            document.getElementById('print-area').innerHTML = wrapContentInPrintFrame(buildAppraisalHtml());
-            window.print();
-        }
+            try {
+                const printRoot = document.getElementById('print-root');
+                printRoot.innerHTML = `<div class="print-exam-page">${buildAppraisalHtml()}</div>`;
+                setTimeout(() => window.print(), 180);
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi in Phiếu thẩm định PDF: ' + err.message, 'error');
+            }
         }
 
         function buildAppraisalDocxBytes() {
@@ -3306,11 +3270,18 @@ Hướng dẫn chấm: (10 + 6) x 4 : 2 = 32 cm².`;
 
         // ===== XUẤT PDF (CHUẨN A4 QUA #print-root) =====
         function printAllExamsPDF() {
-            if (generatedExams.length === 0) performShuffle(false);
-            const allPagesHtml = generatedExams.map(ex => buildExamPageHtml(ex, false)).join('') + buildMasterAnswerKeyHtml();
-            document.getElementById('print-area').innerHTML = wrapContentInPrintFrame(allPagesHtml);
-            window.print();
-        }
+            try {
+                ensureGeneratedExams();
+                const printRoot = document.getElementById('print-root');
+                const pagesHtml = generatedExams
+                    .map(ex => `<div class="print-exam-page">${buildExamPageHtml(ex, false)}</div>`)
+                    .join('') + `<div class="print-exam-page">${buildMasterAnswerKeyHtml()}</div>`;
+                printRoot.innerHTML = pagesHtml;
+                setTimeout(() => window.print(), 180);
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi xuất PDF: ' + err.message, 'error');
+            }
         }
 
         function printCurrentExamPDF() {
