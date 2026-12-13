@@ -377,7 +377,9 @@
                                     <option value="Toán" selected>Toán</option>
                                     <option value="Tiếng Việt">Tiếng Việt</option>
                                     <option value="Ngữ văn">Ngữ văn</option>
-                                    <option value="Lịch sử và Địa lí">Lịch sử và Địa lí</option>
+                                    <option value="Lịch sử và Địa lí">Lịch sử và Địa lí (Tách riêng Sử – Địa)</option>
+                                    <option value="Lịch sử">Lịch sử (Môn độc lập THCS - 52 tiết)</option>
+                                    <option value="Địa lí">Địa lí (Môn độc lập THCS - 52 tiết)</option>
                                     <option value="Khoa học">Khoa học</option>
                                     <option value="Khoa học tự nhiên">Khoa học tự nhiên</option>
                                     <option value="Tin học và Công nghệ">Tin học và Công nghệ</option>
@@ -431,7 +433,7 @@
                                 <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
                                 <span>Preset cấu trúc chuẩn Kế hoạch 9373 &amp; 107 (Bấm 1 chạm để tự điền + nạp đề &amp; Ma trận mẫu):</span>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
                                 <button type="button" onclick="applyPreset('TOAN5')" class="text-left p-2.5 rounded-xl bg-white hover:bg-tealbrand-soft border border-slate-200 hover:border-[#0f4c5c]/40 transition-all">
                                     <div class="text-xs font-extrabold text-[#0f4c5c]">1. Toán Lớp 5 (TT 27)</div>
                                     <div class="text-[11px] text-slate-500 mt-0.5">35 phút • 6 TN (6đ) + 2 TL (4đ) • 40-40-20</div>
@@ -440,13 +442,21 @@
                                     <div class="text-xs font-extrabold text-[#0f4c5c]">2. Tiếng Việt Lớp 5</div>
                                     <div class="text-[11px] text-slate-500 mt-0.5">35 phút • Đọc hiểu + LT&amp;C • 40-40-20</div>
                                 </button>
+                                <button type="button" onclick="applyPreset('LSDL5')" class="text-left p-2.5 rounded-xl bg-white hover:bg-amber-50 border border-amber-200/90 hover:border-amber-500/60 transition-all">
+                                    <div class="text-xs font-extrabold text-amber-800">3. Lịch sử &amp; Địa lí Lớp 5 (TT 27)</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">35 phút • Tách riêng Sử (5đ) – Địa (5đ)</div>
+                                </button>
                                 <button type="button" onclick="applyPreset('TOAN9')" class="text-left p-2.5 rounded-xl bg-white hover:bg-tealbrand-soft border border-slate-200 hover:border-[#0f4c5c]/40 transition-all">
-                                    <div class="text-xs font-extrabold text-indigo-800">3. Toán Lớp 9 (CV 7991)</div>
+                                    <div class="text-xs font-extrabold text-indigo-800">4. Toán Lớp 9 (CV 7991)</div>
                                     <div class="text-[11px] text-slate-500 mt-0.5">90 phút • 4 dạng thức • 40-30-30</div>
                                 </button>
                                 <button type="button" onclick="applyPreset('KHTN8')" class="text-left p-2.5 rounded-xl bg-white hover:bg-tealbrand-soft border border-slate-200 hover:border-[#0f4c5c]/40 transition-all">
-                                    <div class="text-xs font-extrabold text-indigo-800">4. KHTN Lớp 8 (CV 7991)</div>
+                                    <div class="text-xs font-extrabold text-indigo-800">5. KHTN Lớp 8 (CV 7991)</div>
                                     <div class="text-[11px] text-slate-500 mt-0.5">60 phút • 4 dạng thức • 40-30-30</div>
+                                </button>
+                                <button type="button" onclick="applyPreset('LSDL9')" class="text-left p-2.5 rounded-xl bg-white hover:bg-amber-50 border border-amber-200/90 hover:border-amber-500/60 transition-all">
+                                    <div class="text-xs font-extrabold text-amber-800">6. Lịch sử &amp; Địa lí Lớp 9 (CV 7991)</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">60 phút • Tách riêng Sử (5đ) – Địa (5đ)</div>
                                 </button>
                             </div>
                         </div>
@@ -817,6 +827,20 @@
                             <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/70">
                                 <span class="text-slate-600">Phần IV (TL):</span>
                                 <strong id="sb-p4" class="text-slate-900">2</strong>
+                            </div>
+                        </div>
+                        <!-- Thống kê tách riêng 2 phân môn (chỉ hiện với môn Lịch sử và Địa lí) -->
+                        <div id="sb-hisgeo-box" class="hidden rounded-xl bg-amber-50/80 border border-amber-200 p-2 space-y-1">
+                            <div class="text-[10px] font-extrabold text-amber-900 uppercase tracking-wide">Tách riêng 2 phân môn (Không xen kẽ)</div>
+                            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                                <div class="bg-white rounded-lg px-2 py-1 border border-amber-200/70 flex items-center justify-between">
+                                    <span class="font-bold text-amber-800">Lịch sử:</span>
+                                    <strong id="sb-his-info" class="text-slate-900">0c (0đ)</strong>
+                                </div>
+                                <div class="bg-white rounded-lg px-2 py-1 border border-teal-200/70 flex items-center justify-between">
+                                    <span class="font-bold text-[#0f4c5c]">Địa lí:</span>
+                                    <strong id="sb-geo-info" class="text-slate-900">0c (0đ)</strong>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1270,6 +1294,34 @@
             return document.getElementById('cfg-box-style')?.value === 'THCS' ? 'THCS' : 'TH';
         }
 
+        function isHistoryGeographySubject() {
+            const subj = (document.getElementById('ai-subject')?.value || '').trim();
+            const sc = (document.getElementById('cfg-subject-class')?.value || '').toUpperCase();
+            if (subj === 'Lịch sử và Địa lí') return true;
+            if (/LỊCH\s*SỬ\s*(?:VÀ|&|-)\s*ĐỊA\s*L[ÍÝ]/i.test(sc)) return true;
+            return false;
+        }
+
+        function detectSubDiscipline(q) {
+            if (q && (q.subDiscipline === 'HISTORY' || q.subDiscipline === 'GEOGRAPHY')) {
+                return q.subDiscipline;
+            }
+            const text = `${q?.topic || ''} ${q?.unit || ''} ${q?.requirement || ''} ${q?.question || ''}`;
+            const hisRegex = /lịch sử|văn lang|âu lạc|phù nam|óc eo|nhà rồng|chiến tranh|cách mạng|điện biên phủ|khởi nghĩa|tôn đức thắng|hồ chí minh|nguyễn tất thành|triều đại|phong kiến|quốc gia đầu tiên|thế k[ỉỷ]|di tích|truyền thống|nhà nước văn lang|bác hồ|kháng chiến|độc lập|1945|1954|1911|1975/gi;
+            const geoRegex = /địa l[íý]|địa hình|đồng bằng|sông ngòi|sông cửu long|sông hậu|sông tiền|biển|quần đảo|hoàng sa|trường sa|khí hậu|dân cư|dân tộc|mật độ dân số|nông nghiệp|lâm nghiệp|thủy sản|công nghiệp|giao thông|vị trí địa|lãnh thổ|châu á|đông nam á|biến đổi khí hậu|xâm nhập mặn|phù sa|đồi núi|thiên nhiên|tài nguyên|vùng kinh tế/gi;
+            const hisMatches = (text.match(hisRegex) || []).length;
+            const geoMatches = (text.match(geoRegex) || []).length;
+            if (geoMatches > hisMatches) return 'GEOGRAPHY';
+            return 'HISTORY';
+        }
+
+        function ensureQuestionSubDisciplines() {
+            if (!isHistoryGeographySubject()) return;
+            questionBank.forEach(q => {
+                q.subDiscipline = detectSubDiscipline(q);
+            });
+        }
+
         function getSchoolMeta() {
             return {
                 org: (document.getElementById('cfg-org')?.value || defaultProfile.org).trim(),
@@ -1325,6 +1377,10 @@
                     subjSel.value = opt.value;
                     break;
                 }
+            }
+            // Ưu tiên khớp chính xác "Lịch sử và Địa lí" trước "Lịch sử" hoặc "Địa lí"
+            if (/LỊCH\s*SỬ\s*(?:VÀ|&|-)\s*ĐỊA\s*L[ÍÝ]/i.test(sc)) {
+                subjSel.value = 'Lịch sử và Địa lí';
             }
             updateLevelRuleBadge();
         }
@@ -1383,8 +1439,12 @@
         }
 
         function onHeaderInputChanged() {
+            ensureQuestionSubDisciplines();
+            markExamsDirty();
             updateRightSidebar();
             if (!document.getElementById('step-panel-3').classList.contains('hidden')) {
+                ensureGeneratedExams();
+                renderPreviewTabsBar();
                 renderA4Preview();
             }
         }
@@ -1554,6 +1614,7 @@
                 part,
                 level: lvl,
                 points: pts,
+                subDiscipline: extra.subDiscipline || '',
                 topic,
                 unit,
                 requirement: req,
@@ -1568,16 +1629,20 @@
             });
 
             if (level === 'TH') {
-                if (subject === 'Lịch sử và Địa lí') {
+                if (subject === 'Lịch sử và Địa lí' || subject === 'Lịch sử' || subject === 'Địa lí') {
+                    // Chuẩn TT 27 Tiểu học: 10 điểm nguyên = Phân môn Lịch sử (5đ: 3 TN + 1 TL) & Phân môn Địa lí (5đ: 3 TN + 1 TL)
+                    // Tỉ lệ nhận thức: M1 = 4đ (40%), M2 = 4đ (40%), M3 = 2đ (20%)
                     return [
-                        makeQ(0, 1, 'M1', 1, 'Đất nước và con người Việt Nam', 'Vị trí địa lí và lãnh thổ Việt Nam', 'Xác định được vị trí địa lí của Việt Nam trên bản đồ khu vực Đông Nam Á.', 'Việt Nam nằm ở khu vực nào của châu Á?', { options: ['Đông Nam Á', 'Tây Nam Á', 'Bắc Á', 'Trung Á'], correctIndexes: [0] }),
-                        makeQ(1, 1, 'M1', 1, 'Đất nước và con người Việt Nam', 'Thiên nhiên Việt Nam', 'Nhận biết được đặc điểm chính về địa hình, khí hậu hoặc sông ngòi Việt Nam.', 'Phần lớn diện tích phần đất liền nước ta là dạng địa hình nào?', { options: ['Đồi núi', 'Đồng bằng', 'Sa mạc', 'Cao nguyên băng'], correctIndexes: [0] }),
-                        makeQ(2, 1, 'M1', 1, 'Những quốc gia đầu tiên trên lãnh thổ Việt Nam', 'Nước Văn Lang, Âu Lạc', 'Biết tên kinh đô và người đứng đầu nhà nước Văn Lang.', 'Kinh đô của nhà nước Văn Lang đóng tại địa phương nào ngày nay?', { options: ['Phú Thọ', 'Hà Nội', 'Thanh Hóa', 'An Giang'], correctIndexes: [0] }),
-                        makeQ(3, 1, 'M1', 1, 'Đất nước và con người Việt Nam', 'Các dân tộc Việt Nam', 'Biết nước Việt Nam có 54 dân tộc anh em chung sống đoàn kết.', 'Nước Việt Nam có bao nhiêu dân tộc anh em cùng chung sống?', { options: ['54 dân tộc', '45 dân tộc', '63 dân tộc', '36 dân tộc'], correctIndexes: [0] }),
-                        makeQ(4, 1, 'M2', 1, 'Những quốc gia đầu tiên trên lãnh thổ Việt Nam', 'Vương quốc Phù Nam', 'Hiểu nét tiêu biểu về nền văn hóa Óc Eo gắn với vùng đất Nam Bộ (An Giang).', 'Di chỉ khảo cổ văn hóa Óc Eo tiêu biểu của Vương quốc Phù Nam thuộc tỉnh nào hiện nay?', { options: ['An Giang', 'Quảng Ninh', 'Lào Cai', 'Nghệ An'], correctIndexes: [0] }),
-                        makeQ(5, 1, 'M2', 1, 'Đất nước và con người Việt Nam', 'Biển, đảo Việt Nam', 'Hiểu vai trò và chủ quyền hai quần đảo Hoàng Sa, Trường Sa.', 'Hai quần đảo lớn thuộc chủ quyền thiêng liêng của Việt Nam ở Biển Đông là:', { options: ['Hoàng Sa và Trường Sa', 'Phú Quốc và Côn Đảo', 'Cát Bà và Lý Sơn', 'Thổ Chu và Phú Quý'], correctIndexes: [0] }),
-                        makeQ(6, 4, 'M2', 2, 'Đất nước và con người Việt Nam', 'Thiên nhiên và đời sống con người', 'Trình bày được vai trò của sông ngòi đối với đời sống và sản xuất của nhân dân Đồng bằng sông Cửu Long.', 'Nêu hai vai trò quan trọng của hệ thống sông Cửu Long đối với đời sống và sản xuất của người dân tỉnh An Giang.', { essayGuide: 'Bồi đắp phù sa màu mỡ cho nông nghiệp (1đ); cung cấp nguồn nước ngọt, thủy sản và thuận lợi cho giao thông đường thủy (1đ).' }),
-                        makeQ(7, 4, 'M3', 2, 'Xây dựng và bảo vệ đất nước', 'Trách nhiệm công dân nhỏ tuổi', 'Vận dụng hiểu biết để đề xuất việc làm cụ thể góp phần bảo vệ môi trường tự nhiên và di tích lịch sử ở địa phương.', 'Là học sinh Trường TH và THCS Nguyễn Hữu Cảnh (xã Mỹ Hòa Hưng), em hãy nêu 2 việc làm thiết thực để giữ gìn cảnh quan thiên nhiên và phát huy truyền thống quê hương.', { essayGuide: 'Nêu đúng 2 việc làm cụ thể, phù hợp lứa tuổi: không xả rác xuống sông Hậu, trồng chăm sóc cây xanh (1đ); tìm hiểu, giữ gìn vệ sinh và giới thiệu di tích lịch sử quê hương (1đ).' })
+                        // ===== A. PHÂN MÔN LỊCH SỬ (5 điểm) =====
+                        makeQ(0, 1, 'M1', 1, 'Những quốc gia đầu tiên trên lãnh thổ Việt Nam', 'Nước Văn Lang, Âu Lạc', 'Biết tên kinh đô và người đứng đầu nhà nước Văn Lang.', 'Kinh đô của nhà nước Văn Lang đóng tại địa phương nào ngày nay?', { subDiscipline: 'HISTORY', options: ['Phú Thọ', 'Hà Nội', 'Thanh Hóa', 'An Giang'], correctIndexes: [0] }),
+                        makeQ(1, 1, 'M1', 1, 'Những quốc gia đầu tiên trên lãnh thổ Việt Nam', 'Vương quốc Phù Nam', 'Nhận biết nét tiêu biểu về nền văn hóa Óc Eo gắn với vùng đất Nam Bộ (An Giang).', 'Di chỉ khảo cổ văn hóa Óc Eo tiêu biểu của Vương quốc Phù Nam thuộc tỉnh nào hiện nay?', { subDiscipline: 'HISTORY', options: ['An Giang', 'Quảng Ninh', 'Lào Cai', 'Nghệ An'], correctIndexes: [0] }),
+                        makeQ(2, 1, 'M2', 1, 'Xây dựng và bảo vệ đất nước', 'Truyền thống lịch sử quê hương An Giang', 'Hiểu biết về thân thế và quê hương của Chủ tịch Tôn Đức Thắng tại xã Mỹ Hòa Hưng.', 'Chủ tịch Tôn Đức Thắng – người chiến sĩ cộng sản kiên trung, sinh ra tại xã nào của tỉnh An Giang?', { subDiscipline: 'HISTORY', options: ['Xã Mỹ Hòa Hưng', 'Xã Tri Tôn', 'Xã Vĩnh Xương', 'Xã Thoại Sơn'], correctIndexes: [0] }),
+                        makeQ(3, 4, 'M3', 2, 'Xây dựng và bảo vệ đất nước', 'Giữ gìn di tích và phát huy truyền thống', 'Vận dụng hiểu biết để đề xuất việc làm cụ thể góp phần giữ gìn di tích lịch sử và truyền thống quê hương.', 'Là học sinh Trường TH và THCS Nguyễn Hữu Cảnh (xã Mỹ Hòa Hưng), em hãy nêu 2 việc làm thiết thực để tìm hiểu, giữ gìn di tích lịch sử và phát huy truyền thống tốt đẹp của quê hương.', { subDiscipline: 'HISTORY', essayGuide: 'Nêu đúng 2 việc làm cụ thể, phù hợp lứa tuổi: chăm ngoan học giỏi, tìm hiểu lịch sử địa phương và Khu lưu niệm Chủ tịch Tôn Đức Thắng (1đ); giữ gìn vệ sinh, bảo vệ cảnh quan và giới thiệu di tích lịch sử quê hương (1đ).' }),
+                        // ===== B. PHÂN MÔN ĐỊA LÍ (5 điểm) =====
+                        makeQ(4, 1, 'M1', 1, 'Đất nước và con người Việt Nam', 'Vị trí địa lí và lãnh thổ Việt Nam', 'Xác định được vị trí địa lí của Việt Nam trên bản đồ khu vực Đông Nam Á.', 'Việt Nam nằm ở khu vực nào của châu Á?', { subDiscipline: 'GEOGRAPHY', options: ['Đông Nam Á', 'Tây Nam Á', 'Bắc Á', 'Trung Á'], correctIndexes: [0] }),
+                        makeQ(5, 1, 'M1', 1, 'Đất nước và con người Việt Nam', 'Thiên nhiên Việt Nam', 'Nhận biết được đặc điểm chính về địa hình phần đất liền Việt Nam.', 'Phần lớn diện tích phần đất liền nước ta là dạng địa hình nào?', { subDiscipline: 'GEOGRAPHY', options: ['Đồi núi', 'Đồng bằng', 'Sa mạc', 'Cao nguyên băng'], correctIndexes: [0] }),
+                        makeQ(6, 1, 'M2', 1, 'Đất nước và con người Việt Nam', 'Biển, đảo Việt Nam', 'Hiểu vai trò và chủ quyền hai quần đảo Hoàng Sa, Trường Sa ở Biển Đông.', 'Hai quần đảo lớn thuộc chủ quyền thiêng liêng của Việt Nam ở Biển Đông là:', { subDiscipline: 'GEOGRAPHY', options: ['Hoàng Sa và Trường Sa', 'Phú Quốc và Côn Đảo', 'Cát Bà và Lý Sơn', 'Thổ Chu và Phú Quý'], correctIndexes: [0] }),
+                        makeQ(7, 4, 'M2', 2, 'Đất nước và con người Việt Nam', 'Sông ngòi và đời sống con người', 'Trình bày được vai trò của sông ngòi đối với đời sống và sản xuất của nhân dân Đồng bằng sông Cửu Long.', 'Nêu hai vai trò quan trọng của hệ thống sông Cửu Long đối với đời sống và sản xuất của người dân tỉnh An Giang.', { subDiscipline: 'GEOGRAPHY', essayGuide: 'Bồi đắp phù sa màu mỡ cho nông nghiệp (1đ); cung cấp nguồn nước ngọt, thủy sản và thuận lợi cho giao thông đường thủy (1đ).' })
                     ];
                 }
                 if (subject === 'Tiếng Việt' || subject === 'Ngữ văn') {
@@ -1685,19 +1750,57 @@
                 ];
             }
             if (subject === 'Lịch sử và Địa lí') {
+                // Chuẩn CV 7991 THCS: 10,0 điểm = Phân môn Lịch sử (5,0đ - 6 câu) & Phân môn Địa lí (5,0đ - 6 câu)
+                // Tỉ lệ nhận thức: Biết 4,0đ (40%) – Hiểu 3,0đ (30%) – Vận dụng 3,0đ (30%)
                 return [
-                    makeQ(0, 1, 'M1', 0.5, 'Lịch sử Việt Nam cận - hiện đại', 'Phong trào yêu nước đầu thế kỉ XX', 'Nhận biết sự kiện tiêu biểu trong phong trào giải phóng dân tộc.', 'Ngày 5/6/1911, Nguyễn Tất Thành đã ra đi tìm đường cứu nước từ địa điểm nào?', { options: ['Bến cảng Nhà Rồng (Sài Gòn)', 'Cảng Hải Phòng', 'Cảng Đà Nẵng', 'Bến Ninh Kiều'], correctIndexes: [0] }),
-                    makeQ(1, 1, 'M1', 0.5, 'Lịch sử thế giới hiện đại', 'Chiến tranh thế giới thứ hai', 'Nhận biết kết cục Chiến tranh thế giới thứ hai.', 'Chiến tranh thế giới thứ hai (1939 – 1945) kết thúc với sự thất bại hoàn toàn của phe nào?', { options: ['Phe Phát xít', 'Phe Đồng minh', 'Liên Hợp Quốc', 'Khối trung lập'], correctIndexes: [0] }),
-                    makeQ(2, 1, 'M1', 0.5, 'Địa lí dân cư Việt Nam', 'Dân tộc và phân bố dân cư', 'Nhận biết đặc điểm phân bố dân cư Việt Nam.', 'Dân cư nước ta tập trung đông đúc nhất ở khu vực nào sau đây?', { options: ['Các đồng bằng châu thổ và ven biển', 'Vùng núi cao Tây Bắc', 'Vùng núi Trường Sơn', 'Các đảo xa bờ'], correctIndexes: [0] }),
-                    makeQ(3, 1, 'M1', 0.5, 'Địa lí các ngành kinh tế', 'Nông nghiệp, lâm nghiệp, thủy sản', 'Nhận biết vùng trọng điểm sản xuất lương thực lớn nhất cả nước.', 'Vùng sản xuất lúa gạo và nuôi trồng thủy sản lớn nhất cả nước ta là:', { options: ['Đồng bằng sông Cửu Long', 'Tây Nguyên', 'Trung du và miền núi Bắc Bộ', 'Duyên hải Nam Trung Bộ'], correctIndexes: [0] }),
-                    makeQ(4, 1, 'M1', 0.5, 'Địa lí các ngành kinh tế', 'Công nghiệp và dịch vụ', 'Nhận biết thế mạnh giao thông vận tải của vùng ĐBSCL.', 'Loại hình giao thông vận tải nào có thế mạnh nổi bật tại vùng Đồng bằng sông Cửu Long?', { options: ['Đường thủy nội địa', 'Đường sắt cao tốc', 'Đường ống dẫn dầu', 'Đường cáp treo'], correctIndexes: [0] }),
-                    makeQ(5, 1, 'M1', 0.5, 'Lịch sử địa phương', 'Truyền thống quê hương An Giang', 'Nhận biết danh nhân lịch sử gắn với tỉnh An Giang.', 'Chủ tịch Tôn Đức Thắng – người chiến sĩ cộng sản kiên trung, sinh ra tại xã nào của tỉnh An Giang?', { options: ['Xã Mỹ Hòa Hưng', 'Xã Vĩnh Xương', 'Xã Tri Tôn', 'Xã Thoại Sơn'], correctIndexes: [0] }),
-                    makeQ(6, 2, 'M1', 1.0, 'Lịch sử Việt Nam', 'Cách mạng tháng Tám năm 1945', 'Nhận biết và hiểu ý nghĩa lịch sử của Cách mạng tháng Tám 1945.', 'Xét tính Đúng/Sai về sự kiện Cách mạng tháng Tám năm 1945 ở Việt Nam:', { subItems: [{ text: 'Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.', isTrue: true }, { text: 'Cách mạng tháng Tám đã xóa bỏ chế độ phong kiến tồn tại hàng nghìn năm ở nước ta.', isTrue: true }, { text: 'Cuộc tổng khởi nghĩa kéo dài suốt 5 năm mới giành được chính quyền.', isTrue: false }, { text: 'Nhân dân Nam Bộ không tham gia vào cuộc Tổng khởi nghĩa tháng Tám.', isTrue: false }] }),
-                    makeQ(7, 2, 'M2', 1.0, 'Địa lí vùng kinh tế', 'Phát triển bền vững Đồng bằng sông Cửu Long', 'Hiểu thách thức biến đổi khí hậu và hướng thích ứng ở ĐBSCL.', 'Xét tính Đúng/Sai về điều kiện tự nhiên và kinh tế vùng Đồng bằng sông Cửu Long:', { subItems: [{ text: 'Đất phù sa ngọt ven sông Tiền, sông Hậu rất thuận lợi trồng lúa và cây ăn quả.', isTrue: true }, { text: 'Xâm nhập mặn và sạt lở bờ sông là những thách thức lớn do biến đổi khí hậu.', isTrue: true }, { text: 'Đồng bằng sông Cửu Long có khí hậu ôn đới lạnh quanh năm.', isTrue: false }, { text: 'Vùng này không có tiềm năng phát triển du lịch sinh thái miệt vườn.', isTrue: false }] }),
-                    makeQ(8, 3, 'M2', 1.0, 'Lịch sử Việt Nam', 'Mốc thời gian lịch sử', 'Ghi nhớ chính xác năm diễn ra chiến thắng lịch sử Điện Biên Phủ.', 'Chiến thắng lịch sử Điện Biên Phủ "lừng lẫy năm châu, chấn động địa cầu" diễn ra vào năm nào?', { shortAnswer: '1954' }),
-                    makeQ(9, 3, 'M2', 1.0, 'Địa lí dân cư', 'Tính mật độ dân số', 'Tính được mật độ dân số từ số dân và diện tích.', 'Một địa phương có diện tích 20 km² và dân số 24 000 người. Mật độ dân số là bao nhiêu người/km²?', { shortAnswer: '1200' }),
-                    makeQ(10, 4, 'M3', 1.5, 'Lịch sử Việt Nam', 'Bài học lịch sử', 'Rút ra được nguyên nhân thắng lợi và bài học kinh nghiệm của Cách mạng tháng Tám 1945.', 'Phân tích vai trò của tinh thần đại đoàn kết dân tộc đối với thắng lợi của Cách mạng tháng Tám năm 1945 và liên hệ ý nghĩa hiện nay.', { essayGuide: 'Phân tích đúng sức mạnh đại đoàn kết toàn dân dưới sự lãnh đạo của Đảng tạo nên thắng lợi nhanh gọn (1,0đ); liên hệ trách nhiệm đoàn kết xây dựng quê hương của thế hệ trẻ (0,5đ).' }),
-                    makeQ(11, 4, 'M3', 1.5, 'Địa lí kinh tế - xã hội', 'Thích ứng biến đổi khí hậu tại địa phương', 'Đề xuất được giải pháp phát triển nông nghiệp thích ứng với biến đổi khí hậu ở ĐBSCL.', 'Đề xuất 3 giải pháp giúp người dân vùng Đồng bằng sông Cửu Long phát triển nông nghiệp bền vững thích ứng với biến đổi khí hậu.', { essayGuide: 'Chuyển đổi cơ cấu cây trồng, vật nuôi chịu hạn/mặn (0,5đ); ứng dụng khoa học công nghệ tưới tiết kiệm và nông nghiệp sinh thái (0,5đ); bảo vệ nguồn nước, trồng cây chống sạt lở bờ sông (0,5đ).' })
+                    // ===== A. PHÂN MÔN LỊCH SỬ (5,0 điểm) =====
+                    makeQ(0, 1, 'M1', 0.5, 'Lịch sử Việt Nam cận - hiện đại', 'Phong trào yêu nước đầu thế kỉ XX', 'Nhận biết sự kiện tiêu biểu trong phong trào giải phóng dân tộc.', 'Ngày 5/6/1911, Nguyễn Tất Thành đã ra đi tìm đường cứu nước từ địa điểm nào?', { subDiscipline: 'HISTORY', options: ['Bến cảng Nhà Rồng (Sài Gòn)', 'Cảng Hải Phòng', 'Cảng Đà Nẵng', 'Bến Ninh Kiều'], correctIndexes: [0] }),
+                    makeQ(1, 1, 'M1', 0.5, 'Lịch sử thế giới hiện đại', 'Chiến tranh thế giới thứ hai', 'Nhận biết kết cục Chiến tranh thế giới thứ hai.', 'Chiến tranh thế giới thứ hai (1939 – 1945) kết thúc với sự thất bại hoàn toàn của phe nào?', { subDiscipline: 'HISTORY', options: ['Phe Phát xít', 'Phe Đồng minh', 'Liên Hợp Quốc', 'Khối trung lập'], correctIndexes: [0] }),
+                    makeQ(2, 1, 'M1', 0.5, 'Lịch sử địa phương', 'Truyền thống quê hương An Giang', 'Nhận biết danh nhân lịch sử gắn với tỉnh An Giang.', 'Chủ tịch Tôn Đức Thắng – người chiến sĩ cộng sản kiên trung, sinh ra tại xã nào của tỉnh An Giang?', { subDiscipline: 'HISTORY', options: ['Xã Mỹ Hòa Hưng', 'Xã Vĩnh Xương', 'Xã Tri Tôn', 'Xã Thoại Sơn'], correctIndexes: [0] }),
+                    makeQ(3, 2, 'M1', 1.0, 'Lịch sử Việt Nam', 'Cách mạng tháng Tám năm 1945', 'Nhận biết và hiểu ý nghĩa lịch sử của Cách mạng tháng Tám 1945.', 'Xét tính Đúng/Sai về sự kiện Cách mạng tháng Tám năm 1945 ở Việt Nam:', { subDiscipline: 'HISTORY', subItems: [{ text: 'Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.', isTrue: true }, { text: 'Cách mạng tháng Tám đã xóa bỏ chế độ phong kiến tồn tại hàng nghìn năm ở nước ta.', isTrue: true }, { text: 'Cuộc tổng khởi nghĩa kéo dài suốt 5 năm mới giành được chính quyền.', isTrue: false }, { text: 'Nhân dân Nam Bộ không tham gia vào cuộc Tổng khởi nghĩa tháng Tám.', isTrue: false }] }),
+                    makeQ(4, 3, 'M2', 1.0, 'Lịch sử Việt Nam', 'Mốc thời gian lịch sử', 'Ghi nhớ chính xác năm diễn ra chiến thắng lịch sử Điện Biên Phủ.', 'Chiến thắng lịch sử Điện Biên Phủ "lừng lẫy năm châu, chấn động địa cầu" diễn ra vào năm nào?', { subDiscipline: 'HISTORY', shortAnswer: '1954' }),
+                    makeQ(5, 4, 'M3', 1.5, 'Lịch sử Việt Nam', 'Bài học lịch sử', 'Rút ra được nguyên nhân thắng lợi và bài học kinh nghiệm của Cách mạng tháng Tám 1945.', 'Phân tích vai trò của tinh thần đại đoàn kết dân tộc đối với thắng lợi của Cách mạng tháng Tám năm 1945 và liên hệ ý nghĩa hiện nay.', { subDiscipline: 'HISTORY', essayGuide: 'Phân tích đúng sức mạnh đại đoàn kết toàn dân dưới sự lãnh đạo của Đảng tạo nên thắng lợi nhanh gọn (1,0đ); liên hệ trách nhiệm đoàn kết xây dựng quê hương của thế hệ trẻ (0,5đ).' }),
+                    // ===== B. PHÂN MÔN ĐỊA LÍ (5,0 điểm) =====
+                    makeQ(6, 1, 'M1', 0.5, 'Địa lí dân cư Việt Nam', 'Dân tộc và phân bố dân cư', 'Nhận biết đặc điểm phân bố dân cư Việt Nam.', 'Dân cư nước ta tập trung đông đúc nhất ở khu vực nào sau đây?', { subDiscipline: 'GEOGRAPHY', options: ['Các đồng bằng châu thổ và ven biển', 'Vùng núi cao Tây Bắc', 'Vùng núi Trường Sơn', 'Các đảo xa bờ'], correctIndexes: [0] }),
+                    makeQ(7, 1, 'M1', 0.5, 'Địa lí các ngành kinh tế', 'Nông nghiệp, lâm nghiệp, thủy sản', 'Nhận biết vùng trọng điểm sản xuất lương thực lớn nhất cả nước.', 'Vùng sản xuất lúa gạo và nuôi trồng thủy sản lớn nhất cả nước ta là:', { subDiscipline: 'GEOGRAPHY', options: ['Đồng bằng sông Cửu Long', 'Tây Nguyên', 'Trung du và miền núi Bắc Bộ', 'Duyên hải Nam Trung Bộ'], correctIndexes: [0] }),
+                    makeQ(8, 1, 'M1', 0.5, 'Địa lí các ngành kinh tế', 'Công nghiệp và dịch vụ', 'Nhận biết thế mạnh giao thông vận tải của vùng ĐBSCL.', 'Loại hình giao thông vận tải nào có thế mạnh nổi bật tại vùng Đồng bằng sông Cửu Long?', { subDiscipline: 'GEOGRAPHY', options: ['Đường thủy nội địa', 'Đường sắt cao tốc', 'Đường ống dẫn dầu', 'Đường cáp treo'], correctIndexes: [0] }),
+                    makeQ(9, 2, 'M2', 1.0, 'Địa lí vùng kinh tế', 'Phát triển bền vững Đồng bằng sông Cửu Long', 'Hiểu thách thức biến đổi khí hậu và hướng thích ứng ở ĐBSCL.', 'Xét tính Đúng/Sai về điều kiện tự nhiên và kinh tế vùng Đồng bằng sông Cửu Long:', { subDiscipline: 'GEOGRAPHY', subItems: [{ text: 'Đất phù sa ngọt ven sông Tiền, sông Hậu rất thuận lợi trồng lúa và cây ăn quả.', isTrue: true }, { text: 'Xâm nhập mặn và sạt lở bờ sông là những thách thức lớn do biến đổi khí hậu.', isTrue: true }, { text: 'Đồng bằng sông Cửu Long có khí hậu ôn đới lạnh quanh năm.', isTrue: false }, { text: 'Vùng này không có tiềm năng phát triển du lịch sinh thái miệt vườn.', isTrue: false }] }),
+                    makeQ(10, 3, 'M2', 1.0, 'Địa lí dân cư', 'Tính mật độ dân số', 'Tính được mật độ dân số từ số dân và diện tích.', 'Một địa phương có diện tích 20 km² và dân số 24 000 người. Mật độ dân số là bao nhiêu người/km²?', { subDiscipline: 'GEOGRAPHY', shortAnswer: '1200' }),
+                    makeQ(11, 4, 'M3', 1.5, 'Địa lí kinh tế - xã hội', 'Thích ứng biến đổi khí hậu tại địa phương', 'Đề xuất được giải pháp phát triển nông nghiệp thích ứng với biến đổi khí hậu ở ĐBSCL.', 'Đề xuất 3 giải pháp giúp người dân vùng Đồng bằng sông Cửu Long phát triển nông nghiệp bền vững thích ứng với biến đổi khí hậu.', { subDiscipline: 'GEOGRAPHY', essayGuide: 'Chuyển đổi cơ cấu cây trồng, vật nuôi chịu hạn/mặn (0,5đ); ứng dụng khoa học công nghệ tưới tiết kiệm và nông nghiệp sinh thái (0,5đ); bảo vệ nguồn nước, trồng cây chống sạt lở bờ sông (0,5đ).' })
+                ];
+            }
+            if (subject === 'Lịch sử') {
+                // Môn Lịch sử độc lập cấp THCS (52 tiết/năm - 45 phút, chuẩn CV 7991: 40-30-30)
+                return [
+                    makeQ(0, 1, 'M1', 0.5, 'Lịch sử thế giới hiện đại', 'Chiến tranh thế giới thứ hai', 'Nhận biết kết cục Chiến tranh thế giới thứ hai.', 'Chiến tranh thế giới thứ hai (1939 – 1945) kết thúc với sự thất bại hoàn toàn của phe nào?', { options: ['Phe Phát xít', 'Phe Đồng minh', 'Liên Hợp Quốc', 'Khối trung lập'], correctIndexes: [0] }),
+                    makeQ(1, 1, 'M1', 0.5, 'Lịch sử Việt Nam 1918 - 1945', 'Nguyễn Ái Quốc tìm đường cứu nước', 'Nhận biết sự kiện thành lập Đảng Cộng sản Việt Nam.', 'Đảng Cộng sản Việt Nam được thành lập vào ngày tháng năm nào?', { options: ['03/02/1930', '19/05/1941', '02/09/1945', '07/05/1954'], correctIndexes: [0] }),
+                    makeQ(2, 1, 'M1', 0.5, 'Lịch sử Việt Nam 1918 - 1945', 'Phong trào yêu nước đầu thế kỉ XX', 'Nhận biết địa điểm Nguyễn Tất Thành ra đi tìm đường cứu nước.', 'Ngày 5/6/1911, Nguyễn Tất Thành đã ra đi tìm đường cứu nước từ địa điểm nào?', { options: ['Bến cảng Nhà Rồng (Sài Gòn)', 'Cảng Hải Phòng', 'Cảng Đà Nẵng', 'Bến Ninh Kiều'], correctIndexes: [0] }),
+                    makeQ(3, 1, 'M1', 0.5, 'Lịch sử Việt Nam 1945 - 1975', 'Kháng chiến chống thực dân Pháp', 'Nhận biết chiến dịch kết thúc thắng lợi cuộc kháng chiến chống Pháp.', 'Chiến dịch nào đã giáng đòn quyết định buộc thực dân Pháp kí Hiệp định Giơ-ne-vơ năm 1954?', { options: ['Chiến dịch Điện Biên Phủ', 'Chiến dịch Việt Bắc', 'Chiến dịch Biên giới', 'Chiến dịch Tây Nguyên'], correctIndexes: [0] }),
+                    makeQ(4, 1, 'M1', 0.5, 'Lịch sử địa phương', 'Truyền thống quê hương An Giang', 'Nhận biết danh nhân lịch sử gắn với tỉnh An Giang.', 'Chủ tịch Tôn Đức Thắng – người chiến sĩ cộng sản kiên trung, sinh ra tại xã nào của tỉnh An Giang?', { options: ['Xã Mỹ Hòa Hưng', 'Xã Vĩnh Xương', 'Xã Tri Tôn', 'Xã Thoại Sơn'], correctIndexes: [0] }),
+                    makeQ(5, 1, 'M1', 0.5, 'Lịch sử Việt Nam 1945 - 1975', 'Kháng chiến chống Mỹ cứu nước', 'Nhận biết mốc thời gian giải phóng hoàn toàn miền Nam, thống nhất đất nước.', 'Chiến dịch Hồ Chí Minh lịch sử toàn thắng, giải phóng hoàn toàn miền Nam vào ngày nào?', { options: ['30/04/1975', '02/09/1945', '07/05/1954', '19/08/1945'], correctIndexes: [0] }),
+                    makeQ(6, 2, 'M1', 1.0, 'Lịch sử Việt Nam 1918 - 1945', 'Cách mạng tháng Tám năm 1945', 'Nhận biết và đánh giá các sự kiện trọng tâm của Cách mạng tháng Tám 1945.', 'Xét tính Đúng/Sai về sự kiện Cách mạng tháng Tám năm 1945 ở Việt Nam:', { subItems: [{ text: 'Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.', isTrue: true }, { text: 'Cách mạng tháng Tám đã xóa bỏ chế độ phong kiến tồn tại hàng nghìn năm ở nước ta.', isTrue: true }, { text: 'Cuộc tổng khởi nghĩa kéo dài suốt 5 năm mới giành được chính quyền.', isTrue: false }, { text: 'Nhân dân Nam Bộ không tham gia vào cuộc Tổng khởi nghĩa tháng Tám.', isTrue: false }] }),
+                    makeQ(7, 2, 'M2', 1.0, 'Lịch sử thế giới hiện đại', 'Trật tự thế giới sau năm 1945', 'Hiểu vai trò của tổ chức Liên Hợp Quốc và xu thế hòa bình, hợp tác.', 'Xét tính Đúng/Sai về tổ chức Liên Hợp Quốc sau Chiến tranh thế giới thứ hai:', { subItems: [{ text: 'Liên Hợp Quốc được thành lập năm 1945 nhằm duy trì hòa bình và an ninh thế giới.', isTrue: true }, { text: 'Việt Nam chính thức trở thành thành viên của Liên Hợp Quốc từ năm 1977.', isTrue: true }, { text: 'Liên Hợp Quốc là một liên minh quân sự chống lại các nước đang phát triển.', isTrue: false }, { text: 'Việt Nam chưa từng tham gia lực lượng gìn giữ hòa bình Liên Hợp Quốc.', isTrue: false }] }),
+                    makeQ(8, 3, 'M2', 1.0, 'Lịch sử Việt Nam 1945 - 1975', 'Mốc thời gian lịch sử', 'Ghi nhớ chính xác năm diễn ra chiến thắng lịch sử Điện Biên Phủ.', 'Chiến thắng lịch sử Điện Biên Phủ "lừng lẫy năm châu, chấn động địa cầu" diễn ra vào năm nào?', { shortAnswer: '1954' }),
+                    makeQ(9, 3, 'M2', 1.0, 'Lịch sử Việt Nam 1975 - nay', 'Công cuộc Đổi mới đất nước', 'Ghi nhớ năm Đại hội VI của Đảng mở đầu công cuộc Đổi mới.', 'Đại hội đại biểu toàn quốc lần thứ VI của Đảng Cộng sản Việt Nam khởi xướng đường lối Đổi mới diễn ra vào năm nào?', { shortAnswer: '1986' }),
+                    makeQ(10, 4, 'M3', 1.5, 'Lịch sử Việt Nam 1918 - 1945', 'Bài học lịch sử Cách mạng tháng Tám', 'Phân tích nguyên nhân thắng lợi và rút ra bài học lịch sử cho hiện nay.', 'Phân tích vai trò của tinh thần đại đoàn kết dân tộc đối với thắng lợi của Cách mạng tháng Tám năm 1945 và liên hệ trách nhiệm của thế hệ trẻ hôm nay.', { essayGuide: 'Phân tích sức mạnh đại đoàn kết toàn dân dưới sự lãnh đạo của Đảng tạo nên thắng lợi nhanh gọn (1,0đ); liên hệ trách nhiệm học tập, đoàn kết xây dựng quê hương của học sinh THCS (0,5đ).' }),
+                    makeQ(11, 4, 'M3', 1.5, 'Lịch sử địa phương', 'Bảo tồn di sản lịch sử An Giang', 'Đề xuất việc làm cụ thể góp phần phát huy truyền thống yêu nước tại địa phương.', 'Là học sinh Trường TH và THCS Nguyễn Hữu Cảnh (xã Mỹ Hòa Hưng), em hãy đề xuất 3 việc làm cụ thể để giữ gìn và lan tỏa giá trị truyền thống lịch sử quê hương Chủ tịch Tôn Đức Thắng.', { essayGuide: 'Nêu rõ 3 việc làm thiết thực, phù hợp lứa tuổi học sinh THCS (mỗi ý đúng, rõ ràng đạt 0,5đ).' })
+                ];
+            }
+            if (subject === 'Địa lí') {
+                // Môn Địa lí độc lập cấp THCS (52 tiết/năm - 45 phút, chuẩn CV 7991: 40-30-30)
+                return [
+                    makeQ(0, 1, 'M1', 0.5, 'Địa lí dân cư Việt Nam', 'Dân tộc và phân bố dân cư', 'Nhận biết đặc điểm phân bố dân cư Việt Nam.', 'Dân cư nước ta tập trung đông đúc nhất ở khu vực nào sau đây?', { options: ['Các đồng bằng châu thổ và ven biển', 'Vùng núi cao Tây Bắc', 'Vùng núi Trường Sơn', 'Các đảo xa bờ'], correctIndexes: [0] }),
+                    makeQ(1, 1, 'M1', 0.5, 'Địa lí các ngành kinh tế', 'Nông nghiệp, lâm nghiệp, thủy sản', 'Nhận biết vùng trọng điểm sản xuất lương thực lớn nhất cả nước.', 'Vùng sản xuất lúa gạo và nuôi trồng thủy sản lớn nhất cả nước ta là:', { options: ['Đồng bằng sông Cửu Long', 'Tây Nguyên', 'Trung du và miền núi Bắc Bộ', 'Duyên hải Nam Trung Bộ'], correctIndexes: [0] }),
+                    makeQ(2, 1, 'M1', 0.5, 'Địa lí các ngành kinh tế', 'Giao thông vận tải và dịch vụ', 'Nhận biết thế mạnh giao thông vận tải của vùng ĐBSCL.', 'Loại hình giao thông vận tải nào có thế mạnh nổi bật tại vùng Đồng bằng sông Cửu Long?', { options: ['Đường thủy nội địa', 'Đường sắt cao tốc', 'Đường ống dẫn dầu', 'Đường cáp treo'], correctIndexes: [0] }),
+                    makeQ(3, 1, 'M1', 0.5, 'Địa lí tự nhiên Việt Nam', 'Đặc điểm khí hậu Việt Nam', 'Nhận biết tính chất chung của khí hậu Việt Nam.', 'Khí hậu Việt Nam mang tính chất đặc trưng nào sau đây?', { options: ['Nhiệt đới ẩm gió mùa', 'Ôn đới hải dương', 'Cận cực giá lạnh', 'Hoang mạc khô hạn'], correctIndexes: [0] }),
+                    makeQ(4, 1, 'M1', 0.5, 'Địa lí các ngành kinh tế', 'Cây công nghiệp lâu năm', 'Nhận biết vùng chuyên canh cà phê lớn nhất nước ta.', 'Vùng chuyên canh cây cà phê lớn nhất nước ta hiện nay là:', { options: ['Tây Nguyên', 'Đồng bằng sông Hồng', 'Đồng bằng sông Cửu Long', 'Duyên hải Nam Trung Bộ'], correctIndexes: [0] }),
+                    makeQ(5, 1, 'M1', 0.5, 'Biển, đảo Việt Nam', 'Chủ quyền biển đảo', 'Nhận biết hai quần đảo lớn thuộc chủ quyền Việt Nam ở Biển Đông.', 'Hai quần đảo xa bờ thuộc chủ quyền thiêng liêng của Việt Nam trên Biển Đông là:', { options: ['Hoàng Sa và Trường Sa', 'Phú Quốc và Thổ Chu', 'Cát Bà và Bạch Long Vĩ', 'Côn Đảo và Phú Quý'], correctIndexes: [0] }),
+                    makeQ(6, 2, 'M1', 1.0, 'Địa lí tự nhiên Việt Nam', 'Đặc điểm sông ngòi và đất phù sa', 'Nhận biết đặc điểm chính của hệ thống sông Cửu Long.', 'Xét tính Đúng/Sai về điều kiện tự nhiên vùng Đồng bằng sông Cửu Long:', { subItems: [{ text: 'Đất phù sa ngọt ven sông Tiền, sông Hậu rất thuận lợi trồng lúa và cây ăn quả.', isTrue: true }, { text: 'Mạng lưới sông ngòi, kênh rạch chằng chịt thuận lợi cho giao thông và thủy sản.', isTrue: true }, { text: 'Đồng bằng sông Cửu Long có khí hậu ôn đới lạnh quanh năm.', isTrue: false }, { text: 'Địa hình vùng này chủ yếu là núi cao hiểm trở trên 2 000 m.', isTrue: false }] }),
+                    makeQ(7, 2, 'M2', 1.0, 'Địa lí vùng kinh tế', 'Phát triển bền vững Đồng bằng sông Cửu Long', 'Hiểu thách thức biến đổi khí hậu và tiềm năng kinh tế của vùng.', 'Xét tính Đúng/Sai về kinh tế và thách thức môi trường tại vùng ĐBSCL:', { subItems: [{ text: 'Xâm nhập mặn, hạn hán và sạt lở bờ sông là thách thức lớn do biến đổi khí hậu.', isTrue: true }, { text: 'Phát triển nông nghiệp công nghệ cao kết hợp du lịch sinh thái là hướng đi bền vững.', isTrue: true }, { text: 'Vùng ĐBSCL không có tiềm năng phát triển du lịch miệt vườn và sông nước.', isTrue: false }, { text: 'Nước biển dâng hoàn toàn không ảnh hưởng đến sản xuất nông nghiệp ở ĐBSCL.', isTrue: false }] }),
+                    makeQ(8, 3, 'M2', 1.0, 'Địa lí dân cư', 'Tính mật độ dân số', 'Tính được mật độ dân số từ số dân và diện tích.', 'Một địa phương có diện tích 20 km² và dân số 24 000 người. Mật độ dân số là bao nhiêu người/km²?', { shortAnswer: '1200' }),
+                    makeQ(9, 3, 'M2', 1.0, 'Địa lí kinh tế', 'Tính năng suất lúa', 'Tính được năng suất lúa (tạ/ha) từ sản lượng và diện tích gieo trồng.', 'Một cánh đồng có diện tích 50 ha thu hoạch được 3 500 tạ lúa. Năng suất lúa trung bình đạt bao nhiêu tạ/ha?', { shortAnswer: '70' }),
+                    makeQ(10, 4, 'M3', 1.5, 'Địa lí kinh tế - xã hội', 'Thích ứng biến đổi khí hậu tại địa phương', 'Đề xuất được giải pháp phát triển nông nghiệp thích ứng với biến đổi khí hậu ở ĐBSCL.', 'Đề xuất 3 giải pháp giúp người dân vùng Đồng bằng sông Cửu Long phát triển nông nghiệp bền vững thích ứng với biến đổi khí hậu.', { essayGuide: 'Chuyển đổi cơ cấu cây trồng, vật nuôi chịu hạn/mặn (0,5đ); ứng dụng khoa học công nghệ tưới tiết kiệm và nông nghiệp sinh thái (0,5đ); bảo vệ nguồn nước, trồng cây chống sạt lở bờ sông (0,5đ).' }),
+                    makeQ(11, 4, 'M3', 1.5, 'Địa lí địa phương', 'Phát triển du lịch sinh thái bền vững', 'Vận dụng kiến thức nêu giải pháp phát triển du lịch xanh gắn với bảo vệ môi trường tại xã cù lao Mỹ Hòa Hưng.', 'Nêu thế mạnh tự nhiên để phát triển du lịch sinh thái tại xã cù lao Mỹ Hòa Hưng (tỉnh An Giang) và đề xuất 2 giải pháp bảo vệ môi trường sông nước gắn với du lịch.', { essayGuide: 'Nêu đúng thế mạnh (cù lao giữa sông Hậu, cảnh quan miệt vườn trong lành, khí hậu ôn hòa) (0,5đ); đề xuất 2 giải pháp bảo vệ môi trường thiết thực (không xả rác xuống sông, hạn chế nhựa dùng 1 lần, trồng cây xanh) (1,0đ).' })
                 ];
             }
             if (['Tin học', 'Công nghệ', 'Tin học và Công nghệ', 'Giáo dục công dân'].includes(subject)) {
@@ -1767,6 +1870,11 @@
                 document.getElementById('ai-subject').value = 'Tiếng Việt';
                 document.getElementById('ai-num-exams').value = 2;
                 document.getElementById('ai-prompt').value = 'Soạn đề kiểm tra Cuối học kỳ I môn Tiếng Việt lớp 5 phần Đọc hiểu & Luyện từ và câu (35 phút), ngữ liệu ngoài SGK, chuẩn TT27: 6 câu TNKQ (6đ) và 2 câu tự luận ngắn (4đ), tỉ lệ 40-40-20.';
+            } else if (code === 'LSDL5') {
+                document.getElementById('ai-grade').value = 'Lớp 5|TH';
+                document.getElementById('ai-subject').value = 'Lịch sử và Địa lí';
+                document.getElementById('ai-num-exams').value = 4;
+                document.getElementById('ai-prompt').value = 'Soạn đề kiểm tra Cuối học kỳ I môn Lịch sử và Địa lí lớp 5 (35 phút) theo SGK Kết nối tri thức và TT 27. BẮT BUỘC TÁCH RIÊNG 2 PHÂN MÔN (không xếp xen kẽ): Phân môn Lịch sử (5 điểm: 3 câu TN 1đ + 1 câu TL 2đ) và Phân môn Địa lí (5 điểm: 3 câu TN 1đ + 1 câu TL 2đ). Tỉ lệ chung M1 40% - M2 40% - M3 20%, thang điểm nguyên.';
             } else if (code === 'TOAN9') {
                 document.getElementById('ai-grade').value = 'Lớp 9|THCS';
                 document.getElementById('ai-subject').value = 'Toán';
@@ -1777,6 +1885,11 @@
                 document.getElementById('ai-subject').value = 'Khoa học tự nhiên';
                 document.getElementById('ai-num-exams').value = 4;
                 document.getElementById('ai-prompt').value = 'Soạn đề kiểm tra Cuối học kỳ I môn Khoa học tự nhiên lớp 8 (60 phút) theo CV 7991, SGK Kết nối tri thức. Đủ 4 dạng thức (4LC, Đúng/Sai, Trả lời ngắn, Tự luận), tổng 10,0 điểm, tỉ lệ Biết 40% - Hiểu 30% - Vận dụng 30%.';
+            } else if (code === 'LSDL9') {
+                document.getElementById('ai-grade').value = 'Lớp 9|THCS';
+                document.getElementById('ai-subject').value = 'Lịch sử và Địa lí';
+                document.getElementById('ai-num-exams').value = 4;
+                document.getElementById('ai-prompt').value = 'Soạn đề kiểm tra Cuối học kỳ I môn Lịch sử và Địa lí lớp 9 (60 phút) theo CV 7991 & SGK Kết nối tri thức. BẮT BUỘC TÁCH RIÊNG 2 PHÂN MÔN (không xếp xen kẽ): Phân môn Lịch sử (5,0 điểm) và Phân môn Địa lí (5,0 điểm), mỗi phân môn có đủ 4 dạng thức (TN 4LC, Đúng/Sai, Trả lời ngắn, Tự luận). Tỉ lệ chung Biết 40% - Hiểu 30% - Vận dụng 30%.';
             }
             isUsingSampleBank = true;
             syncHeaderFromStep1();
@@ -1810,11 +1923,15 @@
                 ? 'Cấp Tiểu học (TT 27/2020 & TT 89/2026): Tổng ĐÚNG 10 điểm nguyên (không điểm thập phân), tỷ lệ M1 40% - M2 40% - M3 20%. Chỉ dùng part 1 (TN 4LC) và part 4 (Tự luận).'
                 : 'Cấp THCS (TT 22/2021, CV 7991 & KH 9373): Tổng ĐÚNG 10.0 điểm, tỷ lệ M1 (Biết) 40% - M2 (Hiểu) 30% - M3 (Vận dụng) 30%. Dùng đủ các dạng thức theo yêu cầu.';
 
+            const splitRule = subject === 'Lịch sử và Địa lí'
+                ? '\nQUY ĐỊNH BẮT BUỘC VỚI MÔN LỊCH SỬ VÀ ĐỊA LÍ: Tách riêng 2 phân môn (5,0 điểm Lịch sử và 5,0 điểm Địa lí), KHÔNG xếp xen kẽ! Bắt buộc gắn trường "subDiscipline": "HISTORY" cho tất cả câu Lịch sử (xếp trước) và "subDiscipline": "GEOGRAPHY" cho tất cả câu Địa lí (xếp sau).'
+                : '';
+
             const systemPrompt = `Bạn là chuyên gia khảo thí của Trường TH và THCS Nguyễn Hữu Cảnh (xã Mỹ Hòa Hưng, tỉnh An Giang).
 Biên soạn đề kiểm tra định kỳ theo bộ sách "${textbook}" cho môn ${subject} - ${gradeName}.
-${levelRule}
+${levelRule}${splitRule}
 CHỈ trả về JSON hợp lệ là mảng các đối tượng câu hỏi (không viết thêm bất kỳ lời giải thích nào bên ngoài JSON):
-[{"part":1,"level":"M1","points":1,"topic":"Tên mạch kiến thức / Chương","unit":"Tên nội dung / Đơn vị kiến thức","requirement":"Yêu cầu cần đạt theo GDPT 2018","question":"...","options":["...","...","...","..."],"correctIndex":0,"subItems":[],"shortAnswer":"","essayGuide":""}]
+[{"part":1,"level":"M1","points":1,"subDiscipline":"HISTORY hoặc GEOGRAPHY (chỉ bắt buộc với Lịch sử và Địa lí)","topic":"Tên mạch kiến thức / Chương","unit":"Tên nội dung / Đơn vị kiến thức","requirement":"Yêu cầu cần đạt theo GDPT 2018","question":"...","options":["...","...","...","..."],"correctIndex":0,"subItems":[],"shortAnswer":"","essayGuide":""}]
 Quy ước part: 1 (TN 4 lựa chọn), 2 (Đúng/Sai có đúng 4 subItems [{text, isTrue}]), 3 (Trả lời ngắn có shortAnswer), 4 (Tự luận có essayGuide). Không tự ghi tiền tố "Câu 1:", "A.", "a)".`;
 
             btn.disabled = true;
@@ -1826,24 +1943,29 @@ Quy ước part: 1 (TN 4 lựa chọn), 2 (Đúng/Sai có đúng 4 subItems [{te
                 const items = extractJsonFromText(text);
                 if (!Array.isArray(items) || items.length === 0) throw new Error("AI không trả về câu hỏi nào.");
 
-                questionBank = items.map((it, idx) => ({
-                    id: 'q_' + Date.now() + '_' + idx,
-                    originalNumber: idx + 1,
-                    part: [1, 2, 3, 4].includes(it.part) ? it.part : 1,
-                    level: ['M1', 'M2', 'M3'].includes(it.level) ? it.level : 'M1',
-                    points: typeof it.points === 'number' && it.points > 0 ? it.points : 1,
-                    topic: (it.topic || `Chủ đề ${subject}`).trim(),
-                    unit: (it.unit || `Đơn vị kiến thức ${idx + 1}`).trim(),
-                    requirement: (it.requirement || 'Đạt yêu cầu cần đạt theo Chương trình GDPT 2018.').trim(),
-                    lockedPosition: false,
-                    lockLastOption: false,
-                    question: (it.question || '').trim(),
-                    options: Array.isArray(it.options) ? it.options : [],
-                    correctIndexes: typeof it.correctIndex === 'number' ? [it.correctIndex] : [0],
-                    subItems: Array.isArray(it.subItems) ? it.subItems : [],
-                    shortAnswer: it.shortAnswer || '',
-                    essayGuide: it.essayGuide || ''
-                }));
+                questionBank = items.map((it, idx) => {
+                    const obj = {
+                        id: 'q_' + Date.now() + '_' + idx,
+                        originalNumber: idx + 1,
+                        part: [1, 2, 3, 4].includes(it.part) ? it.part : 1,
+                        level: ['M1', 'M2', 'M3'].includes(it.level) ? it.level : 'M1',
+                        points: typeof it.points === 'number' && it.points > 0 ? it.points : 1,
+                        subDiscipline: (it.subDiscipline === 'HISTORY' || it.subDiscipline === 'GEOGRAPHY') ? it.subDiscipline : '',
+                        topic: (it.topic || `Chủ đề ${subject}`).trim(),
+                        unit: (it.unit || `Đơn vị kiến thức ${idx + 1}`).trim(),
+                        requirement: (it.requirement || 'Đạt yêu cầu cần đạt theo Chương trình GDPT 2018.').trim(),
+                        lockedPosition: false,
+                        lockLastOption: false,
+                        question: (it.question || '').trim(),
+                        options: Array.isArray(it.options) ? it.options : [],
+                        correctIndexes: typeof it.correctIndex === 'number' ? [it.correctIndex] : [0],
+                        subItems: Array.isArray(it.subItems) ? it.subItems : [],
+                        shortAnswer: it.shortAnswer || '',
+                        essayGuide: it.essayGuide || ''
+                    };
+                    if (subject === 'Lịch sử và Địa lí') obj.subDiscipline = detectSubDiscipline(obj);
+                    return obj;
+                });
 
                 isUsingSampleBank = false;
                 currentBankSubject = subject;
@@ -1928,13 +2050,18 @@ Quy ước part: 1 (TN 4 lựa chọn), 2 (Đúng/Sai có đúng 4 subItems [{te
         function parseRawExamText(rawText, navigateToTab2 = false) {
             const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
             let currentPart = 1;
+            let currentSubDiscipline = '';
             const parsed = [];
             let currentQ = null;
+            const isHisGeo = isHistoryGeographySubject();
 
             const finalizeQuestion = () => {
                 if (currentQ) {
                     if (currentQ.part === 1 && currentQ.options.some(o => /cả\s*[a-d]|tất cả/i.test(o))) {
                         currentQ.lockLastOption = true;
+                    }
+                    if (isHisGeo) {
+                        currentQ.subDiscipline = currentQ.subDiscipline || detectSubDiscipline(currentQ);
                     }
                     parsed.push(currentQ);
                     currentQ = null;
@@ -1942,10 +2069,22 @@ Quy ước part: 1 (TN 4 lựa chọn), 2 (Đúng/Sai có đúng 4 subItems [{te
             };
 
             lines.forEach(line => {
-                if (/^PHẦN\s*(I|1)\b/i.test(line)) { finalizeQuestion(); currentPart = 1; return; }
-                if (/^PHẦN\s*(II|2)\b/i.test(line)) { finalizeQuestion(); currentPart = 2; return; }
-                if (/^PHẦN\s*(III|3)\b/i.test(line)) { finalizeQuestion(); currentPart = 3; return; }
-                if (/^PHẦN\s*(IV|4)\b/i.test(line)) { finalizeQuestion(); currentPart = 4; return; }
+                if (/^(?:[A-B]\.|PHẦN\s*[A-B]|PHÂN\s*MÔN|PHẦN)?\s*(?:PHÂN\s*MÔN\s*)?LỊCH\s*SỬ\b/i.test(line) && !/^Câu\s+\d+/i.test(line)) {
+                    finalizeQuestion();
+                    currentSubDiscipline = 'HISTORY';
+                    currentPart = 1;
+                    return;
+                }
+                if (/^(?:[A-B]\.|PHẦN\s*[A-B]|PHÂN\s*MÔN|PHẦN)?\s*(?:PHÂN\s*MÔN\s*)?ĐỊA\s*L[ÍÝ]\b/i.test(line) && !/^Câu\s+\d+/i.test(line)) {
+                    finalizeQuestion();
+                    currentSubDiscipline = 'GEOGRAPHY';
+                    currentPart = 1;
+                    return;
+                }
+                if (/^(?:PHẦN\s*)?(?:I|II|III|IV|[1-4])[\.\s]+.*ĐÚNG\s*[-–\/]?\s*SAI/i.test(line) || /^PHẦN\s*(II|2)\b/i.test(line)) { finalizeQuestion(); currentPart = 2; return; }
+                if (/^(?:PHẦN\s*)?(?:I|II|III|IV|[1-4])[\.\s]+.*TRẢ\s*LỜI\s*NGẮN/i.test(line) || /^PHẦN\s*(III|3)\b/i.test(line)) { finalizeQuestion(); currentPart = 3; return; }
+                if (/^(?:PHẦN\s*)?(?:I|II|III|IV|[1-4])[\.\s]+.*TỰ\s*LUẬN/i.test(line) || /^PHẦN\s*(IV|4)\b/i.test(line)) { finalizeQuestion(); currentPart = 4; return; }
+                if (/^(?:PHẦN\s*)?(?:I|1)[\.\s]+.*TRẮC\s*NGHIỆM/i.test(line) || /^PHẦN\s*(I|1)\b/i.test(line)) { finalizeQuestion(); currentPart = 1; return; }
 
                 const qMatch = line.match(/^Câu\s+(\d+)\s*(?:\[(M[1-3])\])?\s*(?:\(([\d.,]+)\s*đ(?:iểm)?\))?\s*[:.]\s*(.*)$/i);
                 if (qMatch) {
@@ -1957,7 +2096,10 @@ Quy ước part: 1 (TN 4 lựa chọn), 2 (Đúng/Sai có đúng 4 subItems [{te
                         part: currentPart,
                         level: (qMatch[2] || 'M1').toUpperCase(),
                         points: isNaN(ptsVal) ? 1 : ptsVal,
-                        topic: `Mạch kiến thức ${document.getElementById('ai-subject').value}`,
+                        subDiscipline: currentSubDiscipline,
+                        topic: isHisGeo
+                            ? (currentSubDiscipline === 'GEOGRAPHY' ? 'Mạch kiến thức Địa lí' : 'Mạch kiến thức Lịch sử')
+                            : `Mạch kiến thức ${document.getElementById('ai-subject').value}`,
                         unit: `Nội dung trọng tâm phần ${['I', 'II', 'III', 'IV'][currentPart - 1] || 'I'}`,
                         requirement: 'Đáp ứng yêu cầu cần đạt theo Chương trình GDPT 2018.',
                         lockedPosition: false,
@@ -2149,6 +2291,23 @@ Câu 5 [M3] (2đ): Giải thích vì sao lưỡi dao sắc dễ cắt thức ăn
                     suggestion: `Bấm Sửa nhanh để nạp bộ câu hỏi chuẩn môn "${selectedSubj}", hoặc tạo đề mới ở Bước 1.`,
                     fixAction: 'fix_sync_subject_bank'
                 });
+            }
+
+            // Kiểm tra tách riêng 2 phân môn đối với môn Lịch sử và Địa lí
+            if (isHistoryGeographySubject()) {
+                ensureQuestionSubDisciplines();
+                const hisQs = questionBank.filter(q => detectSubDiscipline(q) === 'HISTORY');
+                const geoQs = questionBank.filter(q => detectSubDiscipline(q) === 'GEOGRAPHY');
+                if (hisQs.length === 0 || geoQs.length === 0) {
+                    ruleFindings.push({
+                        id: 'global_hisgeo_missing', layer: 1, severity: 'warning', qIndex: -1,
+                        location: 'Cấu trúc môn Lịch sử và Địa lí',
+                        category: `Đề đang thiếu câu hỏi của phân môn ${hisQs.length === 0 ? 'Lịch sử' : 'Địa lí'}`,
+                        detail: `Hiện có ${hisQs.length} câu Lịch sử và ${geoQs.length} câu Địa lí. Đề Lịch sử và Địa lí cần đủ cả 2 phân môn tách riêng.`,
+                        suggestion: 'Gắn đúng nhãn Phân môn (Lịch sử / Địa lí) cho từng câu hỏi ở khung biên tập bên dưới.',
+                        fixAction: null
+                    });
+                }
             }
 
             questionBank.forEach((q, idx) => {
@@ -2437,8 +2596,29 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                 return;
             }
             const partNames = { 1: 'Phần I (4LC)', 2: 'Phần II (Đúng/Sai)', 3: 'Phần III (TL ngắn)', 4: 'Phần IV (Tự luận)' };
+            const isHisGeo = isHistoryGeographySubject();
+            if (isHisGeo) ensureQuestionSubDisciplines();
 
-            container.innerHTML = questionBank.map((q, idx) => {
+            let topBannerHtml = '';
+            if (isHisGeo) {
+                const hisQs = questionBank.filter(q => detectSubDiscipline(q) === 'HISTORY');
+                const geoQs = questionBank.filter(q => detectSubDiscipline(q) === 'GEOGRAPHY');
+                const hisPts = Math.round(hisQs.reduce((s, q) => s + (parseFloat(q.points) || 0), 0) * 100) / 100;
+                const geoPts = Math.round(geoQs.reduce((s, q) => s + (parseFloat(q.points) || 0), 0) * 100) / 100;
+                topBannerHtml = `
+                    <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-extrabold text-amber-900">Chế độ tách riêng Lịch sử – Địa lí (Không xếp xen kẽ):</span>
+                            <span class="px-2.5 py-0.5 rounded-lg bg-amber-200/70 text-amber-950 font-bold">A. Lịch sử: ${hisQs.length} câu (${formatPts(hisPts)}đ)</span>
+                            <span class="px-2.5 py-0.5 rounded-lg bg-teal-100 text-[#0f4c5c] font-bold">B. Địa lí: ${geoQs.length} câu (${formatPts(geoPts)}đ)</span>
+                        </div>
+                        <button type="button" onclick="sortBankBySubDiscipline()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold shrink-0 transition-all">
+                            Gom nhóm Lịch sử → Địa lí
+                        </button>
+                    </div>`;
+            }
+
+            container.innerHTML = topBannerHtml + questionBank.map((q, idx) => {
                 let bodyHtml = '';
                 if (q.part === 1) {
                     bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
@@ -2486,11 +2666,19 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                     </div>`;
                 }
 
+                const subDisc = isHisGeo ? detectSubDiscipline(q) : '';
+                const subDiscSelectHtml = isHisGeo ? `
+                    <select onchange="questionBank[${idx}].subDiscipline = this.value; isUsingSampleBank=false; markExamsDirty(); runLayer1RuleEngine(false); renderAuditReport(); renderEditorQuestions(); updateRightSidebar();" class="rounded-lg border px-2 py-1 text-xs font-extrabold ${subDisc === 'HISTORY' ? 'border-amber-300 bg-amber-100/80 text-amber-950' : 'border-teal-300 bg-teal-50 text-[#0f4c5c]'}">
+                        <option value="HISTORY" ${subDisc === 'HISTORY' ? 'selected' : ''}>Phân môn: Lịch sử</option>
+                        <option value="GEOGRAPHY" ${subDisc === 'GEOGRAPHY' ? 'selected' : ''}>Phân môn: Địa lí</option>
+                    </select>` : '';
+
                 return `
                     <div id="editor-q-card-${idx}" class="rounded-2xl border border-slate-200 p-3.5 bg-white shadow-xs transition-all">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <span class="px-2.5 py-1 rounded-lg bg-[#0f4c5c] text-white text-xs font-extrabold">Câu ${idx + 1}</span>
+                                ${subDiscSelectHtml}
                                 <select onchange="changeQuestionPart(${idx}, parseInt(this.value, 10))" class="rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold text-slate-700 bg-slate-50">
                                     ${[1,2,3,4].map(p => `<option value="${p}" ${q.part === p ? 'selected' : ''}>${partNames[p]}</option>`).join('')}
                                 </select>
@@ -2527,6 +2715,21 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                         ${bodyHtml}
                     </div>`;
             }).join('');
+        }
+
+        function sortBankBySubDiscipline() {
+            if (!isHistoryGeographySubject()) return;
+            ensureQuestionSubDisciplines();
+            const sortParts = arr => [1, 2, 3, 4].flatMap(p => arr.filter(q => q.part === p));
+            const his = sortParts(questionBank.filter(q => q.subDiscipline === 'HISTORY'));
+            const geo = sortParts(questionBank.filter(q => q.subDiscipline === 'GEOGRAPHY'));
+            questionBank = [...his, ...geo].map((q, i) => ({ ...q, originalNumber: i + 1 }));
+            markExamsDirty();
+            runLayer1RuleEngine(false);
+            renderAuditReport();
+            renderEditorQuestions();
+            updateRightSidebar();
+            showToast("Đã gom nhóm toàn bộ câu Lịch sử lên trước và câu Địa lí xuống sau!", "success");
         }
 
         function setCorrectOption(qIdx, optIdx) {
@@ -2574,9 +2777,14 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
         function addManualQuestion() {
             const idx = questionBank.length;
             const subj = document.getElementById('ai-subject')?.value || 'Môn học';
+            const isHisGeo = isHistoryGeographySubject();
+            const hisCnt = isHisGeo ? questionBank.filter(q => detectSubDiscipline(q) === 'HISTORY').length : 0;
+            const geoCnt = isHisGeo ? questionBank.filter(q => detectSubDiscipline(q) === 'GEOGRAPHY').length : 0;
+            const defaultSub = isHisGeo ? (geoCnt < hisCnt ? 'GEOGRAPHY' : 'HISTORY') : '';
             questionBank.push({
                 id: 'q_' + Date.now(), originalNumber: idx + 1, part: 1, level: 'M1', points: 1,
-                topic: `Chủ đề trọng tâm ${subj}`,
+                subDiscipline: defaultSub,
+                topic: isHisGeo ? (defaultSub === 'GEOGRAPHY' ? 'Chủ đề Địa lí' : 'Chủ đề Lịch sử') : `Chủ đề trọng tâm ${subj}`,
                 unit: `Đơn vị kiến thức bổ sung`,
                 requirement: 'Nhận biết kiến thức cơ bản theo Chương trình GDPT 2018.',
                 lockedPosition: false, lockLastOption: false,
@@ -2670,6 +2878,21 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
             document.getElementById('sb-p3').textContent = st.p3;
             document.getElementById('sb-p4').textContent = st.p4;
 
+            const hgBox = document.getElementById('sb-hisgeo-box');
+            if (hgBox) {
+                if (isHistoryGeographySubject()) {
+                    const hisQs = questionBank.filter(q => detectSubDiscipline(q) === 'HISTORY');
+                    const geoQs = questionBank.filter(q => detectSubDiscipline(q) === 'GEOGRAPHY');
+                    const hisPts = Math.round(hisQs.reduce((s, q) => s + (parseFloat(q.points) || 0), 0) * 100) / 100;
+                    const geoPts = Math.round(geoQs.reduce((s, q) => s + (parseFloat(q.points) || 0), 0) * 100) / 100;
+                    document.getElementById('sb-his-info').textContent = `${hisQs.length}c (${formatPts(hisPts)}đ)`;
+                    document.getElementById('sb-geo-info').textContent = `${geoQs.length}c (${formatPts(geoPts)}đ)`;
+                    hgBox.classList.remove('hidden');
+                } else {
+                    hgBox.classList.add('hidden');
+                }
+            }
+
             document.getElementById('sb-target-ratio').textContent = level === 'TH' ? 'Chuẩn: 40% - 40% - 20%' : 'Chuẩn: 40% - 30% - 30%';
             document.getElementById('sb-m1-pct').textContent = st.m1Pct + '%';
             document.getElementById('sb-m2-pct').textContent = st.m2Pct + '%';
@@ -2759,56 +2982,94 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
             return out;
         }
 
+        function shufflePartSet(sourceList, rng, opts) {
+            const origP1 = sourceList.filter(q => q.part === 1);
+            const origP2 = sourceList.filter(q => q.part === 2);
+            const origP3 = sourceList.filter(q => q.part === 3);
+            const origP4 = sourceList.filter(q => q.part === 4);
+
+            // Phần I
+            let p1 = opts.doP1 ? shuffleWithLocks(origP1, rng, opts.byLevel) : origP1.map(q => ({ ...q }));
+            p1 = p1.map(q => {
+                const options = [...(q.options || [])];
+                let corIdx = q.correctIndexes?.[0] ?? 0;
+                if (opts.doP1 && options.length > 1) {
+                    const pairs = options.map((text, i) => ({ text, isCor: i === corIdx }));
+                    if (q.lockLastOption && pairs.length >= 2) {
+                        const last = pairs.pop();
+                        const shfHead = shuffleArray(pairs, rng);
+                        shfHead.push(last);
+                        corIdx = shfHead.findIndex(x => x.isCor);
+                        return { ...q, options: shfHead.map(x => x.text), correctIndex: Math.max(0, corIdx) };
+                    } else {
+                        const shfAll = shuffleArray(pairs, rng);
+                        corIdx = shfAll.findIndex(x => x.isCor);
+                        return { ...q, options: shfAll.map(x => x.text), correctIndex: Math.max(0, corIdx) };
+                    }
+                }
+                return { ...q, options, correctIndex: Math.max(0, corIdx) };
+            });
+
+            // Phần II
+            let p2 = opts.doP2Q ? shuffleWithLocks(origP2, rng, opts.byLevel) : origP2.map(q => ({ ...q }));
+            p2 = p2.map(q => {
+                const subs = (q.subItems || []).map(s => ({ ...s }));
+                return { ...q, subItems: opts.doP2Sub ? shuffleArray(subs, rng) : subs };
+            });
+
+            // Phần III & IV
+            const p3 = origP3.map(q => ({ ...q }));
+            const p4 = origP4.map(q => ({ ...q }));
+
+            return { p1, p2, p3, p4 };
+        }
+
+        function sumPartSetPoints(set) {
+            if (!set) return 0;
+            const all = [...(set.p1 || []), ...(set.p2 || []), ...(set.p3 || []), ...(set.p4 || [])];
+            return Math.round(all.reduce((s, q) => s + (parseFloat(q.points) || 0), 0) * 100) / 100;
+        }
+
+        function countPartSetQuestions(set) {
+            if (!set) return 0;
+            return (set.p1?.length || 0) + (set.p2?.length || 0) + (set.p3?.length || 0) + (set.p4?.length || 0);
+        }
+
         function generateShuffledExams(notify = false) {
             const codes = getExamCodesList();
             const baseSeed = (document.getElementById('shf-seed')?.value || 'NHC-2026').trim();
-            const doP1 = document.getElementById('opt-shf-p1')?.checked ?? true;
-            const byLevel = document.getElementById('opt-shf-by-level')?.checked ?? true;
-            const doP2Q = document.getElementById('opt-shf-p2-q')?.checked ?? true;
-            const doP2Sub = document.getElementById('opt-shf-p2-sub')?.checked ?? false;
+            const opts = {
+                doP1: document.getElementById('opt-shf-p1')?.checked ?? true,
+                byLevel: document.getElementById('opt-shf-by-level')?.checked ?? true,
+                doP2Q: document.getElementById('opt-shf-p2-q')?.checked ?? true,
+                doP2Sub: document.getElementById('opt-shf-p2-sub')?.checked ?? false
+            };
 
-            const origP1 = questionBank.filter(q => q.part === 1);
-            const origP2 = questionBank.filter(q => q.part === 2);
-            const origP3 = questionBank.filter(q => q.part === 3);
-            const origP4 = questionBank.filter(q => q.part === 4);
+            const isSplitHisGeo = isHistoryGeographySubject();
+            if (isSplitHisGeo) ensureQuestionSubDisciplines();
 
             generatedExams = codes.map((code, idx) => {
                 const rng = seededRandom(`${baseSeed}::${code}::${idx}`);
 
-                // Phần I
-                let p1 = doP1 ? shuffleWithLocks(origP1, rng, byLevel) : origP1.map(q => ({ ...q }));
-                p1 = p1.map(q => {
-                    const opts = [...(q.options || [])];
-                    let corIdx = q.correctIndexes?.[0] ?? 0;
-                    if (doP1 && opts.length > 1) {
-                        const pairs = opts.map((text, i) => ({ text, isCor: i === corIdx }));
-                        if (q.lockLastOption && pairs.length >= 2) {
-                            const last = pairs.pop();
-                            const shfHead = shuffleArray(pairs, rng);
-                            shfHead.push(last);
-                            corIdx = shfHead.findIndex(x => x.isCor);
-                            return { ...q, options: shfHead.map(x => x.text), correctIndex: Math.max(0, corIdx) };
-                        } else {
-                            const shfAll = shuffleArray(pairs, rng);
-                            corIdx = shfAll.findIndex(x => x.isCor);
-                            return { ...q, options: shfAll.map(x => x.text), correctIndex: Math.max(0, corIdx) };
-                        }
-                    }
-                    return { ...q, options: opts, correctIndex: Math.max(0, corIdx) };
-                });
+                if (isSplitHisGeo) {
+                    const histSource = questionBank.filter(q => detectSubDiscipline(q) === 'HISTORY');
+                    const geoSource = questionBank.filter(q => detectSubDiscipline(q) === 'GEOGRAPHY');
+                    const history = shufflePartSet(histSource, rng, opts);
+                    const geography = shufflePartSet(geoSource, rng, opts);
+                    return {
+                        code,
+                        isSplitHisGeo: true,
+                        history,
+                        geography,
+                        p1: [...history.p1, ...geography.p1],
+                        p2: [...history.p2, ...geography.p2],
+                        p3: [...history.p3, ...geography.p3],
+                        p4: [...history.p4, ...geography.p4]
+                    };
+                }
 
-                // Phần II
-                let p2 = doP2Q ? shuffleWithLocks(origP2, rng, byLevel) : origP2.map(q => ({ ...q }));
-                p2 = p2.map(q => {
-                    const subs = (q.subItems || []).map(s => ({ ...s }));
-                    return { ...q, subItems: doP2Sub ? shuffleArray(subs, rng) : subs };
-                });
-
-                // Phần III & IV
-                const p3 = origP3.map(q => ({ ...q }));
-                const p4 = origP4.map(q => ({ ...q }));
-
-                return { code, p1, p2, p3, p4 };
+                const set = shufflePartSet(questionBank, rng, opts);
+                return { code, isSplitHisGeo: false, history: null, geography: null, ...set };
             });
 
             examsDirty = false;
@@ -2817,7 +3078,7 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
             }
             renderPreviewTabsBar();
             renderA4Preview();
-            if (notify) showToast(`Đã trộn thành công ${generatedExams.length} mã đề (Seed: ${baseSeed}) và cập nhật Ma trận!`, "success");
+            if (notify) showToast(`Đã trộn thành công ${generatedExams.length} mã đề (Seed: ${baseSeed})${isSplitHisGeo ? ' — Giữ nguyên tách riêng Lịch sử & Địa lí!' : ' và cập nhật Ma trận!'}`, "success");
         }
 
         function ensureGeneratedExams() {
@@ -2886,14 +3147,30 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
         // 10. TỔNG HỢP DỮ LIỆU MA TRẬN ĐỀ & BẢN ĐẶC TẢ (TT 27 & CV 7991)
         // =========================================================================
         function getOrderedOriginalQuestions() {
-            const ordered = [
-                ...questionBank.filter(q => q.part === 1),
-                ...questionBank.filter(q => q.part === 2),
-                ...questionBank.filter(q => q.part === 3),
-                ...questionBank.filter(q => q.part === 4)
-            ];
+            const isSplit = isHistoryGeographySubject();
+            let ordered = [];
+            if (isSplit) {
+                ensureQuestionSubDisciplines();
+                const byPart = arr => [
+                    ...arr.filter(q => q.part === 1),
+                    ...arr.filter(q => q.part === 2),
+                    ...arr.filter(q => q.part === 3),
+                    ...arr.filter(q => q.part === 4)
+                ];
+                const histList = byPart(questionBank.filter(q => detectSubDiscipline(q) === 'HISTORY'));
+                const geoList = byPart(questionBank.filter(q => detectSubDiscipline(q) === 'GEOGRAPHY'));
+                ordered = [...histList, ...geoList];
+            } else {
+                ordered = [
+                    ...questionBank.filter(q => q.part === 1),
+                    ...questionBank.filter(q => q.part === 2),
+                    ...questionBank.filter(q => q.part === 3),
+                    ...questionBank.filter(q => q.part === 4)
+                ];
+            }
             return ordered.map((q, idx) => ({
                 ...q,
+                subDiscipline: isSplit ? detectSubDiscipline(q) : '',
                 seqNum: idx + 1,
                 pts: parseFloat(q.points) || 0,
                 topicSafe: (q.topic && q.topic.trim()) ? q.topic.trim() : `Chủ đề trọng tâm`,
@@ -2903,14 +3180,17 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
         }
 
         function buildMatrixDataset() {
+            const isSplitHisGeo = isHistoryGeographySubject();
             const items = getOrderedOriginalQuestions();
             const totalPts = Math.round(items.reduce((s, q) => s + q.pts, 0) * 100) / 100 || 1;
 
-            // Gom nhóm cho Tiểu học (TT27): theo Mạch kiến thức (topic)
+            // Gom nhóm cho Tiểu học (TT27): theo (Phân môn +) Mạch kiến thức (topic)
             const topicMap = new Map();
             items.forEach(q => {
-                if (!topicMap.has(q.topicSafe)) {
-                    topicMap.set(q.topicSafe, {
+                const mapKey = isSplitHisGeo ? `${q.subDiscipline}::${q.topicSafe}` : q.topicSafe;
+                if (!topicMap.has(mapKey)) {
+                    topicMap.set(mapKey, {
+                        subDiscipline: q.subDiscipline || '',
                         topic: q.topicSafe,
                         items: [],
                         units: new Map(),
@@ -2920,7 +3200,7 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                         totalPts: 0
                     });
                 }
-                const g = topicMap.get(q.topicSafe);
+                const g = topicMap.get(mapKey);
                 g.items.push(q);
                 g.totalPts = Math.round((g.totalPts + q.pts) * 100) / 100;
                 const isTL = q.part === 4;
@@ -2940,6 +3220,7 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                     const sumLvl = (lvl) => uItems.filter(x => x.level === lvl);
                     const rowPts = Math.round(uItems.reduce((s, x) => s + x.pts, 0) * 100) / 100;
                     rows7991.push({
+                        subDiscipline: g.subDiscipline || '',
                         topic: g.topic,
                         topicRowSpan: uIdx === 0 ? unitEntries.length : 0,
                         unit: unitName,
@@ -2955,7 +3236,7 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                 });
             });
 
-            return { items, totalPts, topicGroups: Array.from(topicMap.values()), rows7991 };
+            return { isSplitHisGeo, items, totalPts, topicGroups: Array.from(topicMap.values()), rows7991 };
         }
 
         function sumPtsOf(arr) {
@@ -2978,10 +3259,88 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
         // =========================================================================
         // 11. RENDER HTML CHUẨN A4: ĐỀ THI, ĐÁP ÁN, MA TRẬN (TT27/CV7991), ĐẶC TẢ
         // =========================================================================
+        function renderExamPartsBlockHtml(partSet, counterRef, showAnswers, compactRoman = false) {
+            let html = '';
+            const romans = ['I', 'II', 'III', 'IV'];
+            let romanIdx = 0;
+            const partHeading = (fixedLabel, title, subNote) => {
+                const label = compactRoman ? `${romans[romanIdx++]}. ${title}` : `${fixedLabel}. ${title}`;
+                const sub = subNote ? ` <span style="font-weight:400; font-style:italic;">(${subNote})</span>` : '';
+                return `<div style="font-weight:700; margin:${compactRoman ? '7px 0 5px 0; font-size:12pt;' : '10px 0 6px 0; font-size:12.5pt;'}">${label}${sub}</div>`;
+            };
+
+            // Phần I: Trắc nghiệm 4 lựa chọn
+            if (partSet.p1 && partSet.p1.length > 0) {
+                html += partHeading('PHẦN I', 'TRẮC NGHIỆM NHIỀU LỰA CHỌN', 'Chọn phương án đúng nhất');
+                partSet.p1.forEach(q => {
+                    const colsCls = getMcColsClass(q.options);
+                    html += `
+                        <div style="margin-bottom:7px; break-inside:avoid;">
+                            <div><strong>Câu ${counterRef.num++} (${formatPts(q.points)}đ):</strong> ${escapeHtml(q.question)}</div>
+                            <div class="mc-options-grid ${colsCls}">
+                                ${(q.options || []).map((opt, oi) => {
+                                    const letter = String.fromCharCode(65 + oi);
+                                    const isCor = showAnswers && oi === q.correctIndex;
+                                    return `<div class="${isCor ? 'ans-highlight' : ''}"><strong>${letter}.</strong> ${escapeHtml(opt)}</div>`;
+                                }).join('')}
+                            </div>
+                        </div>`;
+                });
+            }
+
+            // Phần II: Trắc nghiệm Đúng / Sai
+            if (partSet.p2 && partSet.p2.length > 0) {
+                html += partHeading('PHẦN II', 'TRẮC NGHIỆM ĐÚNG – SAI', 'Trong mỗi ý a, b, c, d thí sinh chọn Đúng hoặc Sai');
+                partSet.p2.forEach(q => {
+                    html += `
+                        <div style="margin-bottom:8px; break-inside:avoid;">
+                            <div><strong>Câu ${counterRef.num++} (${formatPts(q.points)}đ):</strong> ${escapeHtml(q.question)}</div>
+                            <div style="padding-left:16px; margin-top:3px;">
+                                ${(q.subItems || []).map((s, si) => {
+                                    const letter = String.fromCharCode(97 + si);
+                                    const ansTag = showAnswers ? ` <span class="ans-highlight">[${s.isTrue ? 'Đúng' : 'Sai'}]</span>` : '';
+                                    return `<div style="margin-bottom:2px;"><strong>${letter})</strong> ${escapeHtml(s.text)}${ansTag}</div>`;
+                                }).join('')}
+                            </div>
+                        </div>`;
+                });
+            }
+
+            // Phần III: Trả lời ngắn
+            if (partSet.p3 && partSet.p3.length > 0) {
+                html += partHeading('PHẦN III', 'TRẮC NGHIỆM TRẢ LỜI NGẮN', 'Ghi kết quả vào phần trả lời');
+                partSet.p3.forEach(q => {
+                    const ansSpan = showAnswers ? `<span class="ans-highlight"> ${escapeHtml(q.shortAnswer || '(Chưa nhập)')}</span>` : ' ...................................................';
+                    html += `
+                        <div style="margin-bottom:7px; break-inside:avoid;">
+                            <div><strong>Câu ${counterRef.num++} (${formatPts(q.points)}đ):</strong> ${escapeHtml(q.question)}</div>
+                            <div style="margin-top:3px;"><em>Trả lời:</em>${ansSpan}</div>
+                        </div>`;
+                });
+            }
+
+            // Phần IV: Tự luận
+            if (partSet.p4 && partSet.p4.length > 0) {
+                html += partHeading('PHẦN IV', 'TỰ LUẬN', '');
+                partSet.p4.forEach(q => {
+                    const guideHtml = showAnswers && q.essayGuide
+                        ? `<div style="margin-top:4px; padding:5px 8px; border:1px dashed #dc2626; color:#991b1b; font-size:11.5pt;"><strong>Hướng dẫn chấm:</strong> ${escapeHtml(q.essayGuide)}</div>`
+                        : `<div class="essay-lines"><div class="essay-line"></div><div class="essay-line"></div><div class="essay-line"></div></div>`;
+                    html += `
+                        <div style="margin-bottom:9px; break-inside:avoid;">
+                            <div><strong>Câu ${counterRef.num++} (${formatPts(q.points)}đ):</strong> ${escapeHtml(q.question)}</div>
+                            ${guideHtml}
+                        </div>`;
+                });
+            }
+
+            return html;
+        }
+
         function renderExamHtml(exam, showAnswers) {
             const m = getSchoolMeta();
             const isTH = m.boxStyle === 'TH';
-            let qCounter = 1;
+            const counterRef = { num: 1 };
 
             // Tiêu đề đầu trang: tên trường 02 dòng cân đối, TUYỆT ĐỐI KHÔNG GẠCH CHÂN
             const headerHtml = `
@@ -3066,70 +3425,19 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                 </table>`;
 
             let bodyHtml = '';
-
-            // Phần I: Trắc nghiệm 4 lựa chọn
-            if (exam.p1.length > 0) {
-                bodyHtml += `<div style="font-weight:700; margin:10px 0 6px 0; font-size:12.5pt;">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN <span style="font-weight:400; font-style:italic;">(Chọn phương án đúng nhất)</span></div>`;
-                exam.p1.forEach(q => {
-                    const colsCls = getMcColsClass(q.options);
-                    bodyHtml += `
-                        <div style="margin-bottom:7px; break-inside:avoid;">
-                            <div><strong>Câu ${qCounter++} (${formatPts(q.points)}đ):</strong> ${escapeHtml(q.question)}</div>
-                            <div class="mc-options-grid ${colsCls}">
-                                ${(q.options || []).map((opt, oi) => {
-                                    const letter = String.fromCharCode(65 + oi);
-                                    const isCor = showAnswers && oi === q.correctIndex;
-                                    return `<div class="${isCor ? 'ans-highlight' : ''}"><strong>${letter}.</strong> ${escapeHtml(opt)}</div>`;
-                                }).join('')}
-                            </div>
-                        </div>`;
-                });
-            }
-
-            // Phần II: Trắc nghiệm Đúng / Sai
-            if (exam.p2.length > 0) {
-                bodyHtml += `<div style="font-weight:700; margin:10px 0 6px 0; font-size:12.5pt;">PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI <span style="font-weight:400; font-style:italic;">(Trong mỗi ý a, b, c, d thí sinh chọn Đúng hoặc Sai)</span></div>`;
-                exam.p2.forEach(q => {
-                    bodyHtml += `
-                        <div style="margin-bottom:8px; break-inside:avoid;">
-                            <div><strong>Câu ${qCounter++} (${formatPts(q.points)}đ):</strong> ${escapeHtml(q.question)}</div>
-                            <div style="padding-left:16px; margin-top:3px;">
-                                ${(q.subItems || []).map((s, si) => {
-                                    const letter = String.fromCharCode(97 + si);
-                                    const ansTag = showAnswers ? ` <span class="ans-highlight">[${s.isTrue ? 'Đúng' : 'Sai'}]</span>` : '';
-                                    return `<div style="margin-bottom:2px;"><strong>${letter})</strong> ${escapeHtml(s.text)}${ansTag}</div>`;
-                                }).join('')}
-                            </div>
-                        </div>`;
-                });
-            }
-
-            // Phần III: Trả lời ngắn
-            if (exam.p3.length > 0) {
-                bodyHtml += `<div style="font-weight:700; margin:10px 0 6px 0; font-size:12.5pt;">PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN <span style="font-weight:400; font-style:italic;">(Ghi kết quả vào phần trả lời)</span></div>`;
-                exam.p3.forEach(q => {
-                    const ansSpan = showAnswers ? `<span class="ans-highlight"> ${escapeHtml(q.shortAnswer || '(Chưa nhập)')}</span>` : ' ...................................................';
-                    bodyHtml += `
-                        <div style="margin-bottom:7px; break-inside:avoid;">
-                            <div><strong>Câu ${qCounter++} (${formatPts(q.points)}đ):</strong> ${escapeHtml(q.question)}</div>
-                            <div style="margin-top:3px;"><em>Trả lời:</em>${ansSpan}</div>
-                        </div>`;
-                });
-            }
-
-            // Phần IV: Tự luận
-            if (exam.p4.length > 0) {
-                bodyHtml += `<div style="font-weight:700; margin:10px 0 6px 0; font-size:12.5pt;">PHẦN IV. TỰ LUẬN</div>`;
-                exam.p4.forEach(q => {
-                    const guideHtml = showAnswers && q.essayGuide
-                        ? `<div style="margin-top:4px; padding:5px 8px; border:1px dashed #dc2626; color:#991b1b; font-size:11.5pt;"><strong>Hướng dẫn chấm:</strong> ${escapeHtml(q.essayGuide)}</div>`
-                        : `<div class="essay-lines"><div class="essay-line"></div><div class="essay-line"></div><div class="essay-line"></div></div>`;
-                    bodyHtml += `
-                        <div style="margin-bottom:9px; break-inside:avoid;">
-                            <div><strong>Câu ${qCounter++} (${formatPts(q.points)}đ):</strong> ${escapeHtml(q.question)}</div>
-                            ${guideHtml}
-                        </div>`;
-                });
+            if (exam.isSplitHisGeo) {
+                if (countPartSetQuestions(exam.history) > 0) {
+                    const hPts = sumPartSetPoints(exam.history);
+                    bodyHtml += `<div style="font-weight:700; margin:12px 0 6px 0; padding:4px 8px; background:#f8fafc; border-left:3.5px solid #000; font-size:13pt; text-transform:uppercase;">A. PHÂN MÔN LỊCH SỬ (${formatPts(hPts)} điểm)</div>`;
+                    bodyHtml += renderExamPartsBlockHtml(exam.history, counterRef, showAnswers, true);
+                }
+                if (countPartSetQuestions(exam.geography) > 0) {
+                    const gPts = sumPartSetPoints(exam.geography);
+                    bodyHtml += `<div style="font-weight:700; margin:14px 0 6px 0; padding:4px 8px; background:#f8fafc; border-left:3.5px solid #000; font-size:13pt; text-transform:uppercase;">B. PHÂN MÔN ĐỊA LÍ (${formatPts(gPts)} điểm)</div>`;
+                    bodyHtml += renderExamPartsBlockHtml(exam.geography, counterRef, showAnswers, true);
+                }
+            } else {
+                bodyHtml += renderExamPartsBlockHtml(exam, counterRef, showAnswers, false);
             }
 
             bodyHtml += `<div style="text-align:center; font-weight:700; margin-top:16px; letter-spacing:1px;">--- HẾT ---</div>`;
@@ -3137,10 +3445,105 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
             return `<div class="a4-paper">${headerHtml}${studentBoxHtml}${bodyHtml}</div>`;
         }
 
+        function renderAnswerKeySectionHtml(exams, getPartSet, counterRef, compactRoman = false) {
+            const firstSet = getPartSet(exams[0]) || { p1: [], p2: [], p3: [], p4: [] };
+            let html = '';
+            const romans = ['I', 'II', 'III', 'IV'];
+            let rIdx = 0;
+            const secTitle = (fixed, text) => `<div style="font-weight:700; margin-top:8px;">${compactRoman ? romans[rIdx++] : fixed}. ${text}</div>`;
+
+            if (firstSet.p1.length > 0) {
+                const startNum = counterRef.num;
+                counterRef.num += firstSet.p1.length;
+                html += secTitle('I', 'BẢNG ĐÁP ÁN TRẮC NGHIỆM NHIỀU LỰA CHỌN') + `
+                    <table class="key-table">
+                        <thead>
+                            <tr>
+                                <th style="width:70px;">Câu</th>
+                                ${exams.map(ex => `<th>Mã đề ${escapeHtml(ex.code)}</th>`).join('')}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${firstSet.p1.map((_, i) => `
+                                <tr>
+                                    <td style="text-align:center; font-weight:700;">Câu ${startNum + i}</td>
+                                    ${exams.map(ex => {
+                                        const q = getPartSet(ex)?.p1?.[i];
+                                        const letter = q ? String.fromCharCode(65 + (q.correctIndex ?? 0)) : '-';
+                                        return `<td style="text-align:center; font-weight:700;">${letter}</td>`;
+                                    }).join('')}
+                                </tr>`).join('')}
+                        </tbody>
+                    </table>`;
+            }
+
+            if (firstSet.p2.length > 0) {
+                const startNum = counterRef.num;
+                counterRef.num += firstSet.p2.length;
+                html += secTitle('II', 'BẢNG ĐÁP ÁN TRẮC NGHIỆM ĐÚNG / SAI') + `
+                    <table class="key-table">
+                        <thead>
+                            <tr>
+                                <th style="width:70px;">Câu</th>
+                                ${exams.map(ex => `<th>Mã đề ${escapeHtml(ex.code)}</th>`).join('')}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${firstSet.p2.map((_, i) => `
+                                <tr>
+                                    <td style="text-align:center; font-weight:700;">Câu ${startNum + i}</td>
+                                    ${exams.map(ex => {
+                                        const q = getPartSet(ex)?.p2?.[i];
+                                        const str = q ? (q.subItems || []).map((s, si) => `${String.fromCharCode(97 + si)}:${s.isTrue ? 'Đ' : 'S'}`).join(' | ') : '-';
+                                        return `<td style="text-align:center; font-size:10.5pt;">${str}</td>`;
+                                    }).join('')}
+                                </tr>`).join('')}
+                        </tbody>
+                    </table>`;
+            }
+
+            if (firstSet.p3.length > 0) {
+                const startNum = counterRef.num;
+                counterRef.num += firstSet.p3.length;
+                html += secTitle('III', 'ĐÁP ÁN TRẢ LỜI NGẮN') + `
+                    <table class="key-table">
+                        <thead><tr><th style="width:80px;">Câu</th><th>Đáp án chuẩn</th><th style="width:90px;">Điểm</th></tr></thead>
+                        <tbody>
+                            ${firstSet.p3.map((q, i) => `
+                                <tr>
+                                    <td style="text-align:center; font-weight:700;">Câu ${startNum + i}</td>
+                                    <td style="font-weight:700;">${escapeHtml(q.shortAnswer || '')}</td>
+                                    <td style="text-align:center;">${formatPts(q.points)} đ</td>
+                                </tr>`).join('')}
+                        </tbody>
+                    </table>`;
+            }
+
+            if (firstSet.p4.length > 0) {
+                const startNum = counterRef.num;
+                counterRef.num += firstSet.p4.length;
+                html += secTitle('IV', 'HƯỚNG DẪN CHẤM & BIỂU ĐIỂM TỰ LUẬN') + `
+                    <table class="key-table">
+                        <thead><tr><th style="width:80px;">Câu</th><th>Nội dung gợi ý chấm &amp; biểu điểm thành phần</th><th style="width:85px;">Điểm</th></tr></thead>
+                        <tbody>
+                            ${firstSet.p4.map((q, i) => `
+                                <tr>
+                                    <td style="text-align:center; font-weight:700; vertical-align:top;">Câu ${startNum + i}</td>
+                                    <td style="vertical-align:top;">${escapeHtml(q.essayGuide || 'Giáo viên căn cứ bài làm thực tế để chấm điểm tương ứng.')}</td>
+                                    <td style="text-align:center; font-weight:700; vertical-align:top;">${formatPts(q.points)} đ</td>
+                                </tr>`).join('')}
+                        </tbody>
+                    </table>`;
+            }
+
+            return html;
+        }
+
         function renderAnswerKeyHtml() {
             const m = getSchoolMeta();
             const exams = generatedExams;
-            const firstEx = exams[0] || { p1: [], p2: [], p3: [], p4: [] };
+            const firstEx = exams[0] || { isSplitHisGeo: false, p1: [], p2: [], p3: [], p4: [] };
+            const counterRef = { num: 1 };
 
             let html = `
                 <div class="a4-paper">
@@ -3161,83 +3564,17 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                         </tr>
                     </table>`;
 
-            if (firstEx.p1.length > 0) {
-                html += `<div style="font-weight:700; margin-top:8px;">I. BẢNG ĐÁP ÁN PHẦN I – TRẮC NGHIỆM NHIỀU LỰA CHỌN</div>
-                    <table class="key-table">
-                        <thead>
-                            <tr>
-                                <th style="width:70px;">Câu</th>
-                                ${exams.map(ex => `<th>Mã đề ${escapeHtml(ex.code)}</th>`).join('')}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${firstEx.p1.map((_, i) => `
-                                <tr>
-                                    <td style="text-align:center; font-weight:700;">Câu ${i + 1}</td>
-                                    ${exams.map(ex => {
-                                        const q = ex.p1[i];
-                                        const letter = q ? String.fromCharCode(65 + (q.correctIndex ?? 0)) : '-';
-                                        return `<td style="text-align:center; font-weight:700;">${letter}</td>`;
-                                    }).join('')}
-                                </tr>`).join('')}
-                        </tbody>
-                    </table>`;
-            }
-
-            if (firstEx.p2.length > 0) {
-                const startNum = firstEx.p1.length + 1;
-                html += `<div style="font-weight:700; margin-top:10px;">II. BẢNG ĐÁP ÁN PHẦN II – TRẮC NGHIỆM ĐÚNG / SAI</div>
-                    <table class="key-table">
-                        <thead>
-                            <tr>
-                                <th style="width:70px;">Câu</th>
-                                ${exams.map(ex => `<th>Mã đề ${escapeHtml(ex.code)}</th>`).join('')}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${firstEx.p2.map((_, i) => `
-                                <tr>
-                                    <td style="text-align:center; font-weight:700;">Câu ${startNum + i}</td>
-                                    ${exams.map(ex => {
-                                        const q = ex.p2[i];
-                                        const str = q ? (q.subItems || []).map((s, si) => `${String.fromCharCode(97 + si)}:${s.isTrue ? 'Đ' : 'S'}`).join(' | ') : '-';
-                                        return `<td style="text-align:center; font-size:10.5pt;">${str}</td>`;
-                                    }).join('')}
-                                </tr>`).join('')}
-                        </tbody>
-                    </table>`;
-            }
-
-            if (firstEx.p3.length > 0) {
-                const startNum = firstEx.p1.length + firstEx.p2.length + 1;
-                html += `<div style="font-weight:700; margin-top:10px;">III. ĐÁP ÁN PHẦN III – TRẢ LỜI NGẮN</div>
-                    <table class="key-table">
-                        <thead><tr><th style="width:80px;">Câu</th><th>Đáp án chuẩn</th><th style="width:90px;">Điểm</th></tr></thead>
-                        <tbody>
-                            ${firstEx.p3.map((q, i) => `
-                                <tr>
-                                    <td style="text-align:center; font-weight:700;">Câu ${startNum + i}</td>
-                                    <td style="font-weight:700;">${escapeHtml(q.shortAnswer || '')}</td>
-                                    <td style="text-align:center;">${formatPts(q.points)} đ</td>
-                                </tr>`).join('')}
-                        </tbody>
-                    </table>`;
-            }
-
-            if (firstEx.p4.length > 0) {
-                const startNum = firstEx.p1.length + firstEx.p2.length + firstEx.p3.length + 1;
-                html += `<div style="font-weight:700; margin-top:10px;">IV. HƯỚNG DẪN CHẤM &amp; BIỂU ĐIỂM PHẦN IV – TỰ LUẬN</div>
-                    <table class="key-table">
-                        <thead><tr><th style="width:80px;">Câu</th><th>Nội dung gợi ý chấm &amp; biểu điểm thành phần</th><th style="width:85px;">Điểm</th></tr></thead>
-                        <tbody>
-                            ${firstEx.p4.map((q, i) => `
-                                <tr>
-                                    <td style="text-align:center; font-weight:700; vertical-align:top;">Câu ${startNum + i}</td>
-                                    <td style="vertical-align:top;">${escapeHtml(q.essayGuide || 'Giáo viên căn cứ bài làm thực tế để chấm điểm tương ứng.')}</td>
-                                    <td style="text-align:center; font-weight:700; vertical-align:top;">${formatPts(q.points)} đ</td>
-                                </tr>`).join('')}
-                        </tbody>
-                    </table>`;
+            if (firstEx.isSplitHisGeo) {
+                if (countPartSetQuestions(firstEx.history) > 0) {
+                    html += `<div style="font-weight:700; margin:10px 0 4px 0; padding:3px 8px; background:#f8fafc; border-left:3px solid #000; font-size:12.5pt;">A. PHÂN MÔN LỊCH SỬ (${formatPts(sumPartSetPoints(firstEx.history))} điểm)</div>`;
+                    html += renderAnswerKeySectionHtml(exams, ex => ex.history, counterRef, true);
+                }
+                if (countPartSetQuestions(firstEx.geography) > 0) {
+                    html += `<div style="font-weight:700; margin:14px 0 4px 0; padding:3px 8px; background:#f8fafc; border-left:3px solid #000; font-size:12.5pt;">B. PHÂN MÔN ĐỊA LÍ (${formatPts(sumPartSetPoints(firstEx.geography))} điểm)</div>`;
+                    html += renderAnswerKeySectionHtml(exams, ex => ex.geography, counterRef, true);
+                }
+            } else {
+                html += renderAnswerKeySectionHtml(exams, ex => ex, counterRef, false);
             }
 
             html += `
@@ -3301,7 +3638,16 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
             if (isTH) {
                 // ===== MA TRẬN TIỂU HỌC CHUẨN THÔNG TƯ 27/2020/TT-BGDĐT =====
                 let rowsHtml = '';
+                let lastSub = '';
                 ds.topicGroups.forEach((g, idx) => {
+                    if (ds.isSplitHisGeo && g.subDiscipline !== lastSub) {
+                        lastSub = g.subDiscipline;
+                        const subPts = sumPtsOf(ds.items.filter(q => q.subDiscipline === lastSub));
+                        const subTitle = lastSub === 'HISTORY'
+                            ? `A. PHÂN MÔN LỊCH SỬ (${formatPts(subPts)} điểm)`
+                            : `B. PHÂN MÔN ĐỊA LÍ (${formatPts(subPts)} điểm)`;
+                        rowsHtml += `<tr><td colspan="12" class="cell-left" style="background:#e2e8f0; font-weight:700; text-transform:uppercase;">${subTitle}</td></tr>`;
+                    }
                     const totTN = [...g.m1.tn, ...g.m2.tn, ...g.m3.tn];
                     const totTL = [...g.m1.tl, ...g.m2.tl, ...g.m3.tl];
                     const pct = Math.round((g.totalPts / ds.totalPts) * 100);
@@ -3419,7 +3765,17 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
 
             // ===== MA TRẬN THCS CHUẨN CÔNG VĂN 7991/BGDĐT-GDTrH =====
             let topicIdx = 0;
+            let lastSub7991 = '';
             const rowsHtml = ds.rows7991.map(r => {
+                let bannerRow = '';
+                if (ds.isSplitHisGeo && r.subDiscipline !== lastSub7991) {
+                    lastSub7991 = r.subDiscipline;
+                    const subPts = sumPtsOf(ds.items.filter(q => q.subDiscipline === lastSub7991));
+                    const subTitle = lastSub7991 === 'HISTORY'
+                        ? `A. PHÂN MÔN LỊCH SỬ (${formatPts(subPts)} điểm)`
+                        : `B. PHÂN MÔN ĐỊA LÍ (${formatPts(subPts)} điểm)`;
+                    bannerRow = `<tr><td colspan="19" class="cell-left" style="background:#e2e8f0; font-weight:700; text-transform:uppercase;">${subTitle}</td></tr>`;
+                }
                 let firstCols = '';
                 if (r.topicRowSpan > 0) {
                     topicIdx++;
@@ -3427,7 +3783,7 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                         <td rowspan="${r.topicRowSpan}" class="cell-center"><strong>${topicIdx}</strong></td>
                         <td rowspan="${r.topicRowSpan}" class="cell-left"><strong>${escapeHtml(r.topic)}</strong></td>`;
                 }
-                return `
+                return bannerRow + `
                     <tr>
                         ${firstCols}
                         <td class="cell-left">${escapeHtml(r.unit)}</td>
@@ -3567,7 +3923,17 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
 
             if (isTH) {
                 let topicIdx = 0;
+                let lastSubSpecTH = '';
                 const rowsHtml = ds.rows7991.map(r => {
+                    let bannerRow = '';
+                    if (ds.isSplitHisGeo && r.subDiscipline !== lastSubSpecTH) {
+                        lastSubSpecTH = r.subDiscipline;
+                        const subPts = sumPtsOf(ds.items.filter(q => q.subDiscipline === lastSubSpecTH));
+                        const subTitle = lastSubSpecTH === 'HISTORY'
+                            ? `A. PHÂN MÔN LỊCH SỬ (${formatPts(subPts)} điểm)`
+                            : `B. PHÂN MÔN ĐỊA LÍ (${formatPts(subPts)} điểm)`;
+                        bannerRow = `<tr><td colspan="8" class="cell-left" style="background:#e2e8f0; font-weight:700; text-transform:uppercase;">${subTitle}</td></tr>`;
+                    }
                     let firstCols = '';
                     if (r.topicRowSpan > 0) {
                         topicIdx++;
@@ -3584,7 +3950,7 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                         if (tl.length) parts.push(`${tl.length} TL (${tl.map(x => 'C' + x.seqNum).join(', ')})`);
                         return parts.join('<br>');
                     };
-                    return `
+                    return bannerRow + `
                         <tr>
                             ${firstCols}
                             <td class="cell-left">${escapeHtml(r.unit)}</td>
@@ -3632,7 +3998,17 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
 
             // ===== BẢN ĐẶC TẢ THCS CHUẨN CÔNG VĂN 7991 =====
             let topicIdx = 0;
+            let lastSubSpec7991 = '';
             const rowsHtml = ds.rows7991.map(r => {
+                let bannerRow = '';
+                if (ds.isSplitHisGeo && r.subDiscipline !== lastSubSpec7991) {
+                    lastSubSpec7991 = r.subDiscipline;
+                    const subPts = sumPtsOf(ds.items.filter(q => q.subDiscipline === lastSubSpec7991));
+                    const subTitle = lastSubSpec7991 === 'HISTORY'
+                        ? `A. PHÂN MÔN LỊCH SỬ (${formatPts(subPts)} điểm)`
+                        : `B. PHÂN MÔN ĐỊA LÍ (${formatPts(subPts)} điểm)`;
+                    bannerRow = `<tr><td colspan="16" class="cell-left" style="background:#e2e8f0; font-weight:700; text-transform:uppercase;">${subTitle}</td></tr>`;
+                }
                 let firstCols = '';
                 if (r.topicRowSpan > 0) {
                     topicIdx++;
@@ -3640,7 +4016,7 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                         <td rowspan="${r.topicRowSpan}" class="cell-center"><strong>${topicIdx}</strong></td>
                         <td rowspan="${r.topicRowSpan}" class="cell-left"><strong>${escapeHtml(r.topic)}</strong></td>`;
                 }
-                return `
+                return bannerRow + `
                     <tr>
                         ${firstCols}
                         <td class="cell-left">${escapeHtml(r.unit)}</td>
@@ -3908,6 +4284,73 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                 </w:tr>`, false);
         }
 
+        function buildExamPartsBlockDocxXml(partSet, counterRef, compactRoman = false) {
+            let body = '';
+            const romans = ['I', 'II', 'III', 'IV'];
+            let rIdx = 0;
+            const partHeader = (fixed, title, note) => {
+                const lbl = compactRoman ? `${romans[rIdx++]}. ${title}` : `${fixed}. ${title}`;
+                const runs = wRun(lbl + (note ? ' ' : ''), { bold: true, size: compactRoman ? 24 : 25 }) + (note ? wRun(`(${note})`, { italic: true, size: 23 }) : '');
+                return wPara(runs, { before: compactRoman ? 100 : 140, after: 50 });
+            };
+
+            if (partSet.p1 && partSet.p1.length > 0) {
+                body += partHeader('PHẦN I', 'TRẮC NGHIỆM NHIỀU LỰA CHỌN', 'Chọn phương án đúng nhất');
+                partSet.p1.forEach(q => {
+                    body += wPara(wRun(`Câu ${counterRef.num++} (${formatPts(q.points)}đ): `, { bold: true, size: 25 }) + wRun(q.question, { size: 25 }), { before: 60, after: 30 });
+                    const opts = q.options || [];
+                    const maxLen = Math.max(...opts.map(o => String(o || '').length), 0);
+                    if (maxLen <= 16 && opts.length === 4) {
+                        body += wSimpleTable(`<w:tr>${opts.map((o, i) => wCell(wPara(wRun(`${String.fromCharCode(65 + i)}. `, { bold: true, size: 25 }) + wRun(o, { size: 25 })), { widthPct: 1250, vAlign: 'top' })).join('')}</w:tr>`, false);
+                    } else if (maxLen <= 38 && opts.length === 4) {
+                        body += wSimpleTable(`
+                            <w:tr>
+                                ${wCell(wPara(wRun('A. ', { bold: true, size: 25 }) + wRun(opts[0] || '', { size: 25 })), { widthPct: 2500, vAlign: 'top' })}
+                                ${wCell(wPara(wRun('B. ', { bold: true, size: 25 }) + wRun(opts[1] || '', { size: 25 })), { widthPct: 2500, vAlign: 'top' })}
+                            </w:tr>
+                            <w:tr>
+                                ${wCell(wPara(wRun('C. ', { bold: true, size: 25 }) + wRun(opts[2] || '', { size: 25 })), { widthPct: 2500, vAlign: 'top' })}
+                                ${wCell(wPara(wRun('D. ', { bold: true, size: 25 }) + wRun(opts[3] || '', { size: 25 })), { widthPct: 2500, vAlign: 'top' })}
+                            </w:tr>`, false);
+                    } else {
+                        opts.forEach((o, i) => {
+                            body += wPara(wRun(`${String.fromCharCode(65 + i)}. `, { bold: true, size: 25 }) + wRun(o, { size: 25 }), { left: 260, after: 20 });
+                        });
+                    }
+                });
+            }
+
+            if (partSet.p2 && partSet.p2.length > 0) {
+                body += partHeader('PHẦN II', 'TRẮC NGHIỆM ĐÚNG – SAI', 'Chọn Đúng hoặc Sai ở mỗi ý a, b, c, d');
+                partSet.p2.forEach(q => {
+                    body += wPara(wRun(`Câu ${counterRef.num++} (${formatPts(q.points)}đ): `, { bold: true, size: 25 }) + wRun(q.question, { size: 25 }), { before: 60, after: 30 });
+                    (q.subItems || []).forEach((s, si) => {
+                        body += wPara(wRun(`${String.fromCharCode(97 + si)}) `, { bold: true, size: 25 }) + wRun(s.text, { size: 25 }), { left: 280, after: 25 });
+                    });
+                });
+            }
+
+            if (partSet.p3 && partSet.p3.length > 0) {
+                body += partHeader('PHẦN III', 'TRẮC NGHIỆM TRẢ LỜI NGẮN', '');
+                partSet.p3.forEach(q => {
+                    body += wPara(wRun(`Câu ${counterRef.num++} (${formatPts(q.points)}đ): `, { bold: true, size: 25 }) + wRun(q.question, { size: 25 }), { before: 60, after: 30 });
+                    body += wPara(wRun('Trả lời: ........................................................................', { italic: true, size: 24 }), { left: 240, after: 40 });
+                });
+            }
+
+            if (partSet.p4 && partSet.p4.length > 0) {
+                body += partHeader('PHẦN IV', 'TỰ LUẬN', '');
+                partSet.p4.forEach(q => {
+                    body += wPara(wRun(`Câu ${counterRef.num++} (${formatPts(q.points)}đ): `, { bold: true, size: 25 }) + wRun(q.question, { size: 25 }), { before: 60, after: 40 });
+                    body += wPara(wRun('.......................................................................................................................................................', { size: 22 }), { after: 60 });
+                    body += wPara(wRun('.......................................................................................................................................................', { size: 22 }), { after: 60 });
+                    body += wPara(wRun('.......................................................................................................................................................', { size: 22 }), { after: 80 });
+                });
+            }
+
+            return body;
+        }
+
         function buildExamDocxBytes(exam) {
             const m = getSchoolMeta();
             const isTH = m.boxStyle === 'TH';
@@ -3969,69 +4412,80 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                     </w:tr>`, true);
             }
 
-            let qNum = 1;
-            if (exam.p1.length > 0) {
-                body += wPara(wRun('PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN ', { bold: true, size: 25 }) + wRun('(Chọn phương án đúng nhất)', { italic: true, size: 24 }), { before: 140, after: 60 });
-                exam.p1.forEach(q => {
-                    body += wPara(wRun(`Câu ${qNum++} (${formatPts(q.points)}đ): `, { bold: true, size: 25 }) + wRun(q.question, { size: 25 }), { before: 60, after: 30 });
-                    const opts = q.options || [];
-                    const maxLen = Math.max(...opts.map(o => String(o || '').length), 0);
-                    if (maxLen <= 16 && opts.length === 4) {
-                        body += wSimpleTable(`<w:tr>${opts.map((o, i) => wCell(wPara(wRun(`${String.fromCharCode(65 + i)}. `, { bold: true, size: 25 }) + wRun(o, { size: 25 })), { widthPct: 1250, vAlign: 'top' })).join('')}</w:tr>`, false);
-                    } else if (maxLen <= 38 && opts.length === 4) {
-                        body += wSimpleTable(`
-                            <w:tr>
-                                ${wCell(wPara(wRun('A. ', { bold: true, size: 25 }) + wRun(opts[0] || '', { size: 25 })), { widthPct: 2500, vAlign: 'top' })}
-                                ${wCell(wPara(wRun('B. ', { bold: true, size: 25 }) + wRun(opts[1] || '', { size: 25 })), { widthPct: 2500, vAlign: 'top' })}
-                            </w:tr>
-                            <w:tr>
-                                ${wCell(wPara(wRun('C. ', { bold: true, size: 25 }) + wRun(opts[2] || '', { size: 25 })), { widthPct: 2500, vAlign: 'top' })}
-                                ${wCell(wPara(wRun('D. ', { bold: true, size: 25 }) + wRun(opts[3] || '', { size: 25 })), { widthPct: 2500, vAlign: 'top' })}
-                            </w:tr>`, false);
-                    } else {
-                        opts.forEach((o, i) => {
-                            body += wPara(wRun(`${String.fromCharCode(65 + i)}. `, { bold: true, size: 25 }) + wRun(o, { size: 25 }), { left: 260, after: 20 });
-                        });
-                    }
-                });
-            }
-
-            if (exam.p2.length > 0) {
-                body += wPara(wRun('PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI ', { bold: true, size: 25 }) + wRun('(Chọn Đúng hoặc Sai ở mỗi ý a, b, c, d)', { italic: true, size: 24 }), { before: 140, after: 60 });
-                exam.p2.forEach(q => {
-                    body += wPara(wRun(`Câu ${qNum++} (${formatPts(q.points)}đ): `, { bold: true, size: 25 }) + wRun(q.question, { size: 25 }), { before: 60, after: 30 });
-                    (q.subItems || []).forEach((s, si) => {
-                        body += wPara(wRun(`${String.fromCharCode(97 + si)}) `, { bold: true, size: 25 }) + wRun(s.text, { size: 25 }), { left: 280, after: 25 });
-                    });
-                });
-            }
-
-            if (exam.p3.length > 0) {
-                body += wPara(wRun('PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN', { bold: true, size: 25 }), { before: 140, after: 60 });
-                exam.p3.forEach(q => {
-                    body += wPara(wRun(`Câu ${qNum++} (${formatPts(q.points)}đ): `, { bold: true, size: 25 }) + wRun(q.question, { size: 25 }), { before: 60, after: 30 });
-                    body += wPara(wRun('Trả lời: ........................................................................', { italic: true, size: 24 }), { left: 240, after: 40 });
-                });
-            }
-
-            if (exam.p4.length > 0) {
-                body += wPara(wRun('PHẦN IV. TỰ LUẬN', { bold: true, size: 25 }), { before: 140, after: 60 });
-                exam.p4.forEach(q => {
-                    body += wPara(wRun(`Câu ${qNum++} (${formatPts(q.points)}đ): `, { bold: true, size: 25 }) + wRun(q.question, { size: 25 }), { before: 60, after: 40 });
-                    body += wPara(wRun('.......................................................................................................................................................', { size: 22 }), { after: 60 });
-                    body += wPara(wRun('.......................................................................................................................................................', { size: 22 }), { after: 60 });
-                    body += wPara(wRun('.......................................................................................................................................................', { size: 22 }), { after: 80 });
-                });
+            const counterRef = { num: 1 };
+            if (exam.isSplitHisGeo) {
+                if (countPartSetQuestions(exam.history) > 0) {
+                    body += wPara(wRun(`A. PHÂN MÔN LỊCH SỬ (${formatPts(sumPartSetPoints(exam.history))} điểm)`, { bold: true, size: 26 }), { before: 160, after: 40 });
+                    body += buildExamPartsBlockDocxXml(exam.history, counterRef, true);
+                }
+                if (countPartSetQuestions(exam.geography) > 0) {
+                    body += wPara(wRun(`B. PHÂN MÔN ĐỊA LÍ (${formatPts(sumPartSetPoints(exam.geography))} điểm)`, { bold: true, size: 26 }), { before: 180, after: 40 });
+                    body += buildExamPartsBlockDocxXml(exam.geography, counterRef, true);
+                }
+            } else {
+                body += buildExamPartsBlockDocxXml(exam, counterRef, false);
             }
 
             body += wPara(wRun('--- HẾT ---', { bold: true, size: 25 }), { align: 'center', before: 180 });
             return wrapDocxBytes(body, { landscape: false });
         }
 
+        function buildAnswerKeySectionDocxXml(exams, getPartSet, counterRef, compactRoman = false) {
+            const firstSet = getPartSet(exams[0]) || { p1: [], p2: [], p3: [], p4: [] };
+            let body = '';
+            const romans = ['I', 'II', 'III', 'IV'];
+            let rIdx = 0;
+            const secTitle = (fixed, text) => wPara(wRun(`${compactRoman ? romans[rIdx++] : fixed}. ${text}`, { bold: true, size: 24 }), { before: 120, after: 60 });
+
+            if (firstSet.p1.length > 0) {
+                const startNum = counterRef.num;
+                counterRef.num += firstSet.p1.length;
+                body += secTitle('I', 'BẢNG ĐÁP ÁN TRẮC NGHIỆM NHIỀU LỰA CHỌN');
+                const colW = Math.floor(4200 / Math.max(1, exams.length));
+                const headRow = `<w:tr>${wCell(wPara(wRun('Câu', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, shade: 'F1F5F9' })}${exams.map(ex => wCell(wPara(wRun(`Mã ${ex.code}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: colW, shade: 'F1F5F9' })).join('')}</w:tr>`;
+                const dataRows = firstSet.p1.map((_, i) => `<w:tr>${wCell(wPara(wRun(`Câu ${startNum + i}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800 })}${exams.map(ex => wCell(wPara(wRun(String.fromCharCode(65 + (getPartSet(ex)?.p1?.[i]?.correctIndex ?? 0)), { bold: true, size: 22 }), { align: 'center' }), { widthPct: colW })).join('')}</w:tr>`).join('');
+                body += wSimpleTable(headRow + dataRows, true);
+            }
+
+            if (firstSet.p2.length > 0) {
+                const startNum = counterRef.num;
+                counterRef.num += firstSet.p2.length;
+                body += secTitle('II', 'BẢNG ĐÁP ÁN TRẮC NGHIỆM ĐÚNG / SAI');
+                const colW = Math.floor(4200 / Math.max(1, exams.length));
+                const headRow = `<w:tr>${wCell(wPara(wRun('Câu', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, shade: 'F1F5F9' })}${exams.map(ex => wCell(wPara(wRun(`Mã ${ex.code}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: colW, shade: 'F1F5F9' })).join('')}</w:tr>`;
+                const dataRows = firstSet.p2.map((_, i) => `<w:tr>${wCell(wPara(wRun(`Câu ${startNum + i}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800 })}${exams.map(ex => {
+                    const str = (getPartSet(ex)?.p2?.[i]?.subItems || []).map((s, si) => `${String.fromCharCode(97 + si)}:${s.isTrue ? 'Đ' : 'S'}`).join(' | ');
+                    return wCell(wPara(wRun(str, { size: 20 }), { align: 'center' }), { widthPct: colW });
+                }).join('')}</w:tr>`).join('');
+                body += wSimpleTable(headRow + dataRows, true);
+            }
+
+            if (firstSet.p3.length > 0) {
+                const startNum = counterRef.num;
+                counterRef.num += firstSet.p3.length;
+                body += secTitle('III', 'ĐÁP ÁN TRẢ LỜI NGẮN');
+                const rows = `<w:tr>${wCell(wPara(wRun('Câu', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, shade: 'F1F5F9' })}${wCell(wPara(wRun('Đáp án chuẩn', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 3300, shade: 'F1F5F9' })}${wCell(wPara(wRun('Điểm', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 900, shade: 'F1F5F9' })}</w:tr>` +
+                    firstSet.p3.map((q, i) => `<w:tr>${wCell(wPara(wRun(`Câu ${startNum + i}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800 })}${wCell(wPara(wRun(q.shortAnswer || '', { bold: true, size: 22 })), { widthPct: 3300 })}${wCell(wPara(wRun(`${formatPts(q.points)} đ`, { size: 22 }), { align: 'center' }), { widthPct: 900 })}</w:tr>`).join('');
+                body += wSimpleTable(rows, true);
+            }
+
+            if (firstSet.p4.length > 0) {
+                const startNum = counterRef.num;
+                counterRef.num += firstSet.p4.length;
+                body += secTitle('IV', 'HƯỚNG DẪN CHẤM & BIỂU ĐIỂM TỰ LUẬN');
+                const rows = `<w:tr>${wCell(wPara(wRun('Câu', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, shade: 'F1F5F9' })}${wCell(wPara(wRun('Hướng dẫn chấm & Biểu điểm chi tiết', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 3400, shade: 'F1F5F9' })}${wCell(wPara(wRun('Điểm', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, shade: 'F1F5F9' })}</w:tr>` +
+                    firstSet.p4.map((q, i) => `<w:tr>${wCell(wPara(wRun(`Câu ${startNum + i}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, vAlign: 'top' })}${wCell(wPara(wRun(q.essayGuide || 'Chấm theo đáp án chi tiết của tổ chuyên môn.', { size: 22 })), { widthPct: 3400, vAlign: 'top' })}${wCell(wPara(wRun(`${formatPts(q.points)} đ`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, vAlign: 'top' })}</w:tr>`).join('');
+                body += wSimpleTable(rows, true);
+            }
+
+            return body;
+        }
+
         function buildAnswerKeyDocxBytes() {
             const m = getSchoolMeta();
             const exams = generatedExams;
-            const firstEx = exams[0] || { p1: [], p2: [], p3: [], p4: [] };
+            const firstEx = exams[0] || { isSplitHisGeo: false, p1: [], p2: [], p3: [], p4: [] };
+            const counterRef = { num: 1 };
             let body = '';
 
             body += wSimpleTable(`
@@ -4040,40 +4494,17 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                     ${wCell(wPara(wRun('HƯỚNG DẪN CHẤM & ĐÁP ÁN', { bold: true, size: 24 }), { align: 'center' }) + wPara(wRun(`${m.examTitle} • ${m.year}`, { bold: true, size: 22 }), { align: 'center' }) + wPara(wRun(m.subjectClass, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 2750 })}
                 </w:tr>`, false);
 
-            if (firstEx.p1.length > 0) {
-                body += wPara(wRun('I. BẢNG ĐÁP ÁN PHẦN I – TRẮC NGHIỆM NHIỀU LỰA CHỌN', { bold: true, size: 24 }), { before: 140, after: 60 });
-                const colW = Math.floor(4200 / Math.max(1, exams.length));
-                const headRow = `<w:tr>${wCell(wPara(wRun('Câu', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, shade: 'F1F5F9' })}${exams.map(ex => wCell(wPara(wRun(`Mã ${ex.code}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: colW, shade: 'F1F5F9' })).join('')}</w:tr>`;
-                const dataRows = firstEx.p1.map((_, i) => `<w:tr>${wCell(wPara(wRun(`Câu ${i + 1}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800 })}${exams.map(ex => wCell(wPara(wRun(String.fromCharCode(65 + (ex.p1[i]?.correctIndex ?? 0)), { bold: true, size: 22 }), { align: 'center' }), { widthPct: colW })).join('')}</w:tr>`).join('');
-                body += wSimpleTable(headRow + dataRows, true);
-            }
-
-            if (firstEx.p2.length > 0) {
-                const startNum = firstEx.p1.length + 1;
-                body += wPara(wRun('II. BẢNG ĐÁP ÁN PHẦN II – TRẮC NGHIỆM ĐÚNG / SAI', { bold: true, size: 24 }), { before: 140, after: 60 });
-                const colW = Math.floor(4200 / Math.max(1, exams.length));
-                const headRow = `<w:tr>${wCell(wPara(wRun('Câu', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, shade: 'F1F5F9' })}${exams.map(ex => wCell(wPara(wRun(`Mã ${ex.code}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: colW, shade: 'F1F5F9' })).join('')}</w:tr>`;
-                const dataRows = firstEx.p2.map((_, i) => `<w:tr>${wCell(wPara(wRun(`Câu ${startNum + i}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800 })}${exams.map(ex => {
-                    const str = (ex.p2[i]?.subItems || []).map((s, si) => `${String.fromCharCode(97 + si)}:${s.isTrue ? 'Đ' : 'S'}`).join(' | ');
-                    return wCell(wPara(wRun(str, { size: 20 }), { align: 'center' }), { widthPct: colW });
-                }).join('')}</w:tr>`).join('');
-                body += wSimpleTable(headRow + dataRows, true);
-            }
-
-            if (firstEx.p3.length > 0) {
-                const startNum = firstEx.p1.length + firstEx.p2.length + 1;
-                body += wPara(wRun('III. ĐÁP ÁN PHẦN III – TRẢ LỜI NGẮN', { bold: true, size: 24 }), { before: 140, after: 60 });
-                const rows = `<w:tr>${wCell(wPara(wRun('Câu', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, shade: 'F1F5F9' })}${wCell(wPara(wRun('Đáp án chuẩn', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 3300, shade: 'F1F5F9' })}${wCell(wPara(wRun('Điểm', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 900, shade: 'F1F5F9' })}</w:tr>` +
-                    firstEx.p3.map((q, i) => `<w:tr>${wCell(wPara(wRun(`Câu ${startNum + i}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800 })}${wCell(wPara(wRun(q.shortAnswer || '', { bold: true, size: 22 })), { widthPct: 3300 })}${wCell(wPara(wRun(`${formatPts(q.points)} đ`, { size: 22 }), { align: 'center' }), { widthPct: 900 })}</w:tr>`).join('');
-                body += wSimpleTable(rows, true);
-            }
-
-            if (firstEx.p4.length > 0) {
-                const startNum = firstEx.p1.length + firstEx.p2.length + firstEx.p3.length + 1;
-                body += wPara(wRun('IV. HƯỚNG DẪN CHẤM & BIỂU ĐIỂM PHẦN IV – TỰ LUẬN', { bold: true, size: 24 }), { before: 140, after: 60 });
-                const rows = `<w:tr>${wCell(wPara(wRun('Câu', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, shade: 'F1F5F9' })}${wCell(wPara(wRun('Hướng dẫn chấm & Biểu điểm chi tiết', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 3400, shade: 'F1F5F9' })}${wCell(wPara(wRun('Điểm', { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, shade: 'F1F5F9' })}</w:tr>` +
-                    firstEx.p4.map((q, i) => `<w:tr>${wCell(wPara(wRun(`Câu ${startNum + i}`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, vAlign: 'top' })}${wCell(wPara(wRun(q.essayGuide || 'Chấm theo đáp án chi tiết của tổ chuyên môn.', { size: 22 })), { widthPct: 3400, vAlign: 'top' })}${wCell(wPara(wRun(`${formatPts(q.points)} đ`, { bold: true, size: 22 }), { align: 'center' }), { widthPct: 800, vAlign: 'top' })}</w:tr>`).join('');
-                body += wSimpleTable(rows, true);
+            if (firstEx.isSplitHisGeo) {
+                if (countPartSetQuestions(firstEx.history) > 0) {
+                    body += wPara(wRun(`A. PHÂN MÔN LỊCH SỬ (${formatPts(sumPartSetPoints(firstEx.history))} điểm)`, { bold: true, size: 25 }), { before: 140, after: 40 });
+                    body += buildAnswerKeySectionDocxXml(exams, ex => ex.history, counterRef, true);
+                }
+                if (countPartSetQuestions(firstEx.geography) > 0) {
+                    body += wPara(wRun(`B. PHÂN MÔN ĐỊA LÍ (${formatPts(sumPartSetPoints(firstEx.geography))} điểm)`, { bold: true, size: 25 }), { before: 160, after: 40 });
+                    body += buildAnswerKeySectionDocxXml(exams, ex => ex.geography, counterRef, true);
+                }
+            } else {
+                body += buildAnswerKeySectionDocxXml(exams, ex => ex, counterRef, false);
             }
 
             return wrapDocxBytes(body, { landscape: false });
@@ -4124,7 +4555,16 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                         ${wCell('', { vMerge: 'continue', shade: 'F1F5F9' })}
                     </w:tr>`;
 
+                let lastSubDocxTH = '';
                 ds.topicGroups.forEach((g, idx) => {
+                    if (ds.isSplitHisGeo && g.subDiscipline !== lastSubDocxTH) {
+                        lastSubDocxTH = g.subDiscipline;
+                        const subPts = sumPtsOf(ds.items.filter(q => q.subDiscipline === lastSubDocxTH));
+                        const subTitle = lastSubDocxTH === 'HISTORY'
+                            ? `A. PHÂN MÔN LỊCH SỬ (${formatPts(subPts)} điểm)`
+                            : `B. PHÂN MÔN ĐỊA LÍ (${formatPts(subPts)} điểm)`;
+                        tblRows += `<w:tr>${tdC(subTitle, { bold: true, align: 'left', gridSpan: 12, shade: 'E2E8F0' })}</w:tr>`;
+                    }
                     const totTN = [...g.m1.tn, ...g.m2.tn, ...g.m3.tn];
                     const totTL = [...g.m1.tl, ...g.m2.tl, ...g.m3.tl];
                     const pct = Math.round((g.totalPts / ds.totalPts) * 100);
@@ -4203,7 +4643,16 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                 </w:tr>`;
 
             let tIdx = 0;
+            let lastSubDocx7991 = '';
             ds.rows7991.forEach(r => {
+                if (ds.isSplitHisGeo && r.subDiscipline !== lastSubDocx7991) {
+                    lastSubDocx7991 = r.subDiscipline;
+                    const subPts = sumPtsOf(ds.items.filter(q => q.subDiscipline === lastSubDocx7991));
+                    const subTitle = lastSubDocx7991 === 'HISTORY'
+                        ? `A. PHÂN MÔN LỊCH SỬ (${formatPts(subPts)} điểm)`
+                        : `B. PHÂN MÔN ĐỊA LÍ (${formatPts(subPts)} điểm)`;
+                    tblRows += `<w:tr>${tdC(subTitle, { bold: true, align: 'left', gridSpan: 19, shade: 'E2E8F0', size: 17 })}</w:tr>`;
+                }
                 let lead = '';
                 if (r.topicRowSpan > 0) {
                     tIdx++;
@@ -4300,7 +4749,16 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                     </w:tr>`;
 
                 let tIdx = 0;
+                let lastSubSpecDocxTH = '';
                 ds.rows7991.forEach(r => {
+                    if (ds.isSplitHisGeo && r.subDiscipline !== lastSubSpecDocxTH) {
+                        lastSubSpecDocxTH = r.subDiscipline;
+                        const subPts = sumPtsOf(ds.items.filter(q => q.subDiscipline === lastSubSpecDocxTH));
+                        const subTitle = lastSubSpecDocxTH === 'HISTORY'
+                            ? `A. PHÂN MÔN LỊCH SỬ (${formatPts(subPts)} điểm)`
+                            : `B. PHÂN MÔN ĐỊA LÍ (${formatPts(subPts)} điểm)`;
+                        tblRows += `<w:tr>${tdC(subTitle, { bold: true, align: 'left', gridSpan: 8, shade: 'E2E8F0' })}</w:tr>`;
+                    }
                     let lead = '';
                     if (r.topicRowSpan > 0) {
                         tIdx++;
@@ -4358,7 +4816,16 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                 </w:tr>`;
 
             let tIdx = 0;
+            let lastSubSpecDocx7991 = '';
             ds.rows7991.forEach(r => {
+                if (ds.isSplitHisGeo && r.subDiscipline !== lastSubSpecDocx7991) {
+                    lastSubSpecDocx7991 = r.subDiscipline;
+                    const subPts = sumPtsOf(ds.items.filter(q => q.subDiscipline === lastSubSpecDocx7991));
+                    const subTitle = lastSubSpecDocx7991 === 'HISTORY'
+                        ? `A. PHÂN MÔN LỊCH SỬ (${formatPts(subPts)} điểm)`
+                        : `B. PHÂN MÔN ĐỊA LÍ (${formatPts(subPts)} điểm)`;
+                    tblRows += `<w:tr>${tdC(subTitle, { bold: true, align: 'left', gridSpan: 16, shade: 'E2E8F0', size: 17 })}</w:tr>`;
+                }
                 let lead = '';
                 if (r.topicRowSpan > 0) {
                     tIdx++;
@@ -4460,28 +4927,41 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
             ensureGeneratedExams();
             const m = getSchoolMeta();
             const exams = generatedExams;
-            const firstEx = exams[0] || { p1: [], p2: [], p3: [], p4: [] };
+            const firstEx = exams[0] || { isSplitHisGeo: false, p1: [], p2: [], p3: [], p4: [] };
 
             // Sheet 1: Bảng đáp án các mã đề
             const s1 = [
                 [`${SCHOOL_LINE_1} ${SCHOOL_LINE_2} - ${m.examTitle} (${m.year})`],
                 [m.subjectClass],
                 [],
-                ['Phần', 'Câu', ...exams.map(ex => `Mã đề ${ex.code}`), 'Điểm']
+                ...(firstEx.isSplitHisGeo
+                    ? [['Phân môn', 'Phần', 'Câu', ...exams.map(ex => `Mã đề ${ex.code}`), 'Điểm']]
+                    : [['Phần', 'Câu', ...exams.map(ex => `Mã đề ${ex.code}`), 'Điểm']])
             ];
             let qNo = 1;
-            firstEx.p1.forEach((q, i) => {
-                s1.push(['Phần I (4LC)', `Câu ${qNo++}`, ...exams.map(ex => String.fromCharCode(65 + (ex.p1[i]?.correctIndex ?? 0))), formatPts(q.points)]);
-            });
-            firstEx.p2.forEach((q, i) => {
-                s1.push(['Phần II (Đ/S)', `Câu ${qNo++}`, ...exams.map(ex => (ex.p2[i]?.subItems || []).map((s, si) => `${String.fromCharCode(97 + si)}:${s.isTrue ? 'Đ' : 'S'}`).join(' | ')), formatPts(q.points)]);
-            });
-            firstEx.p3.forEach((q) => {
-                s1.push(['Phần III (TLN)', `Câu ${qNo++}`, ...exams.map(() => q.shortAnswer || ''), formatPts(q.points)]);
-            });
-            firstEx.p4.forEach((q) => {
-                s1.push(['Phần IV (TL)', `Câu ${qNo++}`, ...exams.map(() => 'Chấm theo HDC'), formatPts(q.points)]);
-            });
+            const pushPartRows = (getPartSet, subLabel) => {
+                const fs = getPartSet(firstEx) || { p1: [], p2: [], p3: [], p4: [] };
+                const prefix = firstEx.isSplitHisGeo ? [subLabel] : [];
+                fs.p1.forEach((q, i) => {
+                    s1.push([...prefix, 'Phần I (4LC)', `Câu ${qNo++}`, ...exams.map(ex => String.fromCharCode(65 + (getPartSet(ex)?.p1?.[i]?.correctIndex ?? 0))), formatPts(q.points)]);
+                });
+                fs.p2.forEach((q, i) => {
+                    s1.push([...prefix, 'Phần II (Đ/S)', `Câu ${qNo++}`, ...exams.map(ex => (getPartSet(ex)?.p2?.[i]?.subItems || []).map((s, si) => `${String.fromCharCode(97 + si)}:${s.isTrue ? 'Đ' : 'S'}`).join(' | ')), formatPts(q.points)]);
+                });
+                fs.p3.forEach((q) => {
+                    s1.push([...prefix, 'Phần III (TLN)', `Câu ${qNo++}`, ...exams.map(() => q.shortAnswer || ''), formatPts(q.points)]);
+                });
+                fs.p4.forEach((q) => {
+                    s1.push([...prefix, 'Phần IV (TL)', `Câu ${qNo++}`, ...exams.map(() => 'Chấm theo HDC'), formatPts(q.points)]);
+                });
+            };
+
+            if (firstEx.isSplitHisGeo) {
+                pushPartRows(ex => ex.history, 'Lịch sử');
+                pushPartRows(ex => ex.geography, 'Địa lí');
+            } else {
+                pushPartRows(ex => ex, '');
+            }
 
             // Sheet 2: Thống kê Ma trận đề
             const ds = buildMatrixDataset();
@@ -4489,10 +4969,16 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                 [`THỐNG KÊ MA TRẬN ĐỀ (${m.boxStyle === 'TH' ? 'THÔNG TƯ 27' : 'CÔNG VĂN 7991'})`],
                 [m.subjectClass],
                 [],
-                ['TT', 'Mạch KT / Chủ đề', 'Nội dung / Đơn vị kiến thức', 'M1 (Số câu)', 'M2 (Số câu)', 'M3 (Số câu)', 'Tổng điểm', 'Tỉ lệ %']
+                ...(ds.isSplitHisGeo
+                    ? [['TT', 'Phân môn', 'Mạch KT / Chủ đề', 'Nội dung / Đơn vị kiến thức', 'M1 (Số câu)', 'M2 (Số câu)', 'M3 (Số câu)', 'Tổng điểm', 'Tỉ lệ %']]
+                    : [['TT', 'Mạch KT / Chủ đề', 'Nội dung / Đơn vị kiến thức', 'M1 (Số câu)', 'M2 (Số câu)', 'M3 (Số câu)', 'Tổng điểm', 'Tỉ lệ %']])
             ];
             ds.rows7991.forEach((r, i) => {
-                s2.push([i + 1, r.topic, r.unit, r.tot.M1.length, r.tot.M2.length, r.tot.M3.length, formatPts(r.rowPts), `${r.pct}%`]);
+                if (ds.isSplitHisGeo) {
+                    s2.push([i + 1, r.subDiscipline === 'GEOGRAPHY' ? 'Địa lí' : 'Lịch sử', r.topic, r.unit, r.tot.M1.length, r.tot.M2.length, r.tot.M3.length, formatPts(r.rowPts), `${r.pct}%`]);
+                } else {
+                    s2.push([i + 1, r.topic, r.unit, r.tot.M1.length, r.tot.M2.length, r.tot.M3.length, formatPts(r.rowPts), `${r.pct}%`]);
+                }
             });
 
             const zip = new MiniZip();
