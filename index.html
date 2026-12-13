@@ -265,10 +265,123 @@
         <!-- HEADER TRANG WEB: TÊN TRƯỜNG 1 DÒNG GỌN ĐẸP CÂN ĐỐI -->
         <header class="bg-gradient-to-r from-[#09323d] via-[#0f4c5c] to-[#135d70] text-white shadow-lg border-b border-teal-900/40 sticky top-0 z-30">
             <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                <!-- Khu vực thương hiệu nhà trường (Cân chỉnh gọn, tên trường 1 dòng không xuống dòng) -->
+                <!-- Khu vực thương hiệu nhà trường (Gắn Logo Trường TH và THCS Nguyễn Hữu Cảnh) -->
                 <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-11 h-11 rounded-2xl bg-white/10 border border-amber-300/40 flex items-center justify-center shrink-0 shadow-inner">
-                        <i data-lucide="shield-check" class="w-6 h-6 text-amber-300"></i>
+                    <div id="school-logo-box" title="Logo Trường TH và THCS Nguyễn Hữu Cảnh" class="relative w-14 h-14 sm:w-[60px] sm:h-[60px] rounded-full bg-white/10 ring-2 ring-amber-300/80 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
+                        <!-- Tự động hiển thị ảnh gốc nếu tải kèm tệp Logo_NHC_Chuan png.jpg / logo.png / logo.jpg cùng thư mục -->
+                        <img id="school-logo-img" alt="Logo Trường TH và THCS Nguyễn Hữu Cảnh" class="hidden w-full h-full object-cover scale-[1.06] rounded-full">
+                        <!-- Logo vector SVG chuẩn huy hiệu Trường TH và THCS Nguyễn Hữu Cảnh (hiển thị sắc nét ngay khi chạy đơn tệp) -->
+                        <svg id="school-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <defs>
+                                <linearGradient id="nhcGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="50%" stop-color="#facc15"/>
+                                    <stop offset="100%" stop-color="#eab308"/>
+                                </linearGradient>
+                                <radialGradient id="nhcSkyGrad" cx="50%" cy="45%" r="55%">
+                                    <stop offset="0%" stop-color="#bae6fd"/>
+                                    <stop offset="70%" stop-color="#38bdf8"/>
+                                    <stop offset="100%" stop-color="#0284c7"/>
+                                </radialGradient>
+                                <linearGradient id="nhcRibbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#2563eb"/>
+                                    <stop offset="100%" stop-color="#1e3a8a"/>
+                                </linearGradient>
+                                <linearGradient id="nhcFlameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                    <stop offset="0%" stop-color="#ea580c"/>
+                                    <stop offset="55%" stop-color="#f97316"/>
+                                    <stop offset="100%" stop-color="#fde047"/>
+                                </linearGradient>
+                                <clipPath id="nhcClipInner">
+                                    <circle cx="100" cy="96" r="57"/>
+                                </clipPath>
+                                <path id="nhcTopArc" d="M 24,102 A 76,76 0 1,1 176,102"/>
+                                <path id="nhcRibbonArc1" d="M 33,152 Q 100,118 167,152"/>
+                                <path id="nhcRibbonArc2" d="M 35,171 Q 100,137 165,171"/>
+                                <path id="nhcBotArc" d="M 48,176 A 70,70 0 0,0 152,176"/>
+                            </defs>
+                            <!-- Vòng tròn nền vàng & xanh dương -->
+                            <circle cx="100" cy="100" r="97" fill="url(#nhcGoldGrad)" stroke="#ca8a04" stroke-width="2"/>
+                            <circle cx="100" cy="100" r="90" fill="url(#nhcSkyGrad)"/>
+                            <!-- Dải vàng chân logo cho dòng MHH - 2026 -->
+                            <path d="M 34,158 A 82,82 0 0,0 166,158 L 154,174 A 72,72 0 0,1 46,174 Z" fill="url(#nhcGoldGrad)"/>
+                            <!-- Dòng chữ vòng cung phía trên -->
+                            <text font-family="Be Vietnam Pro, Arial, sans-serif" font-size="11.2" font-weight="800" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.2" paint-order="stroke" letter-spacing="0.4">
+                                <textPath href="#nhcTopArc" startOffset="50%" text-anchor="middle">ỦY BAN NHÂN DÂN XÃ MỸ HÒA HƯNG</textPath>
+                            </text>
+                            <!-- Bông lúa vàng hai bên -->
+                            <g fill="#fde047" stroke="#ca8a04" stroke-width="0.9">
+                                <ellipse cx="22" cy="86" rx="3.2" ry="6" transform="rotate(-22 22 86)"/>
+                                <ellipse cx="29" cy="88" rx="3.2" ry="6" transform="rotate(20 29 88)"/>
+                                <ellipse cx="21" cy="100" rx="3.2" ry="6" transform="rotate(-26 21 100)"/>
+                                <ellipse cx="28" cy="101" rx="3.2" ry="6" transform="rotate(18 28 101)"/>
+                                <ellipse cx="23" cy="114" rx="3.2" ry="6" transform="rotate(-32 23 114)"/>
+                                <ellipse cx="30" cy="114" rx="3.2" ry="6" transform="rotate(14 30 114)"/>
+                                <ellipse cx="27" cy="127" rx="3.2" ry="6" transform="rotate(-38 27 127)"/>
+                                <ellipse cx="34" cy="126" rx="3.2" ry="6" transform="rotate(8 34 126)"/>
+                                <ellipse cx="178" cy="86" rx="3.2" ry="6" transform="rotate(22 178 86)"/>
+                                <ellipse cx="171" cy="88" rx="3.2" ry="6" transform="rotate(-20 171 88)"/>
+                                <ellipse cx="179" cy="100" rx="3.2" ry="6" transform="rotate(26 179 100)"/>
+                                <ellipse cx="172" cy="101" rx="3.2" ry="6" transform="rotate(-18 172 101)"/>
+                                <ellipse cx="177" cy="114" rx="3.2" ry="6" transform="rotate(32 177 114)"/>
+                                <ellipse cx="170" cy="114" rx="3.2" ry="6" transform="rotate(-14 170 114)"/>
+                                <ellipse cx="173" cy="127" rx="3.2" ry="6" transform="rotate(38 173 127)"/>
+                                <ellipse cx="166" cy="126" rx="3.2" ry="6" transform="rotate(-8 166 126)"/>
+                            </g>
+                            <!-- Khung tròn trung tâm -->
+                            <circle cx="100" cy="96" r="60" fill="none" stroke="#facc15" stroke-width="3.5"/>
+                            <circle cx="100" cy="96" r="57" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="1.8"/>
+                            <g clip-path="url(#nhcClipInner)">
+                                <!-- Nền trời, mái trường đỏ & thảm cỏ -->
+                                <rect x="40" y="38" width="120" height="60" fill="#bae6fd"/>
+                                <path d="M 52,64 L 136,72 L 132,80 L 48,72 Z" fill="#dc2626"/>
+                                <rect x="52" y="72" width="78" height="28" fill="#fef3c7"/>
+                                <rect x="40" y="100" width="120" height="58" fill="#86efac"/>
+                                <!-- Trang sách mở -->
+                                <path d="M 48,120 L 64,66 Q 82,70 100,79 Q 118,67 136,61 L 152,118 Q 124,114 100,126 Q 74,115 48,120 Z" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+                                <line x1="100" y1="79" x2="100" y2="126" stroke="#1d4ed8" stroke-width="1.8"/>
+                                <!-- Ngọn đuốc trang trái -->
+                                <path d="M 65,103 L 77,103 L 74,117 L 68,117 Z" fill="#0284c7"/>
+                                <rect x="63" y="99" width="16" height="4" rx="1.5" fill="#1d4ed8"/>
+                                <path d="M 71,71 C 79,80 81,92 71,99 C 61,92 63,80 71,71 Z" fill="url(#nhcFlameGrad)"/>
+                                <path d="M 71,81 C 75,86 75,93 71,97 C 67,93 67,86 71,81 Z" fill="#fef08a"/>
+                                <!-- Compa trang phải -->
+                                <g stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" fill="none">
+                                    <circle cx="131" cy="77" r="3" fill="#38bdf8"/>
+                                    <line x1="131" y1="80" x2="123" y2="112"/>
+                                    <line x1="131" y1="80" x2="139" y2="112"/>
+                                    <line x1="122" y1="98" x2="140" y2="98" stroke-width="1.8"/>
+                                </g>
+                                <!-- Con đường & hàng cây giữa sách -->
+                                <path d="M 86,126 Q 100,108 112,102 Q 96,95 104,86" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="110" cy="78" r="5" fill="#16a34a"/>
+                                <circle cx="117" cy="74" r="6" fill="#22c55e"/>
+                                <!-- Hai học sinh quàng khăn đỏ -->
+                                <circle cx="91" cy="95" r="4.2" fill="#fed7aa" stroke="#1e293b" stroke-width="0.9"/>
+                                <rect x="87" y="99" width="8" height="9" rx="1.5" fill="#ffffff" stroke="#1e293b" stroke-width="0.8"/>
+                                <polygon points="90,99 92,99 91,103" fill="#ef4444"/>
+                                <rect x="88" y="108" width="6" height="9" fill="#1e3a8a"/>
+                                <circle cx="109" cy="95" r="4.2" fill="#fed7aa" stroke="#1e293b" stroke-width="0.9"/>
+                                <rect x="105" y="99" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#1e293b" stroke-width="0.8"/>
+                                <polygon points="108,99 110,99 109,103" fill="#ef4444"/>
+                                <path d="M 105,107 L 113,107 L 115,115 L 103,115 Z" fill="#1e3a8a"/>
+                            </g>
+                            <!-- Dải ruy-băng xanh đậm phía dưới -->
+                            <path d="M 18,166 L 40,152 L 46,171 L 24,183 L 29,172 Z" fill="#0284c7" stroke="#facc15" stroke-width="1.8"/>
+                            <path d="M 182,166 L 160,152 L 154,171 L 176,183 L 171,172 Z" fill="#0284c7" stroke="#facc15" stroke-width="1.8"/>
+                            <path d="M 24,148 Q 100,111 176,148 L 165,179 Q 100,143 35,179 Z" fill="url(#nhcRibbonGrad)" stroke="#facc15" stroke-width="2.2"/>
+                            <!-- Chữ trên dải ruy-băng -->
+                            <text font-family="Be Vietnam Pro, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" letter-spacing="0.2">
+                                <textPath href="#nhcRibbonArc1" startOffset="50%" text-anchor="middle">TRƯỜNG TIỂU HỌC VÀ THCS</textPath>
+                            </text>
+                            <text font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14.2" font-weight="800" fill="#ffffff" letter-spacing="0.4">
+                                <textPath href="#nhcRibbonArc2" startOffset="50%" text-anchor="middle">NGUYỄN HỮU CẢNH</textPath>
+                            </text>
+                            <!-- Dòng MHH - 2026 dưới đáy -->
+                            <text font-family="Be Vietnam Pro, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#1e3a8a" letter-spacing="0.6">
+                                <textPath href="#nhcBotArc" startOffset="50%" text-anchor="middle">MHH - 2026</textPath>
+                            </text>
+                        </svg>
                     </div>
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
@@ -1276,6 +1389,7 @@
 
         window.onload = function() {
             if (window.lucide) lucide.createIcons();
+            initSchoolLogo();
             updateApiKeyHeaderStatus();
             loadSchoolProfile();
             syncDropdownsFromProfile();
@@ -1285,9 +1399,30 @@
             updateRightSidebar();
         };
 
-        function getEffectiveApiKey() {
-            try { return (localStorage.getItem(LS_APIKEY_KEY) || '').trim(); }
-            catch (e) { return ''; }
+        function initSchoolLogo() {
+            const img = document.getElementById('school-logo-img');
+            const svg = document.getElementById('school-logo-svg');
+            if (!img || !svg) return;
+            const candidates = [
+                'Logo_NHC_Chuan png.jpg',
+                'Logo_NHC_Chuan.png',
+                'logo.png',
+                'logo.jpg'
+            ];
+            let idx = 0;
+            const tryNext = () => {
+                if (idx >= candidates.length) return;
+                const probe = new Image();
+                const src = candidates[idx++];
+                probe.onload = () => {
+                    img.src = src;
+                    img.classList.remove('hidden');
+                    svg.classList.add('hidden');
+                };
+                probe.onerror = tryNext;
+                probe.src = src;
+            };
+            tryNext();
         }
 
         function getCurrentEducationLevel() {
