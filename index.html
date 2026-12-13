@@ -503,11 +503,11 @@
 
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Kỳ kiểm tra</label>
-                                <select id="ai-term" onchange="syncHeaderFromStep1()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:border-[#0f4c5c] focus:outline-none">
-                                    <option value="KIỂM TRA GIỮA HỌC KỲ I">Giữa học kỳ I</option>
-                                    <option value="KIỂM TRA CUỐI HỌC KỲ I" selected>Cuối học kỳ I</option>
-                                    <option value="KIỂM TRA GIỮA HỌC KỲ II">Giữa học kỳ II</option>
-                                    <option value="KIỂM TRA CUỐI HỌC KỲ II">Cuối học kỳ II</option>
+                                <select id="ai-term" onchange="onTermChanged()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:border-[#0f4c5c] focus:outline-none">
+                                    <option value="KIỂM TRA GIỮA HỌC KỲ I">Giữa học kỳ I (Tuần 1 – 9)</option>
+                                    <option value="KIỂM TRA CUỐI HỌC KỲ I" selected>Cuối học kỳ I (Tuần 1 – 17/18)</option>
+                                    <option value="KIỂM TRA GIỮA HỌC KỲ II">Giữa học kỳ II (Tuần 19 – 26)</option>
+                                    <option value="KIỂM TRA CUỐI HỌC KỲ II">Cuối học kỳ II (Tuần 19 – 33/35)</option>
                                 </select>
                             </div>
 
@@ -538,37 +538,31 @@
                             </div>
                         </div>
 
-                        <!-- Preset 1 chạm chuẩn KH 9373 & 107 -->
-                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/90 space-y-2.5">
-                            <div class="text-xs font-bold text-[#0f4c5c] flex items-center gap-1.5">
-                                <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
-                                <span>Preset cấu trúc chuẩn Kế hoạch 9373 &amp; 107 (Bấm 1 chạm để tự điền + nạp đề &amp; Ma trận mẫu):</span>
+                        <!-- KHUNG PHẠM VI CHƯƠNG TRÌNH & GIỚI HẠN CHUẨN KTKN / YCCĐ TỰ ĐỘNG THEO 4 KỲ -->
+                        <div id="curriculum-scope-box" class="bg-cyan-50/70 rounded-xl p-3.5 border border-cyan-200/90 space-y-2.5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <span class="text-xs font-extrabold text-[#0f4c5c] flex items-center gap-1.5">
+                                        <i data-lucide="compass" class="w-4 h-4 text-[#0f4c5c]"></i>
+                                        <span>Phạm vi Chuẩn KTKN / YCCĐ theo kỳ (KNTT):</span>
+                                    </span>
+                                    <span id="scope-week-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#0f4c5c] text-white">Tuần 1 – Tuần 17/18</span>
+                                </div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0f4c5c] cursor-pointer">
+                                        <input type="checkbox" id="opt-lock-curriculum-scope" checked class="rounded text-[#0f4c5c]">
+                                        <span>Khóa chặt chống vượt chương trình</span>
+                                    </label>
+                                    <button type="button" onclick="syncPromptFromCurriculumScope(true)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-cyan-100 border border-cyan-300 text-[11px] font-bold text-[#0f4c5c] transition-all">
+                                        Cập nhật vào Prompt
+                                    </button>
+                                </div>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
-                                <button type="button" onclick="applyPreset('TOAN5')" class="text-left p-2.5 rounded-xl bg-white hover:bg-tealbrand-soft border border-slate-200 hover:border-[#0f4c5c]/40 transition-all">
-                                    <div class="text-xs font-extrabold text-[#0f4c5c]">1. Toán Lớp 5 (TT 27)</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">35 phút • 6 TN (6đ) + 2 TL (4đ) • 40-40-20</div>
-                                </button>
-                                <button type="button" onclick="applyPreset('TV5')" class="text-left p-2.5 rounded-xl bg-white hover:bg-tealbrand-soft border border-slate-200 hover:border-[#0f4c5c]/40 transition-all">
-                                    <div class="text-xs font-extrabold text-[#0f4c5c]">2. Tiếng Việt Lớp 5</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">35 phút • Đọc hiểu + LT&amp;C • 40-40-20</div>
-                                </button>
-                                <button type="button" onclick="applyPreset('LSDL5')" class="text-left p-2.5 rounded-xl bg-white hover:bg-amber-50 border border-amber-200/90 hover:border-amber-500/60 transition-all">
-                                    <div class="text-xs font-extrabold text-amber-800">3. Lịch sử &amp; Địa lí Lớp 5 (TT 27)</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">35 phút • Tách riêng Sử (5đ) – Địa (5đ)</div>
-                                </button>
-                                <button type="button" onclick="applyPreset('TOAN9')" class="text-left p-2.5 rounded-xl bg-white hover:bg-tealbrand-soft border border-slate-200 hover:border-[#0f4c5c]/40 transition-all">
-                                    <div class="text-xs font-extrabold text-indigo-800">4. Toán Lớp 9 (CV 7991)</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">90 phút • 4 dạng thức • 40-30-30</div>
-                                </button>
-                                <button type="button" onclick="applyPreset('KHTN8')" class="text-left p-2.5 rounded-xl bg-white hover:bg-tealbrand-soft border border-slate-200 hover:border-[#0f4c5c]/40 transition-all">
-                                    <div class="text-xs font-extrabold text-indigo-800">5. KHTN Lớp 8 (CV 7991)</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">60 phút • 4 dạng thức • 40-30-30</div>
-                                </button>
-                                <button type="button" onclick="applyPreset('LSDL9')" class="text-left p-2.5 rounded-xl bg-white hover:bg-amber-50 border border-amber-200/90 hover:border-amber-500/60 transition-all">
-                                    <div class="text-xs font-extrabold text-amber-800">6. Lịch sử &amp; Địa lí Lớp 9 (CV 7991)</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">60 phút • Tách riêng Sử (5đ) – Địa (5đ)</div>
-                                </button>
+                            <p id="scope-rule-note" class="text-[11px] text-slate-600 leading-relaxed"></p>
+                            <div id="scope-topics-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+                            <div class="flex items-center gap-2 pt-1">
+                                <input type="text" id="scope-custom-topic-input" placeholder="Thêm bài học / đơn vị kiến thức thực tế của tổ chuyên môn (nếu cần)..." class="flex-1 rounded-lg border border-cyan-200 bg-white px-2.5 py-1.5 text-xs focus:border-[#0f4c5c] focus:outline-none">
+                                <button type="button" onclick="addCustomScopeTopic()" class="px-3 py-1.5 rounded-lg bg-[#0f4c5c] hover:bg-[#09323d] text-white text-[11px] font-bold shrink-0 transition-all">+ Thêm chủ đề</button>
                             </div>
                         </div>
 
@@ -888,6 +882,7 @@
                             <div>NGUYỄN HỮU CẢNH</div>
                         </div>
                         <div id="sb-exam-meta" class="text-[11px] font-semibold text-slate-600 mt-1">KIỂM TRA CUỐI HỌC KỲ I • NĂM HỌC 2026 - 2027</div>
+                        <div id="sb-scope-week" class="text-[10px] font-bold text-[#0f4c5c] mt-0.5">Phạm vi PPCT: Tuần 1 – Tuần 17/18</div>
                         <div class="mt-1.5 flex items-center justify-center flex-wrap gap-1.5">
                             <span id="sb-subject-class" class="text-xs font-extrabold text-amber-800">MÔN: TOÁN - LỚP 5</span>
                             <span id="sb-exam-type" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#0f4c5c] text-white">ĐỀ CHÍNH THỨC</span>
@@ -1374,6 +1369,433 @@
         let isUsingSampleBank = true;
         let currentBankSubject = "Toán";
         let currentBankLevel = "TH";
+        let currentBankTermKey = "CHK1";
+        let activeScopeTopics = [];
+
+        // =========================================================================
+        // 3B. TỪ ĐIỂN PHẠM VI CHƯƠNG TRÌNH & CHUẨN YCCĐ THEO 4 KỲ (SGK KNTT)
+        // =========================================================================
+        const TERM_META_MAP = {
+            GHK1: {
+                key: 'GHK1',
+                label: 'Giữa học kỳ I',
+                weeksTH: 'Tuần 1 – Tuần 9',
+                weeksTHCS: 'Tuần 1 – Tuần 9',
+                note: 'Chỉ kiểm tra kiến thức nửa đầu Học kỳ I (Tuần 1 – 9). Cấm tuyệt đối đưa kiến thức từ Tuần 10 trở đi.'
+            },
+            CHK1: {
+                key: 'CHK1',
+                label: 'Cuối học kỳ I',
+                weeksTH: 'Tuần 1 – Tuần 17/18',
+                weeksTHCS: 'Tuần 1 – Tuần 17/18',
+                note: 'Trọng tâm nửa sau Học kỳ I (Tuần 10 – 17/18) kết hợp củng cố nền tảng đầu HK I. Cấm đưa kiến thức Học kỳ II.'
+            },
+            GHK2: {
+                key: 'GHK2',
+                label: 'Giữa học kỳ II',
+                weeksTH: 'Tuần 19 – Tuần 26',
+                weeksTHCS: 'Tuần 19 – Tuần 26',
+                note: 'Chỉ kiểm tra kiến thức nửa đầu Học kỳ II (Tuần 19 – 26). Cấm đưa kiến thức từ Tuần 27 trở đi.'
+            },
+            CHK2: {
+                key: 'CHK2',
+                label: 'Cuối học kỳ II',
+                weeksTH: 'Tuần 19 – Tuần 35',
+                weeksTHCS: 'Tuần 19 – Tuần 33/35',
+                note: 'Trọng tâm nửa sau Học kỳ II và tổng hợp YCCĐ cốt lõi cả học kỳ II/năm học (Lớp 9 thi Tuần 32–33 theo KH 9373).'
+            }
+        };
+
+        function getCurrentTermKey() {
+            const val = (document.getElementById('ai-term')?.value || '').toUpperCase();
+            if (val.includes('GIỮA HỌC KỲ II')) return 'GHK2';
+            if (val.includes('CUỐI HỌC KỲ II')) return 'CHK2';
+            if (val.includes('GIỮA HỌC KỲ I')) return 'GHK1';
+            return 'CHK1';
+        }
+
+        function getTermMeta(termKey = getCurrentTermKey(), level = getCurrentEducationLevel()) {
+            const base = TERM_META_MAP[termKey] || TERM_META_MAP.CHK1;
+            return {
+                ...base,
+                weeks: level === 'TH' ? base.weeksTH : base.weeksTHCS
+            };
+        }
+
+        function getCurriculumScopePreset(gradeName, level, subject, termKey) {
+            const gNum = parseInt((gradeName || '').replace(/\D/g, ''), 10) || (level === 'TH' ? 5 : 9);
+            const t = (topic, unit, req, subDiscipline = '') => ({
+                id: 'sc_' + Math.random().toString(36).slice(2, 8),
+                checked: true,
+                topic,
+                unit,
+                req,
+                subDiscipline
+            });
+
+            if (level === 'TH') {
+                if (subject === 'Toán') {
+                    if (gNum === 5) {
+                        if (termKey === 'GHK1') return [
+                            t('Ôn tập và bổ sung về số tự nhiên, phân số', 'Phân số thập phân, hỗn số, giải toán tỉ số', 'Nhận biết, đọc viết hỗn số, phân số thập phân; giải bài toán tỉ số cơ bản.'),
+                            t('Số thập phân', 'Khái niệm, hàng và so sánh số thập phân', 'Đọc, viết, xác định giá trị theo hàng và so sánh các số thập phân.'),
+                            t('Hình học và đo lường', 'Đơn vị đo diện tích (km², ha, m²...)', 'Chuyển đổi và tính toán đơn vị đo diện tích đất đai trong thực tế.')
+                        ];
+                        if (termKey === 'CHK1') return [
+                            t('Số và phép tính', 'Cộng, trừ, nhân, chia số thập phân', 'Thực hiện thành thạo bốn phép tính với số thập phân và tính nhẩm nhân/chia 10, 100, 0,1.'),
+                            t('Hình học và đo lường', 'Diện tích hình tam giác, hình thang, hình tròn', 'Tính được diện tích hình tam giác, chu vi và diện tích hình tròn.'),
+                            t('Số và phép tính', 'Giải toán thực tiễn về số thập phân & tỉ số phần trăm', 'Vận dụng tính toán diện tích, tỉ số phần trăm giải quyết vấn đề thực tiễn.')
+                        ];
+                        if (termKey === 'GHK2') return [
+                            t('Tỉ số và các bài toán liên quan', 'Tỉ số phần trăm, tỉ lệ bản đồ', 'Tìm tỉ số phần trăm của hai số, tìm giá trị phần trăm và sử dụng tỉ lệ bản đồ.'),
+                            t('Hình học và đo lường', 'Hình hộp chữ nhật, hình lập phương (SXQ, STP, Thể tích)', 'Tính diện tích xung quanh, diện tích toàn phần và thể tích hình hộp chữ nhật, lập phương.'),
+                            t('Đo lường', 'Đơn vị đo thể tích (cm³, dm³, m³)', 'Đổi đơn vị đo thể tích và giải toán thực tiễn về thể tích bể nước, khối hộp.')
+                        ];
+                        return [
+                            t('Số đo thời gian & Toán chuyển động đều', 'Cộng trừ nhân chia số đo thời gian; Vận tốc, quãng đường, thời gian', 'Tính được vận tốc, quãng đường, thời gian trong chuyển động đều.'),
+                            t('Một số yếu tố thống kê và xác suất', 'Biểu đồ hình quạt tròn, tỉ số mô tả số lần lặp lại', 'Đọc biểu đồ hình quạt tròn và tính tỉ số sự kiện đơn giản.'),
+                            t('Ôn tập tổng hợp cuối năm', 'Số tự nhiên, phân số, số thập phân, hình học & đo lường', 'Vận dụng tổng hợp kiến thức Toán lớp 5 giải toán có lời văn thực tiễn.')
+                        ];
+                    }
+                    // Các khối Tiểu học khác (Lớp 1–4)
+                    const byTermTH = {
+                        GHK1: [
+                            t('Số và phép tính', `Nhận biết, đọc viết và so sánh số (phạm vi đầu HK I - ${gradeName})`, 'Đọc, viết, so sánh và sắp xếp thứ tự các số theo chuẩn YCCĐ đầu HK I.'),
+                            t('Phép tính cơ bản', `Cộng, trừ trong phạm vi đầu HK I (${gradeName})`, 'Thực hiện đúng phép cộng, trừ và tìm thành phần chưa biết.'),
+                            t('Hình học và đo lường', `Nhận dạng hình phẳng và đơn vị đo cơ bản (${gradeName})`, 'Nhận biết hình học trực quan và đổi đơn vị đo độ dài, khối lượng cơ bản.')
+                        ],
+                        CHK1: [
+                            t('Số và phép tính', `Các phép tính trọng tâm Học kỳ I (${gradeName})`, 'Đặt tính, tính đúng và tính giá trị biểu thức theo YCCĐ cuối HK I.'),
+                            t('Hình học và đo lường', `Góc, chu vi, diện tích hoặc đo đại lượng HK I (${gradeName})`, 'Đo, tính toán đại lượng hình học trong phạm vi Học kỳ I.'),
+                            t('Giải toán có lời văn', `Bài toán thực tiễn 1–2 bước tính HK I (${gradeName})`, 'Giải được bài toán có lời văn gắn với thực tế đời sống.')
+                        ],
+                        GHK2: [
+                            t('Số và phép tính', `Mở rộng tập số & phép tính nửa đầu HK II (${gradeName})`, 'Đọc, viết, so sánh và thực hiện phép tính mới của nửa đầu HK II.'),
+                            t('Hình học và đo lường', `Đặc điểm hình học & đo lường nửa đầu HK II (${gradeName})`, 'Nhận biết hình khối/hình phẳng và chuyển đổi đơn vị đo HK II.'),
+                            t('Giải toán thực tiễn', `Bài toán có lời văn nửa đầu HK II (${gradeName})`, 'Vận dụng phép tính giải quyết tình huống thực tiễn phù hợp lứa tuổi.')
+                        ],
+                        CHK2: [
+                            t('Số và phép tính', `Tổng hợp bốn phép tính & tính chất phép tính (${gradeName})`, 'Thực hiện thành thạo các phép tính và tính bằng cách thuận tiện.'),
+                            t('Hình học và đo lường', `Chu vi, diện tích, thời gian và đại lượng (${gradeName})`, 'Vận dụng công thức hình học và đo lường giải toán thực tế.'),
+                            t('Thống kê & Xác suất đơn giản', `Dãy số liệu, biểu đồ tranh/cột và khả năng xảy ra (${gradeName})`, 'Đọc, xử lý bảng số liệu và nhận xét đơn giản.')
+                        ]
+                    };
+                    return byTermTH[termKey] || byTermTH.CHK1;
+                }
+
+                if (subject === 'Lịch sử và Địa lí') {
+                    if (termKey === 'GHK1') return [
+                        t('Những quốc gia đầu tiên trên lãnh thổ Việt Nam', 'Nước Văn Lang – Âu Lạc', 'Trình bày được nét chính về sự ra đời và đời sống cư dân Văn Lang – Âu Lạc.', 'HISTORY'),
+                        t('Những quốc gia đầu tiên trên lãnh thổ Việt Nam', 'Vương quốc Phù Nam và văn hóa Óc Eo', 'Mô tả nét tiêu biểu về Vương quốc Phù Nam gắn với vùng đất Nam Bộ (An Giang).', 'HISTORY'),
+                        t('Đất nước và con người Việt Nam', 'Vị trí địa lí, lãnh thổ và đơn vị hành chính Việt Nam', 'Xác định vị trí địa lí, hình dạng lãnh thổ Việt Nam trên bản đồ.', 'GEOGRAPHY'),
+                        t('Đất nước và con người Việt Nam', 'Thiên nhiên Việt Nam (địa hình, khí hậu, sông ngòi)', 'Trình bày đặc điểm nổi bật của thiên nhiên Việt Nam và tác động tới đời sống.', 'GEOGRAPHY')
+                    ];
+                    if (termKey === 'CHK1') return [
+                        t('Những quốc gia đầu tiên trên lãnh thổ Việt Nam', 'Văn Lang – Âu Lạc, Phù Nam, Chăm-pa', 'Nhận biết và so sánh được nét văn hóa tiêu biểu các quốc gia cổ.', 'HISTORY'),
+                        t('Xây dựng và bảo vệ đất nước', 'Triều Lý, Triều Trần và truyền thống quê hương An Giang', 'Nêu được đóng góp tiêu biểu trong xây dựng đất nước và danh nhân địa phương.', 'HISTORY'),
+                        t('Đất nước và con người Việt Nam', 'Biển, đảo Việt Nam và 54 dân tộc anh em', 'Khẳng định chủ quyền Hoàng Sa, Trường Sa và truyền thống đoàn kết 54 dân tộc.', 'GEOGRAPHY'),
+                        t('Đất nước và con người Việt Nam', 'Thiên nhiên & vai trò hệ thống sông Cửu Long', 'Trình bày vai trò của sông ngòi, đất đai đối với sản xuất ở Đồng bằng sông Cửu Long.', 'GEOGRAPHY')
+                    ];
+                    if (termKey === 'GHK2') return [
+                        t('Xây dựng và bảo vệ đất nước', 'Khởi nghĩa Lam Sơn, Triều Hậu Lê & Triều Nguyễn', 'Kể lại sự kiện và nhân vật tiêu biểu trong công cuộc giữ nước và dựng nước.', 'HISTORY'),
+                        t('Xây dựng và bảo vệ đất nước', 'Cách mạng tháng Tám 1945 và Chiến dịch Điện Biên Phủ 1954', 'Nêu mốc thời gian và ý nghĩa thắng lợi của Cách mạng tháng Tám và Điện Biên Phủ.', 'HISTORY'),
+                        t('Các nước láng giềng', 'Trung Quốc, Lào, Cam-pu-chia & Hiệp hội ASEAN', 'Xác định vị trí địa lí và nét tiêu biểu về tự nhiên, văn hóa các nước láng giềng.', 'GEOGRAPHY'),
+                        t('Các nước láng giềng', 'Việt Nam trong khối ASEAN', 'Hiểu vai trò kết nối, hợp tác hòa bình của Việt Nam trong khu vực Đông Nam Á.', 'GEOGRAPHY')
+                    ];
+                    return [
+                        t('Xây dựng và bảo vệ đất nước', 'Chiến dịch Hồ Chí Minh 1975 & Công cuộc Đổi mới', 'Trình bày ý nghĩa giải phóng miền Nam, thống nhất đất nước và thành tựu Đổi mới.', 'HISTORY'),
+                        t('Tìm hiểu thế giới', 'Các nền văn minh cổ đại (Ai Cập, Hy Lạp)', 'Nhận biết một số thành tựu văn minh tiêu biểu của nhân loại.', 'HISTORY'),
+                        t('Tìm hiểu thế giới', 'Các châu lục và đại dương trên Trái Đất', 'Xác định được vị trí, đặc điểm tự nhiên nổi bật của các châu lục và đại dương.', 'GEOGRAPHY'),
+                        t('Chung tay xây dựng thế giới xanh – sạch – đẹp', 'Bảo vệ thiên nhiên và ứng phó biến đổi khí hậu', 'Đề xuất việc làm cụ thể bảo vệ môi trường tự nhiên và xây dựng thế giới hòa bình.', 'GEOGRAPHY')
+                    ];
+                }
+
+                if (subject === 'Tiếng Việt') {
+                    const mapTV = {
+                        GHK1: [
+                            t('Đọc hiểu văn bản', 'Đọc hiểu văn bản truyện/miêu tả ngoài SGK (nửa đầu HK I)', 'Nhận biết chi tiết, nhân vật, nội dung chính của văn bản ngoài SGK.'),
+                            t('Luyện từ và câu', 'Từ đồng nghĩa, từ đa nghĩa và sử dụng từ điển', 'Phân biệt từ đồng nghĩa, nghĩa gốc – nghĩa chuyển của từ đa nghĩa.'),
+                            t('Viết', 'Viết đoạn văn / bài văn kể chuyện sáng tạo hoặc tả phong cảnh', 'Tạo lập đoạn văn đúng bố cục, dùng từ gợi tả, đúng chính tả.')
+                        ],
+                        CHK1: [
+                            t('Đọc hiểu văn bản', 'Đọc hiểu văn bản văn học & thông tin ngoài SGK (cuối HK I)', 'Hiểu nội dung, thông điệp, biện pháp so sánh – nhân hóa trong văn bản.'),
+                            t('Luyện từ và câu', 'Đại từ, kết từ (quan hệ từ) và dấu câu', 'Xác định đại từ, sử dụng đúng cặp kết từ nối các vế câu.'),
+                            t('Viết', 'Kể lại câu chuyện đã đọc/nghe hoặc giới thiệu nhân vật (Phụ lục 08/12)', 'Viết mạch lạc, đúng kiểu bài quy định của Sở GD&ĐT An Giang.')
+                        ],
+                        GHK2: [
+                            t('Đọc hiểu văn bản', 'Đọc hiểu văn bản chủ đề công dân & quê hương (nửa đầu HK II)', 'Nhận biết chi tiết tiêu biểu và rút ra bài học từ ngữ liệu mới.'),
+                            t('Luyện từ và câu', 'Câu đơn, câu ghép và cách nối các vế câu ghép', 'Phân biệt câu đơn, câu ghép; biết nối vế câu ghép bằng kết từ hoặc dấu câu.'),
+                            t('Viết', 'Viết đoạn văn tả người hoặc nêu tình cảm, cảm xúc', 'Diễn đạt tự nhiên, có cảm xúc chân thực, đúng ngữ pháp.')
+                        ],
+                        CHK2: [
+                            t('Đọc hiểu văn bản', 'Đọc hiểu tổng hợp văn bản ngoài SGK (cuối năm)', 'Đọc hiểu thông tin, suy luận ý nghĩa và liên hệ bản thân.'),
+                            t('Luyện từ và câu', 'Liên kết câu trong đoạn văn (lặp từ, thay thế, nối) & Dấu gạch ngang/ngoặc đơn', 'Nhận diện và vận dụng phép liên kết câu để viết đoạn mạch lạc.'),
+                            t('Viết', 'Viết bài văn tả người / tả phong cảnh / nêu ý kiến', 'Hoàn chỉnh bài văn 3 phần rõ ràng, sáng tạo, ít lỗi chính tả.')
+                        ]
+                    };
+                    return mapTV[termKey] || mapTV.CHK1;
+                }
+
+                // Các môn Tiểu học khác (Khoa học, Tin học & Công nghệ, Tiếng Anh)
+                return [
+                    t(`Mạch kiến thức trọng tâm ${subject} (${TERM_META_MAP[termKey].label})`, `Các bài học trong phạm vi ${getTermMeta(termKey, 'TH').weeks}`, `Nhận biết chính xác khái niệm, sự vật, hiện tượng cốt lõi thuộc ${TERM_META_MAP[termKey].label}.`),
+                    t(`Kĩ năng thực hành & ứng dụng ${subject}`, `Vận dụng đơn vị kiến thức ${TERM_META_MAP[termKey].label}`, `Hiểu và giải thích được các tình huống quen thuộc theo SGK Kết nối tri thức.`),
+                    t(`Vận dụng giải quyết vấn đề thực tiễn`, `Liên hệ đời sống học đường & gia đình (${TERM_META_MAP[termKey].label})`, `Đề xuất cách xử lý an toàn, khoa học phù hợp học sinh ${gradeName}.`)
+                ];
+            }
+
+            // ================= CẤP THCS (LỚP 6 – LỚP 9, CHUẨN CV 7991 & KH 9373) =================
+            if (subject === 'Toán') {
+                if (gNum === 9) {
+                    if (termKey === 'GHK1') return [
+                        t('Phương trình và hệ phương trình', 'Phương trình quy về PT bậc nhất một ẩn; Hệ hai PT bậc nhất hai ẩn', 'Giải phương trình tích, phương trình chứa ẩn ở mẫu và hệ hai PT bậc nhất hai ẩn.'),
+                        t('Bất đẳng thức và bất phương trình bậc nhất một ẩn', 'Tính chất bất đẳng thức và giải bất phương trình', 'Nhận biết và giải được bất phương trình bậc nhất một ẩn.'),
+                        t('Hệ thức lượng trong tam giác vuông', 'Tỉ số lượng giác của góc nhọn & Một số hệ thức cạnh - góc', 'Tính sin, cos, tan, cot và vận dụng giải bài toán thực tế đo chiều cao/khoảng cách.')
+                    ];
+                    if (termKey === 'CHK1') return [
+                        t('Phương trình và hệ phương trình', 'Giải bài toán bằng cách lập hệ phương trình', 'Vận dụng lập và giải hệ phương trình giải quyết bài toán thực tiễn.'),
+                        t('Căn bậc hai và căn bậc ba', 'Điều kiện xác định, phép biến đổi và rút gọn biểu thức chứa căn', 'Tìm ĐKXĐ, tính giá trị, rút gọn biểu thức chứa căn bậc hai và giải phương trình căn.'),
+                        t('Đường tròn & Hệ thức lượng tam giác vuông', 'Tỉ số lượng giác, tiếp tuyến, vị trí tương đối đường tròn & độ dài cung tròn', 'Vận dụng tính chất tiếp tuyến, dây cung và hệ thức lượng trong tam giác vuông.')
+                    ];
+                    if (termKey === 'GHK2') return [
+                        t('Hàm số y = ax² (a ≠ 0) và Phương trình bậc hai một ẩn', 'Đồ thị hàm số y = ax²; Công thức nghiệm & Định lí Viète', 'Vẽ parabol, giải phương trình bậc hai một ẩn và vận dụng hệ thức Viète.'),
+                        t('Tần số và tần số tương đối', 'Bảng tần số, biểu đồ tần số tương đối & bảng ghép nhóm', 'Đọc, lập bảng tần số/tần số tương đối và tính xác suất thực nghiệm cơ bản.'),
+                        t('Đường tròn ngoại tiếp và đường tròn nội tiếp', 'Tứ giác nội tiếp và đa giác đều', 'Nhận biết và vận dụng tính chất tứ giác nội tiếp chứng minh hình học.')
+                    ];
+                    return [
+                        t('Hàm số y = ax² & Phương trình bậc hai', 'Hệ thức Viète và bài toán lập phương trình bậc hai', 'Vận dụng công thức nghiệm, định lí Viète và giải bài toán thực tiễn.'),
+                        t('Một số yếu tố Thống kê và Xác suất', 'Xác suất của biến cố trong phép thử đơn giản & Tần số ghép nhóm', 'Tính xác suất của biến cố đồng khả năng và xử lý dữ liệu thống kê.'),
+                        t('Hình học không gian & Đường tròn', 'Hình trụ, hình nón, hình cầu & Tứ giác nội tiếp', 'Tính diện tích xung quanh, thể tích hình trụ/nón/cầu và chứng minh hình học phẳng.')
+                    ];
+                }
+                const mapToanTHCS = {
+                    GHK1: [
+                        t('Số học / Đại số (Nửa đầu HK I)', `Chương I Đại số ${gradeName} (Tuần 1 – 9)`, 'Nhận biết khái niệm, thực hiện phép tính và biến đổi biểu thức cơ bản.'),
+                        t('Hình học phẳng (Nửa đầu HK I)', `Chương Hình học đầu HK I (${gradeName})`, 'Nhận biết tính chất hình học cơ bản và tính số đo góc/độ dài đoạn thẳng.'),
+                        t('Vận dụng thực tiễn', `Bài toán thực tế liên quan kiến thức Tuần 1 – 9 (${gradeName})`, 'Vận dụng kiến thức Đại số/Hình học giải quyết bài toán đời sống.')
+                    ],
+                    CHK1: [
+                        t('Đại số (Cuối HK I)', `Chủ đề Đại số trọng tâm Học kỳ I (${gradeName})`, 'Biến đổi biểu thức, giải phương trình/tính toán chính xác theo YCCĐ HK I.'),
+                        t('Hình học phẳng (Cuối HK I)', `Tứ giác / Tam giác / Định lí Thalès (${gradeName})`, 'Vận dụng định lí chứng minh quan hệ song song, bằng nhau, tính độ dài.'),
+                        t('Dữ liệu và biểu đồ', `Thu thập, phân loại và phân tích biểu đồ (HK I - ${gradeName})`, 'Đọc, phân tích và rút ra nhận xét hợp lý từ bảng số liệu/biểu đồ.')
+                    ],
+                    GHK2: [
+                        t('Đại số (Nửa đầu HK II)', `Phân thức / Hàm số / Phương trình nửa đầu HK II (${gradeName})`, 'Thực hiện phép toán và giải bài toán lập phương trình cơ bản.'),
+                        t('Hình học (Nửa đầu HK II)', `Tam giác đồng dạng / Quan hệ góc - cạnh (${gradeName})`, 'Chứng minh hai tam giác đồng dạng và ứng dụng đo đạc thực tiễn.'),
+                        t('Vận dụng', `Bài toán thực tiễn nửa đầu HK II (${gradeName})`, 'Kết hợp lập luận toán học xử lý tình huống thực tế.')
+                    ],
+                    CHK2: [
+                        t('Đại số tổng hợp HK II', `Hàm số, phương trình & ứng dụng thực tế (${gradeName})`, 'Giải phương trình, vẽ đồ thị và giải bài toán thực tiễn.'),
+                        t('Xác suất & Thống kê', `Xác suất lí thuyết và xác suất thực nghiệm (${gradeName})`, 'Tính xác suất của biến cố đơn giản.'),
+                        t('Hình học không gian & Hình học phẳng', `Hình chóp / Hình lăng trụ đứng & Chứng minh tổng hợp (${gradeName})`, 'Tính diện tích xung quanh, thể tích hình khối và chứng minh hình học.')
+                    ]
+                };
+                return mapToanTHCS[termKey] || mapToanTHCS.CHK1;
+            }
+
+            if (subject === 'Lịch sử và Địa lí') {
+                if (termKey === 'GHK1') return [
+                    t('Lịch sử thế giới (1918 – 1945)', 'Nước Nga, Liên Xô và Chiến tranh thế giới thứ hai', 'Trình bày nét chính tình hình thế giới 1918–1945 và kết cục CTTG II.', 'HISTORY'),
+                    t('Lịch sử Việt Nam (1918 – 1930)', 'Phong trào dân tộc dân chủ & Đảng Cộng sản Việt Nam ra đời', 'Nêu vai trò của Nguyễn Ái Quốc và ý nghĩa thành lập Đảng Cộng sản Việt Nam 1930.', 'HISTORY'),
+                    t('Địa lí dân cư Việt Nam', 'Thành phần dân tộc, gia tăng và phân bố dân cư', 'Phân tích đặc điểm dân tộc, mật độ dân số và phân bố dân cư Việt Nam.', 'GEOGRAPHY'),
+                    t('Địa lí các ngành kinh tế', 'Nhân tố ảnh hưởng & phát triển nông, lâm, thủy sản', 'Trình bày thế mạnh phát triển nông nghiệp, thủy sản ở nước ta và vùng ĐBSCL.', 'GEOGRAPHY')
+                ];
+                if (termKey === 'CHK1') return [
+                    t('Lịch sử Việt Nam (1930 – 1945)', 'Phong trào 1930–1945 & Cách mạng tháng Tám năm 1945', 'Phân tích nguyên nhân thắng lợi và ý nghĩa lịch sử Cách mạng tháng Tám 1945.', 'HISTORY'),
+                    t('Lịch sử Việt Nam (1945 – 1954) & Địa phương', 'Kháng chiến chống Pháp, Chiến thắng Điện Biên Phủ 1954 & Chủ tịch Tôn Đức Thắng', 'Trình bày mốc lịch sử Điện Biên Phủ 1954 và truyền thống quê hương An Giang.', 'HISTORY'),
+                    t('Địa lí các ngành kinh tế', 'Công nghiệp, dịch vụ & Giao thông vận tải', 'Nhận biết cơ cấu công nghiệp, thế mạnh giao thông thủy tại ĐBSCL.', 'GEOGRAPHY'),
+                    t('Địa lí các vùng kinh tế', 'Vùng Đồng bằng sông Cửu Long & thích ứng biến đổi khí hậu', 'Phân tích thế mạnh, thách thức xâm nhập mặn và giải pháp phát triển bền vững ĐBSCL.', 'GEOGRAPHY')
+                ];
+                if (termKey === 'GHK2') return [
+                    t('Lịch sử thế giới từ 1945 đến 1991', 'Chiến tranh lạnh, Liên Xô, Đông Âu, Mỹ và Tây Âu', 'Nhận biết đặc điểm Trật tự hai cực I-an-ta và xu thế phát triển các nước lớn.', 'HISTORY'),
+                    t('Lịch sử Việt Nam (1954 – 1975)', 'Kháng chiến chống Mỹ cứu nước & Đại thắng mùa Xuân 1975', 'Trình bày các chiến thắng tiêu biểu và ý nghĩa thống nhất đất nước 30/4/1975.', 'HISTORY'),
+                    t('Địa lí các vùng kinh tế', 'Vùng Bắc Trung Bộ, Duyên hải Nam Trung Bộ & Tây Nguyên', 'Phân tích đặc điểm tự nhiên, kinh tế biển và cây công nghiệp lâu năm các vùng.', 'GEOGRAPHY'),
+                    t('Địa lí các vùng kinh tế', 'Vùng Đông Nam Bộ', 'Trình bày vị thế kinh tế năng động bậc nhất cả nước của vùng Đông Nam Bộ.', 'GEOGRAPHY')
+                ];
+                return [
+                    t('Lịch sử Việt Nam từ 1975 đến nay', 'Công cuộc Đổi mới từ năm 1986 và hội nhập quốc tế', 'Đánh giá những thành tựu nổi bật về kinh tế, xã hội, đối ngoại của Việt Nam thời kỳ Đổi mới.', 'HISTORY'),
+                    t('Lịch sử thế giới từ 1991 đến nay', 'Trật tự thế giới mới & Cách mạng khoa học – công nghệ', 'Hiểu xu thế đa cực, toàn cầu hóa và tác động của cuộc CMCN 4.0.', 'HISTORY'),
+                    t('Địa lí vùng kinh tế trọng điểm & Biển đảo', 'Phát triển tổng hợp kinh tế biển và bảo vệ chủ quyền biển, đảo', 'Khẳng định chủ quyền biển đảo Việt Nam và đề xuất hướng khai thác kinh tế biển bền vững.', 'GEOGRAPHY'),
+                    t('Địa lí địa phương & Biến đổi khí hậu', 'Phát triển bền vững vùng ĐBSCL và tỉnh An Giang', 'Vận dụng kiến thức địa lí phân tích bài toán phát triển kinh tế gắn với bảo vệ môi trường.', 'GEOGRAPHY')
+                ];
+            }
+
+            if (subject === 'Khoa học tự nhiên') {
+                const mapKHTN = {
+                    GHK1: [
+                        t('Chất và sự biến đổi chất (Đầu HK I)', 'Phản ứng hóa học, Định luật bảo toàn khối lượng & Tính theo PTHH', 'Phân biệt biến đổi vật lí/hóa học, vận dụng ĐLBTKL tính khối lượng chất.'),
+                        t('Năng lượng & Vật lí (Đầu HK I)', 'Khối lượng riêng, áp suất trên một bề mặt & áp suất chất lỏng', 'Vận dụng công thức D = m/V, p = F/S giải thích hiện tượng thực tế.'),
+                        t('Vật sống (Đầu HK I)', 'Hệ vận động, hệ tiêu hóa / cấu tạo tế bào cơ bản', 'Trình bày cấu tạo, chức năng và biện pháp bảo vệ sức khỏe học đường.')
+                    ],
+                    CHK1: [
+                        t('Hóa học (Cuối HK I)', 'Acid – Base – pH – Oxide – Muối / Kim loại', 'Nhận biết môi trường pH, viết phương trình hóa học cơ bản của acid/base/oxide.'),
+                        t('Vật lí (Cuối HK I)', 'Lực đẩy Archimedes, Khối lượng riêng & Tác dụng làm quay (Moment lực)', 'Tính lực đẩy Archimedes, điều kiện vật nổi/chìm và ứng dụng đòn bẩy.'),
+                        t('Sinh học (Cuối HK I)', 'Hệ tuần hoàn, hệ hô hấp và bảo vệ sức khỏe cơ thể người', 'Hiểu cơ chế tuần hoàn máu và đề xuất biện pháp phòng bệnh tim mạch.')
+                    ],
+                    GHK2: [
+                        t('Vật lí (Nửa đầu HK II)', 'Điện học: Mạch điện, cường độ dòng điện, hiệu điện thế / Định luật Ohm', 'Vẽ sơ đồ mạch điện, tính cường độ dòng điện, điện trở và sử dụng điện an toàn.'),
+                        t('Hóa học (Nửa đầu HK II)', 'Phân bón hóa học / Hydrocarbon & Nhiên liệu', 'Trình bày vai trò phân bón hoặc tính chất nhiên liệu gắn với bảo vệ môi trường.'),
+                        t('Sinh học (Nửa đầu HK II)', 'Hệ bài tiết, hệ thần kinh / Di truyền học cơ bản', 'Trình bày cơ chế điều hòa và phòng tránh bệnh tật liên quan.')
+                    ],
+                    CHK2: [
+                        t('Vật lí (Cuối HK II)', 'Năng lượng nhiệt, truyền nhiệt / Điện từ học & Quang học', 'Giải thích các hình thức truyền nhiệt, năng lượng tái tạo và ứng dụng thực tiễn.'),
+                        t('Hóa học (Cuối HK II)', 'Ethylic alcohol, Acetic acid, Lipid, Carbohydrate, Protein / Polymer', 'Nhận biết tính chất hóa học đặc trưng và ứng dụng các hợp chất hữu cơ đời sống.'),
+                        t('Sinh học & Sinh thái (Cuối HK II)', 'Quần thể, quần xã sinh vật, hệ sinh thái và cân bằng tự nhiên', 'Phân tích chuỗi thức ăn và đề xuất biện pháp bảo vệ đa dạng sinh học.')
+                    ]
+                };
+                return mapKHTN[termKey] || mapKHTN.CHK1;
+            }
+
+            if (subject === 'Ngữ văn') {
+                const mapNV = {
+                    GHK1: [
+                        t('Đọc hiểu văn bản (Ngoài SGK)', 'Thể loại Truyện / Thơ trữ tình nửa đầu HK I', 'Nhận biết ngôi kể/thể thơ, chi tiết tiêu biểu và tác dụng biện pháp tu từ.'),
+                        t('Thực hành Tiếng Việt', 'Biện pháp tu từ, nghĩa của từ & điển tích/từ Hán Việt', 'Phân tích giá trị biểu đạt của từ ngữ và biện pháp nghệ thuật trong ngữ cảnh.'),
+                        t('Viết', 'Viết bài văn phân tích tác phẩm / nghị luận xã hội nửa đầu HK I', 'Tạo lập bài văn hoàn chỉnh chấm theo Rubric 4 mức độ.')
+                    ],
+                    CHK1: [
+                        t('Đọc hiểu văn bản (Ngoài SGK)', 'Truyện truyền kì / Truyện ngắn / Thơ song thất lục bát (Cuối HK I)', 'Xác định chủ đề, cốt truyện, biện pháp tu từ và thông điệp văn bản.'),
+                        t('Thực hành Tiếng Việt', 'Lời dẫn trực tiếp – gián tiếp, câu rút gọn/đặc biệt', 'Nhận diện và chuyển đổi chính xác cấu trúc câu trong văn bản.'),
+                        t('Viết', 'Viết bài văn nghị luận về một vấn đề cần giải quyết trong đời sống', 'Lập luận chặt chẽ, dẫn chứng xác thực, đề xuất giải pháp khả thi.')
+                    ],
+                    GHK2: [
+                        t('Đọc hiểu văn bản (Ngoài SGK)', 'Văn bản nghị luận / Truyện trinh thám / Thơ hiện đại (Giữa HK II)', 'Phân tích luận điểm, lí lẽ, bằng chứng và thái độ người viết.'),
+                        t('Thực hành Tiếng Việt', 'Nghĩa tường minh – hàm ý & Biến đổi cấu trúc câu', 'Giải mã hàm ý và vận dụng lựa chọn câu phù hợp mục đích giao tiếp.'),
+                        t('Viết', 'Viết bài văn nghị luận văn học / phân tích một tác phẩm truyện hoặc thơ', 'Cảm thụ sâu sắc nghệ thuật và nội dung tư tưởng của tác phẩm.')
+                    ],
+                    CHK2: [
+                        t('Đọc hiểu văn bản (Ngoài SGK)', 'Văn bản thông tin / Kịch / Văn bản văn học tổng hợp (Cuối HK II)', 'Tổng hợp kỹ năng đọc hiểu, đánh giá thông điệp và liên hệ thực tiễn.'),
+                        t('Thực hành Tiếng Việt', 'Tổng hợp biện pháp tu từ, liên kết văn bản và lỗi diễn đạt', 'Vận dụng chuẩn mực tiếng Việt trong đọc hiểu và viết.'),
+                        t('Viết', 'Viết bài văn hoàn chỉnh (Nghị luận xã hội / Nghị luận văn học)', 'Đáp ứng đầy đủ tiêu chí bố cục, luận điểm, sáng tạo và chính tả.')
+                    ]
+                };
+                return mapNV[termKey] || mapNV.CHK1;
+            }
+
+            if (subject === 'Tiếng Anh') {
+                const mapEN = {
+                    GHK1: [
+                        t('Pronunciation & Vocabulary (Units 1 – 3)', 'Local community, City life & Healthy living for teens', 'Distinguish target sounds and apply topic vocabulary in context.'),
+                        t('Grammar & Language in Use (Units 1 – 3)', 'Question words + to-infinitive, Phrasal verbs, Double comparatives, First conditional', 'Use grammatical structures accurately in sentence completion and error recognition.'),
+                        t('Reading & Writing (Units 1 – 3)', 'Short passages & Sentence transformation / Paragraph (100 words)', 'Read for main ideas/details and write coherent paragraphs about daily/teen life.')
+                    ],
+                    CHK1: [
+                        t('Pronunciation & Vocabulary (Units 1 – 6)', 'Remembering the past, Our experiences & Vietnamese lifestyle', 'Recognize word stress, sounds and vocabulary across Semester 1.'),
+                        t('Grammar & Language in Use (Units 4 – 6)', 'Past continuous, Wish + Past simple, Present perfect, Verb + to-V / V-ing', 'Apply Semester 1 tenses and verb patterns accurately.'),
+                        t('Reading & Writing (End of Term 1)', 'Reading comprehension (True/False & Cloze) + Writing 100–120 words', 'Comprehend texts and rewrite sentences / write a guided paragraph.')
+                    ],
+                    GHK2: [
+                        t('Pronunciation & Vocabulary (Units 7 – 9)', 'Natural wonders of the world, Tourism & World Englishes', 'Use vocabulary about tourism, heritage and English varieties.'),
+                        t('Grammar & Language in Use (Units 7 – 9)', 'Reported speech (Yes/No questions), Relative pronouns & Defining relative clauses', 'Transform reported questions and combine sentences with relative clauses.'),
+                        t('Reading & Writing (Units 7 – 9)', 'Travel passages & Guided writing about natural wonders/tourism', 'Extract specific details and write structured travel paragraphs.')
+                    ],
+                    CHK2: [
+                        t('Pronunciation & Vocabulary (Units 7 – 12)', 'Planet Earth, Electronic devices & Career paths', 'Apply Semester 2 vocabulary about environment, tech and future careers.'),
+                        t('Grammar & Language in Use (Units 10 – 12)', 'Non-defining relative clauses, Suggest/Advise/Recommend, Adverbial clauses', 'Master Semester 2 grammar structures and sentence transformation.'),
+                        t('Reading & Writing (End of Year)', 'Comprehensive Reading + Writing a paragraph (100–120 words)', 'Synthesize reading/writing skills for Grade-level exit standards.')
+                    ]
+                };
+                return mapEN[termKey] || mapEN.CHK1;
+            }
+
+            // Các môn THCS khác (Tin học, Công nghệ, GDCD)
+            return [
+                t(`Kiến thức cốt lõi ${subject} (${TERM_META_MAP[termKey].label})`, `Các chủ đề thuộc ${getTermMeta(termKey, 'THCS').weeks}`, `Nhận biết và hiểu đúng khái niệm, nguyên lý trọng tâm môn ${subject} trong kỳ.`),
+                t(`Thực hành & Phân tích tình huống (${TERM_META_MAP[termKey].label})`, `Ứng dụng quy trình / quy chuẩn môn ${subject}`, `Phân tích đúng/sai và tính toán, xử lý tình huống quen thuộc theo SGK KNTT.`),
+                t(`Vận dụng giải quyết vấn đề thực tiễn`, `Liên hệ thực tế học đường và đời sống (${gradeName})`, `Đề xuất giải pháp khoa học, an toàn, đúng quy định pháp luật và đạo đức.`)
+            ];
+        }
+
+        function renderCurriculumScopeBox(resetTopics = true) {
+            const [gradeName, level] = (document.getElementById('ai-grade')?.value || 'Lớp 5|TH').split('|');
+            const subj = document.getElementById('ai-subject')?.value || 'Toán';
+            const termKey = getCurrentTermKey();
+            const tMeta = getTermMeta(termKey, level);
+
+            if (resetTopics || activeScopeTopics.length === 0) {
+                activeScopeTopics = getCurriculumScopePreset(gradeName, level, subj, termKey);
+            }
+
+            const badge = document.getElementById('scope-week-badge');
+            const noteEl = document.getElementById('scope-rule-note');
+            const listEl = document.getElementById('scope-topics-list');
+            if (badge) badge.textContent = `${tMeta.label}: ${tMeta.weeks}`;
+            if (noteEl) noteEl.textContent = `${tMeta.note} Tích chọn các chủ đề đã dạy thực tế tại tổ chuyên môn (đã chọn ${activeScopeTopics.filter(x => x.checked).length}/${activeScopeTopics.length} chủ đề):`;
+
+            if (listEl) {
+                listEl.innerHTML = activeScopeTopics.map((item, idx) => {
+                    const subTag = item.subDiscipline === 'HISTORY'
+                        ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold mr-1">Lịch sử</span>'
+                        : (item.subDiscipline === 'GEOGRAPHY' ? '<span class="px-1.5 py-0.5 rounded bg-teal-100 text-[#0f4c5c] text-[10px] font-extrabold mr-1">Địa lí</span>' : '');
+                    return `
+                        <label class="flex items-start gap-2 p-2 rounded-lg bg-white border ${item.checked ? 'border-cyan-300' : 'border-slate-200 opacity-65'} cursor-pointer hover:bg-cyan-50/40 transition-all">
+                            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleScopeTopic(${idx}, this.checked)" class="mt-0.5 rounded text-[#0f4c5c]">
+                            <div class="min-w-0 text-[11px] leading-snug">
+                                <div class="font-bold text-slate-800">${subTag}${escapeHtml(item.topic)} — <span class="text-[#0f4c5c]">${escapeHtml(item.unit)}</span></div>
+                                <div class="text-slate-500 mt-0.5">${escapeHtml(item.req)}</div>
+                            </div>
+                        </label>`;
+                }).join('');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleScopeTopic(idx, isChecked) {
+            if (activeScopeTopics[idx]) {
+                activeScopeTopics[idx].checked = isChecked;
+                renderCurriculumScopeBox(false);
+                syncPromptFromCurriculumScope(false);
+            }
+        }
+
+        function addCustomScopeTopic() {
+            const inp = document.getElementById('scope-custom-topic-input');
+            const val = (inp?.value || '').trim();
+            if (!val) { showToast("Vui lòng nhập tên bài học hoặc chủ đề cần bổ sung.", "warning"); return; }
+            const isHisGeo = isHistoryGeographySubject();
+            const subDisc = isHisGeo ? detectSubDiscipline({ topic: val, question: val }) : '';
+            activeScopeTopics.push({
+                id: 'sc_custom_' + Date.now(),
+                checked: true,
+                topic: val,
+                unit: 'Nội dung bổ sung theo tiến độ tổ chuyên môn',
+                req: `Đạt yêu cầu cần đạt trọng tâm của "${val}" theo SGK Kết nối tri thức.`,
+                subDiscipline: subDisc
+            });
+            inp.value = '';
+            renderCurriculumScopeBox(false);
+            syncPromptFromCurriculumScope(false);
+            showToast(`Đã bổ sung chủ đề "${val}" vào phạm vi kiểm tra!`, "success");
+        }
+
+        function getSelectedCurriculumScope() {
+            const [gradeName, level] = (document.getElementById('ai-grade')?.value || 'Lớp 5|TH').split('|');
+            const subj = document.getElementById('ai-subject')?.value || 'Toán';
+            const termKey = getCurrentTermKey();
+            const tMeta = getTermMeta(termKey, level);
+            const selected = activeScopeTopics.filter(x => x.checked);
+            const list = selected.length > 0 ? selected : activeScopeTopics;
+            const locked = document.getElementById('opt-lock-curriculum-scope')?.checked ?? true;
+            return { gradeName, level, subject: subj, termKey, tMeta, topics: list, locked };
+        }
+
+        function syncPromptFromCurriculumScope(notify = false) {
+            const sc = getSelectedCurriculumScope();
+            const dur = sc.level === 'TH' ? '35 phút' : (['Toán', 'Ngữ văn'].includes(sc.subject) ? '90 phút' : (['Khoa học tự nhiên', 'Tiếng Anh', 'Lịch sử và Địa lí'].includes(sc.subject) ? '60 phút' : '45 phút'));
+            const topicsSummary = sc.topics.map(x => `${x.subDiscipline === 'HISTORY' ? '[Sử] ' : (x.subDiscipline === 'GEOGRAPHY' ? '[Địa] ' : '')}${x.topic} (${x.unit})`).join('; ');
+            const ruleTail = sc.level === 'TH'
+                ? 'Cấu trúc chuẩn 10 điểm nguyên (TT 27): 6 câu TNKQ (6đ) và 2 câu Tự luận (4đ), tỉ lệ M1 40% - M2 40% - M3 20%.'
+                : 'Cấu trúc chuẩn 10,0 điểm (CV 7991 & KH 9373): đủ 4 dạng thức (TN 4LC, Đúng/Sai, Trả lời ngắn, Tự luận), tỉ lệ Biết 40% - Hiểu 30% - Vận dụng 30%.';
+            const splitTail = sc.subject === 'Lịch sử và Địa lí'
+                ? ' Bắt buộc tách riêng Phân môn Lịch sử (5đ) và Phân môn Địa lí (5đ), không xếp xen kẽ.'
+                : '';
+
+            const promptEl = document.getElementById('ai-prompt');
+            if (promptEl) {
+                promptEl.value = `Soạn đề kiểm tra ${sc.tMeta.label} (${sc.tMeta.weeks}) môn ${sc.subject} ${sc.gradeName} (${dur}), bám sát SGK Kết nối tri thức với cuộc sống. Giới hạn chặt trong phạm vi kiến thức: ${topicsSummary}. Tuyệt đối không ra câu hỏi vượt chương trình của ${sc.tMeta.label}. ${ruleTail}${splitTail}`;
+            }
+            if (notify) showToast(`Đã đồng bộ phạm vi ${sc.tMeta.label} (${sc.tMeta.weeks}) vào ô Prompt!`, "success");
+        }
 
         const defaultProfile = {
             org: "UBND XÃ MỸ HÒA HƯNG",
@@ -1391,6 +1813,8 @@
             updateApiKeyHeaderStatus();
             loadSchoolProfile();
             syncDropdownsFromProfile();
+            renderCurriculumScopeBox(true);
+            syncPromptFromCurriculumScope(false);
             loadStandardExamForSelection(false);
             generateShuffledExams(false);
             runLayer1RuleEngine(false);
@@ -1563,15 +1987,38 @@
             const [gradeName, level] = document.getElementById('ai-grade').value.split('|');
             const subj = document.getElementById('ai-subject').value;
             syncHeaderFromStep1();
+            renderCurriculumScopeBox(true);
+            syncPromptFromCurriculumScope(false);
 
             // Khắc phục triệt để lỗi lệch tên môn & nội dung: nếu đang dùng ngân hàng mẫu, tự động nạp đúng bộ đề chuẩn của môn mới chọn
             if (isUsingSampleBank) {
                 loadStandardExamForSelection(false);
                 generateShuffledExams(false);
-                showToast(`Đã tự động đồng bộ nội dung đề mẫu & Ma trận theo môn ${subj} (${gradeName})!`, "info");
+                showToast(`Đã tự động đồng bộ nội dung đề mẫu, phạm vi PPCT & Ma trận theo môn ${subj} (${gradeName})!`, "info");
             } else {
                 markExamsDirty();
                 runLayer1RuleEngine(false);
+            }
+            updateRightSidebar();
+        }
+
+        function onTermChanged() {
+            const termKey = getCurrentTermKey();
+            const [gradeName, level] = document.getElementById('ai-grade').value.split('|');
+            const subj = document.getElementById('ai-subject').value;
+            const tMeta = getTermMeta(termKey, level);
+            syncHeaderFromStep1();
+            renderCurriculumScopeBox(true);
+            syncPromptFromCurriculumScope(false);
+
+            if (isUsingSampleBank) {
+                loadStandardExamForSelection(false);
+                generateShuffledExams(false);
+                showToast(`Đã cập nhật phạm vi ${tMeta.label} (${tMeta.weeks}) & đồng bộ đề mẫu môn ${subj} (${gradeName})!`, "info");
+            } else {
+                markExamsDirty();
+                runLayer1RuleEngine(false);
+                showToast(`Đã cập nhật phạm vi kiểm duyệt theo ${tMeta.label} (${tMeta.weeks})!`, "info");
             }
             updateRightSidebar();
         }
@@ -1596,156 +2043,9 @@
         }
 
         // =========================================================================
-        // 4. ĐIỀU HƯỚNG 3 BƯỚC & CẤU HÌNH API KEY
+        // 5. KHO ĐỀ MẪU CHUẨN 10,0 ĐIỂM THEO TỪNG MÔN, CẤP HỌC & 4 KỲ KIỂM TRA
         // =========================================================================
-        function switchTab(stepNum) {
-            [1, 2, 3].forEach(n => {
-                const panel = document.getElementById(`step-panel-${n}`);
-                const btn = document.getElementById(`nav-step-${n}`);
-                if (panel) panel.classList.toggle('hidden', n !== stepNum);
-                if (btn) {
-                    if (n === stepNum) {
-                        btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all bg-white text-[#0f4c5c] shadow-sm";
-                        btn.querySelector('span:first-child').className = "w-5 h-5 rounded-full bg-[#0f4c5c] text-white inline-flex items-center justify-center text-[11px]";
-                    } else {
-                        btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all text-cyan-100 hover:bg-white/10";
-                        btn.querySelector('span:first-child').className = "w-5 h-5 rounded-full bg-white/20 text-white inline-flex items-center justify-center text-[11px]";
-                    }
-                }
-            });
-
-            if (stepNum === 2) {
-                runLayer1RuleEngine(false);
-                renderAuditReport();
-                renderEditorQuestions();
-            } else if (stepNum === 3) {
-                ensureGeneratedExams();
-                renderPreviewTabsBar();
-                renderA4Preview();
-            }
-            updateRightSidebar();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function switchStep1Mode(mode) {
-            const pA = document.getElementById('panel-1a');
-            const pB = document.getElementById('panel-1b');
-            const tA = document.getElementById('subtab-1a');
-            const tB = document.getElementById('subtab-1b');
-            if (mode === 'AI') {
-                pA.classList.remove('hidden'); pB.classList.add('hidden');
-                tA.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all bg-[#0f4c5c] text-white shadow-sm";
-                tB.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all text-slate-600 hover:bg-slate-100";
-            } else {
-                pA.classList.add('hidden'); pB.classList.remove('hidden');
-                tB.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all bg-[#0f4c5c] text-white shadow-sm";
-                tA.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all text-slate-600 hover:bg-slate-100";
-            }
-        }
-
-        function updateApiKeyHeaderStatus() {
-            const btn = document.getElementById('btn-apikey-status');
-            const txt = document.getElementById('btn-apikey-text');
-            if (!btn || !txt) return;
-            const key = getEffectiveApiKey();
-            if (key) {
-                btn.className = "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all bg-emerald-500/20 border-emerald-300/60 text-emerald-100 hover:bg-emerald-500/30";
-                txt.textContent = "Đã cấu hình API Key ✓";
-            } else {
-                btn.className = "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all bg-amber-500/20 border-amber-300/50 text-amber-200 hover:bg-amber-500/30";
-                txt.textContent = "Cấu hình API Key AI";
-            }
-        }
-
-        function openApiKeyModal() {
-            document.getElementById('input-gemini-apikey').value = getEffectiveApiKey();
-            document.getElementById('apikey-test-result').textContent = '';
-            const m = document.getElementById('apikey-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-
-        function closeApiKeyModal() {
-            const m = document.getElementById('apikey-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-        }
-
-        function toggleApiKeyVisibility() {
-            const inp = document.getElementById('input-gemini-apikey');
-            inp.type = (inp.type === 'password') ? 'text' : 'password';
-        }
-
-        function saveApiKeyFromModal() {
-            const val = document.getElementById('input-gemini-apikey').value.trim();
-            try { localStorage.setItem(LS_APIKEY_KEY, val); } catch (e) {}
-            updateApiKeyHeaderStatus();
-            closeApiKeyModal();
-            showToast(val ? "Đã lưu Gemini API Key thành công!" : "Đã xóa Gemini API Key.", val ? "success" : "info");
-        }
-
-        function clearApiKey() {
-            document.getElementById('input-gemini-apikey').value = '';
-            try { localStorage.removeItem(LS_APIKEY_KEY); } catch (e) {}
-            updateApiKeyHeaderStatus();
-            document.getElementById('apikey-test-result').textContent = 'Đã xóa khóa khỏi trình duyệt.';
-        }
-
-        async function callGeminiAPI(systemPrompt, userPrompt, overrideKey = null) {
-            const apiKey = (overrideKey !== null) ? overrideKey : getEffectiveApiKey();
-            const models = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.0-flash'];
-            let lastErr = null;
-
-            for (const model of models) {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-                try {
-                    const res = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            systemInstruction: { parts: [{ text: systemPrompt }] },
-                            contents: [{ parts: [{ text: userPrompt }] }],
-                            generationConfig: { temperature: 0.4 }
-                        })
-                    });
-                    const data = await res.json();
-                    if (!res.ok) {
-                        const errMsg = data?.error?.message || `HTTP ${res.status}`;
-                        if (res.status === 400 || res.status === 401 || res.status === 403) {
-                            const authErr = new Error(errMsg);
-                            authErr.isAuthError = true;
-                            throw authErr;
-                        }
-                        lastErr = new Error(errMsg);
-                        continue;
-                    }
-                    const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                    if (txt) return txt;
-                } catch (err) {
-                    if (err.isAuthError) throw err;
-                    lastErr = err;
-                }
-            }
-            throw lastErr || new Error("Không thể kết nối máy chủ Gemini API.");
-        }
-
-        async function testApiKeyConnection() {
-            const key = document.getElementById('input-gemini-apikey').value.trim();
-            const resEl = document.getElementById('apikey-test-result');
-            resEl.className = "text-xs font-semibold mt-2 text-slate-600";
-            resEl.textContent = "Đang kiểm tra kết nối Gemini API...";
-            try {
-                await callGeminiAPI("Bạn là trợ lý kiểm thử.", "Trả lời ngắn gọn chữ: OK", key);
-                resEl.className = "text-xs font-bold mt-2 text-emerald-700";
-                resEl.textContent = "✓ Kết nối Gemini API thành công! Bấm Lưu API Key để sử dụng.";
-            } catch (err) {
-                resEl.className = "text-xs font-bold mt-2 text-rose-600";
-                resEl.textContent = "✕ Lỗi kết nối: " + err.message;
-            }
-        }
-
-        // =========================================================================
-        // 5. KHO ĐỀ MẪU CHUẨN 10,0 ĐIỂM THEO TỪNG MÔN & CẤP HỌC (KÈM CHỦ ĐỀ & YCCĐ)
-        // =========================================================================
-        function getSubjectSampleBank(subject, level) {
+        function getSubjectSampleBank(subject, level, termKey = 'CHK1', gradeName = '') {
             const makeQ = (idx, part, lvl, pts, topic, unit, req, question, extra = {}) => ({
                 id: 'q_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 1000),
                 originalNumber: idx + 1,
@@ -1765,6 +2065,102 @@
                 shortAnswer: extra.shortAnswer || '',
                 essayGuide: extra.essayGuide || ''
             });
+
+            if (level === 'TH') {
+                // ===== TOÁN TIỂU HỌC PHÂN BIỆT RÕ NỬA HK I / CUỐI HK I / GIỮA HK II / CUỐI HK II =====
+                if (subject === 'Toán') {
+                    if (termKey === 'GHK1') {
+                        return [
+                            makeQ(0, 1, 'M1', 1, 'Ôn tập và bổ sung về phân số', 'Phân số thập phân', 'Nhận biết được phân số thập phân.', 'Phân số nào dưới đây là phân số thập phân?', { options: ['7/100', '3/4', '5/12', '9/20'], correctIndexes: [0] }),
+                            makeQ(1, 1, 'M1', 1, 'Ôn tập và bổ sung về phân số', 'Hỗn số', 'Chuyển đổi được hỗn số sang phân số.', 'Hỗn số 3 và 2/5 viết dưới dạng phân số là:', { options: ['17/5', '11/5', '6/5', '15/5'], correctIndexes: [0] }),
+                            makeQ(2, 1, 'M1', 1, 'Số thập phân', 'Cấu tạo số thập phân', 'Xác định được giá trị chữ số theo hàng trong số thập phân.', 'Chữ số 7 trong số thập phân 24,175 thuộc hàng nào?', { options: ['Hàng phần trăm', 'Hàng phần mười', 'Hàng phần nghìn', 'Hàng đơn vị'], correctIndexes: [0] }),
+                            makeQ(3, 1, 'M1', 1, 'Hình học và đo lường', 'Đơn vị đo diện tích (ha, m²)', 'Chuyển đổi được đơn vị đo diện tích héc-ta sang mét vuông.', 'Số thích hợp viết vào chỗ chấm: 3 ha = ... m² là:', { options: ['30 000', '3 000', '300', '300 000'], correctIndexes: [0] }),
+                            makeQ(4, 1, 'M2', 1, 'Số thập phân', 'So sánh số thập phân', 'So sánh và tìm số thập phân lớn nhất trong nhóm.', 'Trong các số thập phân sau, số lớn nhất là:', { options: ['9,45', '9,405', '9,099', '9,41'], correctIndexes: [0] }),
+                            makeQ(5, 1, 'M2', 1, 'Ôn tập và bổ sung về phân số', 'Phép tính phân số', 'Thực hiện phép cộng hai phân số khác mẫu số.', 'Kết quả của phép tính 2/3 + 1/6 là:', { options: ['5/6', '3/9', '1/2', '3/6'], correctIndexes: [0] }),
+                            makeQ(6, 4, 'M2', 2, 'Hình học và đo lường', 'Đổi đơn vị đo độ dài và diện tích', 'Chuyển đổi chính xác số đo độ dài, diện tích sang số thập phân.', 'Viết số thập phân thích hợp vào chỗ chấm: a) 5 m 8 dm = ... m; b) 4 ha 2500 m² = ... ha.', { essayGuide: 'a) 5,8 m (1đ); b) 4,25 ha (1đ).' }),
+                            makeQ(7, 4, 'M3', 2, 'Ôn tập và bổ sung về phân số', 'Giải bài toán tìm hai số khi biết tổng và tỉ số', 'Vận dụng sơ đồ đoạn thẳng giải bài toán tổng – tỉ gắn với thực tế.', 'Một khu vườn hình chữ nhật có nửa chu vi là 75 m, chiều rộng bằng 2/3 chiều dài. Tính diện tích khu vườn đó.', { essayGuide: 'Tổng số phần bằng nhau: 2 + 3 = 5 phần. Chiều rộng = 30 m, chiều dài = 45 m (1đ). Diện tích = 30 × 45 = 1350 m² (1đ).' })
+                        ];
+                    }
+                    if (termKey === 'GHK2') {
+                        return [
+                            makeQ(0, 1, 'M1', 1, 'Tỉ số phần trăm', 'Viết số thập phân thành tỉ số phần trăm', 'Chuyển đổi được số thập phân thành tỉ số phần trăm.', 'Số thập phân 0,45 viết dưới dạng tỉ số phần trăm là:', { options: ['45%', '4,5%', '0,45%', '450%'], correctIndexes: [0] }),
+                            makeQ(1, 1, 'M1', 1, 'Đo lường', 'Đơn vị đo thể tích', 'Chuyển đổi đúng giữa dm³ và cm³.', 'Số thích hợp viết vào chỗ chấm: 2,5 dm³ = ... cm³ là:', { options: ['2500', '250', '25 000', '25'], correctIndexes: [0] }),
+                            makeQ(2, 1, 'M1', 1, 'Hình học và đo lường', 'Đặc điểm hình lập phương', 'Nhận biết số mặt, số cạnh của hình lập phương.', 'Một hình lập phương có bao nhiêu mặt là hình vuông bằng nhau?', { options: ['6 mặt', '4 mặt', '8 mặt', '12 mặt'], correctIndexes: [0] }),
+                            makeQ(3, 1, 'M1', 1, 'Tỉ số phần trăm', 'Tìm tỉ số phần trăm của hai số', 'Tính được tỉ số phần trăm cơ bản của hai số tự nhiên.', 'Tỉ số phần trăm của 12 và 40 là:', { options: ['30%', '25%', '40%', '12%'], correctIndexes: [0] }),
+                            makeQ(4, 1, 'M2', 1, 'Hình học và đo lường', 'Thể tích hình lập phương', 'Tính được thể tích hình lập phương khi biết độ dài cạnh.', 'Thể tích của hình lập phương có cạnh 5 cm là:', { options: ['125 cm³', '25 cm³', '150 cm³', '100 cm³'], correctIndexes: [0] }),
+                            makeQ(5, 1, 'M2', 1, 'Hình học và đo lường', 'Diện tích xung quanh hình hộp chữ nhật', 'Tính được diện tích xung quanh hình hộp chữ nhật.', 'Hình hộp chữ nhật có chiều dài 6 dm, chiều rộng 4 dm, chiều cao 3 dm. Diện tích xung quanh là:', { options: ['60 dm²', '72 dm²', '30 dm²', '48 dm²'], correctIndexes: [0] }),
+                            makeQ(6, 4, 'M2', 2, 'Tỉ số phần trăm', 'Giải toán về tỉ số phần trăm', 'Tìm được giá trị phần trăm của một số trong tình huống thực tế.', 'Lớp 5A có 40 học sinh, trong đó số học sinh nữ chiếm 45%. Hỏi lớp 5A có bao nhiêu học sinh nữ và bao nhiêu học sinh nam?', { essayGuide: 'Số học sinh nữ: 40 × 45 : 100 = 18 học sinh (1đ); Số học sinh nam: 40 - 18 = 22 học sinh (1đ).' }),
+                            makeQ(7, 4, 'M3', 2, 'Hình học và đo lường', 'Bài toán thực tế thể tích bể nước', 'Vận dụng công thức thể tích hình hộp chữ nhật giải quyết bài toán thực tiễn.', 'Một bể nước dạng hình hộp chữ nhật có kích thước trong lòng bể là dài 2 m, rộng 1,5 m, cao 1,2 m. Hiện nước trong bể chiếm 75% thể tích bể. Hỏi trong bể có bao nhiêu lít nước (biết 1 dm³ = 1 lít)?', { essayGuide: 'Thể tích bể: 2 × 1,5 × 1,2 = 3,6 m³ = 3600 dm³ = 3600 lít (1đ). Lượng nước hiện có: 3600 × 75 : 100 = 2700 lít (1đ).' })
+                        ];
+                    }
+                    if (termKey === 'CHK2') {
+                        return [
+                            makeQ(0, 1, 'M1', 1, 'Số đo thời gian', 'Đổi đơn vị đo thời gian', 'Chuyển đổi đúng giữa giờ và phút.', 'Khoảng thời gian 2 giờ 15 phút bằng bao nhiêu phút?', { options: ['135 phút', '125 phút', '215 phút', '145 phút'], correctIndexes: [0] }),
+                            makeQ(1, 1, 'M1', 1, 'Toán chuyển động đều', 'Công thức tính vận tốc', 'Nhận biết mối liên hệ giữa vận tốc, quãng đường và thời gian.', 'Để tính vận tốc v khi biết quãng đường s và thời gian t, ta dùng công thức:', { options: ['v = s : t', 'v = s × t', 'v = t : s', 'v = s + t'], correctIndexes: [0] }),
+                            makeQ(2, 1, 'M1', 1, 'Thống kê và xác suất', 'Đọc biểu đồ hình quạt tròn', 'Đọc được tỉ lệ phần trăm trên biểu đồ hình quạt tròn.', 'Trên biểu đồ hình quạt tròn về môn thể thao yêu thích, bóng đá chiếm 50% tổng số 40 học sinh. Số học sinh thích bóng đá là:', { options: ['20 học sinh', '10 học sinh', '25 học sinh', '15 học sinh'], correctIndexes: [0] }),
+                            makeQ(3, 1, 'M1', 1, 'Ôn tập tổng hợp', 'Số thập phân và phép tính', 'Tính nhẩm đúng khi nhân số thập phân với 100.', 'Kết quả của phép tính 3,456 × 100 là:', { options: ['345,6', '34,56', '3456', '0,03456'], correctIndexes: [0] }),
+                            makeQ(4, 1, 'M2', 1, 'Toán chuyển động đều', 'Tính quãng đường', 'Tính được quãng đường đi được khi biết vận tốc và thời gian.', 'Một người đi xe máy với vận tốc 42 km/giờ trong 1,5 giờ. Quãng đường người đó đi được là:', { options: ['63 km', '56 km', '60 km', '28 km'], correctIndexes: [0] }),
+                            makeQ(5, 1, 'M2', 1, 'Số đo thời gian', 'Cộng số đo thời gian', 'Thực hiện phép cộng hai số đo thời gian có nhớ.', 'Kết quả của phép tính 3 giờ 40 phút + 1 giờ 35 phút là:', { options: ['5 giờ 15 phút', '4 giờ 75 phút', '5 giờ 05 phút', '4 giờ 15 phút'], correctIndexes: [0] }),
+                            makeQ(6, 4, 'M2', 2, 'Ôn tập tổng hợp', 'Đặt tính và tính số đo thời gian & số thập phân', 'Thực hiện đúng phép nhân, chia số đo thời gian và số thập phân.', 'Tính: a) 2 giờ 25 phút × 3; b) 18,72 : 3,6.', { essayGuide: 'a) 6 giờ 75 phút = 7 giờ 15 phút (1đ); b) 5,2 (1đ).' }),
+                            makeQ(7, 4, 'M3', 2, 'Toán chuyển động đều', 'Giải bài toán hai xe đi ngược chiều gặp nhau', 'Vận dụng kiến thức chuyển động đều giải bài toán thực tế.', 'Quãng đường AB dài 135 km. Cùng lúc 7 giờ 30 phút, một ô tô đi từ A với vận tốc 50 km/giờ và một xe máy đi từ B với vận tốc 40 km/giờ ngược chiều nhau. Hỏi hai xe gặp nhau lúc mấy giờ?', { essayGuide: 'Tổng vận tốc hai xe: 50 + 40 = 90 km/giờ (0,5đ). Thời gian để gặp nhau: 135 : 90 = 1,5 giờ = 1 giờ 30 phút (0,75đ). Hai xe gặp nhau lúc: 7 giờ 30 phút + 1 giờ 30 phút = 9 giờ (0,75đ).' })
+                        ];
+                    }
+                }
+
+                // ===== LỊCH SỬ VÀ ĐỊA LÍ TIỂU HỌC PHÂN KỲ HK I vs HK II (TÁCH RIÊNG SỬ - ĐỊA) =====
+                if (subject === 'Lịch sử và Địa lí' && (termKey === 'GHK2' || termKey === 'CHK2')) {
+                    return [
+                        // A. PHÂN MÔN LỊCH SỬ (5 điểm - HK II)
+                        makeQ(0, 1, 'M1', 1, 'Xây dựng và bảo vệ đất nước', 'Cách mạng tháng Tám năm 1945', 'Nhận biết sự kiện lịch sử ngày Quốc khánh 2/9/1945.', 'Ngày 2 tháng 9 năm 1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đã đọc văn kiện lịch sử nào?', { subDiscipline: 'HISTORY', options: ['Tuyên ngôn Độc lập', 'Chiếu dời đô', 'Hịch tướng sĩ', 'Bình Ngô đại cáo'], correctIndexes: [0] }),
+                        makeQ(1, 1, 'M1', 1, 'Xây dựng và bảo vệ đất nước', 'Chiến thắng Điện Biên Phủ', 'Biết năm diễn ra chiến thắng lịch sử Điện Biên Phủ.', 'Chiến thắng lịch sử Điện Biên Phủ diễn ra vào năm nào?', { subDiscipline: 'HISTORY', options: ['1954', '1945', '1975', '1930'], correctIndexes: [0] }),
+                        makeQ(2, 1, 'M2', 1, 'Xây dựng và bảo vệ đất nước', 'Giải phóng miền Nam, thống nhất đất nước', 'Hiểu ý nghĩa sự kiện ngày 30/4/1975.', 'Chiến dịch nào đã kết thúc thắng lợi cuộc kháng chiến chống Mỹ, giải phóng hoàn toàn miền Nam ngày 30/4/1975?', { subDiscipline: 'HISTORY', options: ['Chiến dịch Hồ Chí Minh', 'Chiến dịch Biên giới', 'Chiến dịch Việt Bắc', 'Chiến dịch Bạch Đằng'], correctIndexes: [0] }),
+                        makeQ(3, 4, 'M3', 2, 'Xây dựng và bảo vệ đất nước', 'Lòng biết ơn thế hệ đi trước', 'Nêu được những việc làm thể hiện lòng biết ơn các anh hùng liệt sĩ và trách nhiệm xây dựng đất nước.', 'Để bày tỏ lòng biết ơn các anh hùng liệt sĩ đã hy sinh vì độc lập dân tộc, là học sinh em cần làm những việc thiết thực nào?', { subDiscipline: 'HISTORY', essayGuide: 'Chăm ngoan học giỏi, rèn luyện đạo đức tốt để xây dựng quê hương (1đ); tham gia chăm sóc nghĩa trang liệt sĩ, thăm hỏi gia đình thương binh liệt sĩ, tìm hiểu truyền thống lịch sử (1đ).' }),
+                        // B. PHÂN MÔN ĐỊA LÍ (5 điểm - HK II)
+                        makeQ(4, 1, 'M1', 1, 'Các nước láng giềng', 'Nước láng giềng và khu vực ASEAN', 'Nhận biết các quốc gia có chung đường biên giới đất liền với Việt Nam.', 'Ba quốc gia có chung đường biên giới trên đất liền với Việt Nam là:', { subDiscipline: 'GEOGRAPHY', options: ['Trung Quốc, Lào, Cam-pu-chia', 'Thái Lan, Lào, Xin-ga-po', 'Trung Quốc, Nhật Bản, Hàn Quốc', 'In-đô-nê-xi-a, Lào, Phi-líp-pin'], correctIndexes: [0] }),
+                        makeQ(5, 1, 'M1', 1, 'Tìm hiểu thế giới', 'Các châu lục và đại dương', 'Biết tên châu lục có diện tích lớn nhất trên Trái Đất.', 'Châu lục nào có diện tích lớn nhất trên Trái Đất?', { subDiscipline: 'GEOGRAPHY', options: ['Châu Á', 'Châu Âu', 'Châu Phi', 'Châu Đại Dương'], correctIndexes: [0] }),
+                        makeQ(6, 1, 'M2', 1, 'Tìm hiểu thế giới', 'Đại dương trên Trái Đất', 'Nhận biết đại dương rộng lớn nhất thế giới.', 'Đại dương nào có diện tích lớn nhất trên thế giới?', { subDiscipline: 'GEOGRAPHY', options: ['Thái Bình Dương', 'Ấn Độ Dương', 'Đại Tây Dương', 'Bắc Băng Dương'], correctIndexes: [0] }),
+                        makeQ(7, 4, 'M2', 2, 'Chung tay xây dựng thế giới xanh – sạch – đẹp', 'Bảo vệ môi trường Trái Đất', 'Nêu được nguyên nhân ô nhiễm môi trường và biện pháp giữ gìn hành tinh xanh.', 'Nêu hai việc làm hằng ngày của học sinh góp phần xây dựng thế giới xanh – sạch – đẹp và ứng phó biến đổi khí hậu.', { subDiscipline: 'GEOGRAPHY', essayGuide: 'Hạn chế rác thải nhựa, phân loại rác đúng quy định (1đ); trồng và chăm sóc cây xanh, sử dụng tiết kiệm điện và nước sạch (1đ).' })
+                    ];
+                }
+            }
+
+            // ===== THCS PHÂN KỲ HK II CHO TOÁN & LỊCH SỬ - ĐỊA LÍ =====
+            if (level === 'THCS' && (termKey === 'GHK2' || termKey === 'CHK2')) {
+                if (subject === 'Toán') {
+                    return [
+                        makeQ(0, 1, 'M1', 0.5, 'Hàm số y = ax² (a ≠ 0)', 'Tính chất đồ thị hàm số y = ax²', 'Nhận biết tính đồng biến, nghịch biến và giá trị hàm số y = ax².', 'Cho hàm số y = 2x². Giá trị của y khi x = -3 là:', { options: ['18', '-18', '12', '-12'], correctIndexes: [0] }),
+                        makeQ(1, 1, 'M1', 0.5, 'Phương trình bậc hai một ẩn', 'Công thức biệt thức Δ', 'Nhận biết công thức tính biệt thức Δ của phương trình ax² + bx + c = 0.', 'Biệt thức Δ của phương trình bậc hai ax² + bx + c = 0 (a ≠ 0) là:', { options: ['Δ = b² - 4ac', 'Δ = b² + 4ac', 'Δ = b - 4ac', 'Δ = 4ac - b²'], correctIndexes: [0] }),
+                        makeQ(2, 1, 'M1', 0.5, 'Phương trình bậc hai một ẩn', 'Định lí Viète', 'Nhận biết tổng và tích hai nghiệm theo định lí Viète.', 'Nếu phương trình x² - 5x + 6 = 0 có hai nghiệm x₁, x₂ thì tổng x₁ + x₂ bằng:', { options: ['5', '-5', '6', '-6'], correctIndexes: [0] }),
+                        makeQ(3, 1, 'M1', 0.5, 'Đường tròn ngoại tiếp và nội tiếp', 'Tứ giác nội tiếp', 'Nhận biết tính chất tổng hai góc đối của tứ giác nội tiếp.', 'Trong một tứ giác nội tiếp đường tròn, tổng số đo hai góc đối diện bằng:', { options: ['180°', '90°', '360°', '270°'], correctIndexes: [0] }),
+                        makeQ(4, 1, 'M1', 0.5, 'Hình học không gian', 'Thể tích hình trụ', 'Nhận biết công thức tính thể tích hình trụ.', 'Thể tích hình trụ có bán kính đáy R và chiều cao h được tính bằng công thức:', { options: ['V = πR²h', 'V = 2πRh', 'V = (1/3)πR²h', 'V = (4/3)πR³'], correctIndexes: [0] }),
+                        makeQ(5, 1, 'M1', 0.5, 'Thống kê và Xác suất', 'Xác suất của biến cố', 'Tính xác suất biến cố đơn giản khi gieo xúc xắc.', 'Gieo một con xúc xắc cân đối một lần. Xác suất để xuất hiện mặt có số chấm chẵn là:', { options: ['1/2', '1/3', '1/6', '2/3'], correctIndexes: [0] }),
+                        makeQ(6, 2, 'M1', 1.0, 'Phương trình bậc hai một ẩn', 'Nghiệm và định lí Viète', 'Xác định số nghiệm, tổng và tích hai nghiệm của phương trình bậc hai.', 'Cho phương trình bậc hai x² - 7x + 10 = 0. Xét tính Đúng/Sai của các khẳng định sau:', { subItems: [{ text: 'Biệt thức Δ của phương trình bằng 9.', isTrue: true }, { text: 'Phương trình có hai nghiệm phân biệt là x₁ = 2 và x₂ = 5.', isTrue: true }, { text: 'Tích hai nghiệm của phương trình bằng -10.', isTrue: false }, { text: 'Phương trình đã cho vô nghiệm trên tập số thực.', isTrue: false }] }),
+                        makeQ(7, 2, 'M2', 1.0, 'Đường tròn & Tứ giác nội tiếp', 'Tính chất góc và tứ giác nội tiếp', 'Hiểu và vận dụng tính chất tứ giác nội tiếp trong tam giác vuông.', 'Cho tứ giác ABCD nội tiếp đường tròn (O) có góc A = 70°. Xét các khẳng định sau:', { subItems: [{ text: 'Số đo góc C bằng 110°.', isTrue: true }, { text: 'Tổng số đo góc B và góc D bằng 180°.', isTrue: true }, { text: 'Mọi hình bình hành bất kỳ đều nội tiếp được một đường tròn.', isTrue: false }, { text: 'Nếu góc B = 90° thì đường kính của đường tròn (O) là cạnh AB.', isTrue: false }] }),
+                        makeQ(8, 3, 'M2', 1.0, 'Phương trình bậc hai một ẩn', 'Tính giá trị biểu thức đối xứng nghiệm', 'Vận dụng định lí Viète tính giá trị biểu thức x₁² + x₂².', 'Gọi x₁, x₂ là hai nghiệm của phương trình x² - 6x + 5 = 0. Tính giá trị biểu thức A = x₁² + x₂².', { shortAnswer: '26' }),
+                        makeQ(9, 3, 'M2', 1.0, 'Hình học không gian', 'Tính thể tích hình trụ', 'Tính thể tích hình trụ với bán kính và chiều cao cho trước.', 'Một hộp sữa hình trụ có bán kính đáy 4 cm và chiều cao 10 cm. Thể tích hộp sữa bằng bao nhiêu π cm³ (chỉ ghi phần hệ số trước π)?', { shortAnswer: '160' }),
+                        makeQ(10, 4, 'M3', 1.5, 'Phương trình bậc hai một ẩn', 'Giải bài toán thực tiễn bằng cách lập phương trình bậc hai', 'Lập và giải phương trình bậc hai cho bài toán diện tích thực tế.', 'Một mảnh vườn hình chữ nhật có chiều dài hơn chiều rộng 5 m và diện tích bằng 150 m². Tính chiều dài và chiều rộng của mảnh vườn đó.', { essayGuide: 'Gọi chiều rộng là x (m, x > 0), chiều dài là x + 5. Lập PT x(x + 5) = 150 => x² + 5x - 150 = 0 (0,5đ). Giải ra x = 10 (nhận), x = -15 (loại). Kết luận rộng 10 m, dài 15 m (1,0đ).' }),
+                        makeQ(11, 4, 'M3', 1.5, 'Đường tròn ngoại tiếp và nội tiếp', 'Chứng minh tứ giác nội tiếp', 'Vận dụng dấu hiệu nhận biết chứng minh tứ giác nội tiếp và hệ thức góc.', 'Cho tam giác ABC nhọn có hai đường cao BD và CE cắt nhau tại H. Chứng minh tứ giác ADHE nội tiếp được một đường tròn và xác định tâm đường tròn ngoại tiếp tứ giác đó.', { essayGuide: 'Chỉ ra góc ADH = 90° và góc AEH = 90° => góc ADH + góc AEH = 180° nên ADHE nội tiếp (1,0đ). Tâm đường tròn ngoại tiếp là trung điểm của đoạn AH (0,5đ).' })
+                    ];
+                }
+                if (subject === 'Lịch sử và Địa lí') {
+                    return [
+                        // A. PHÂN MÔN LỊCH SỬ (5,0đ - HK II THCS)
+                        makeQ(0, 1, 'M1', 0.5, 'Lịch sử Việt Nam (1954 – 1975)', 'Phong trào Đồng khởi', 'Nhận biết địa phương tiêu biểu mở đầu phong trào Đồng khởi 1960.', 'Phong trào "Đồng khởi" (1959 – 1960) nổ ra mạnh mẽ và tiêu biểu nhất tại tỉnh nào của miền Nam?', { subDiscipline: 'HISTORY', options: ['Bến Tre', 'Quảng Ninh', 'Lạng Sơn', 'Hòa Bình'], correctIndexes: [0] }),
+                        makeQ(1, 1, 'M1', 0.5, 'Lịch sử Việt Nam từ 1975 đến nay', 'Đường lối Đổi mới 1986', 'Nhận biết mốc Đại hội khởi xướng công cuộc Đổi mới đất nước.', 'Đường lối Đổi mới đất nước ở Việt Nam được đề ra tại Đại hội đại biểu toàn quốc lần thứ mấy của Đảng (tháng 12/1986)?', { subDiscipline: 'HISTORY', options: ['Đại hội lần thứ VI', 'Đại hội lần thứ IV', 'Đại hội lần thứ V', 'Đại hội lần thứ VII'], correctIndexes: [0] }),
+                        makeQ(2, 1, 'M1', 0.5, 'Lịch sử thế giới (1945 – nay)', 'Tổ chức khu vực ASEAN', 'Biết năm Việt Nam chính thức gia nhập Hiệp hội ASEAN.', 'Việt Nam chính thức trở thành thành viên thứ 7 của Hiệp hội các quốc gia Đông Nam Á (ASEAN) vào năm nào?', { subDiscipline: 'HISTORY', options: ['1995', '1967', '1986', '2007'], correctIndexes: [0] }),
+                        makeQ(3, 2, 'M1', 1.0, 'Lịch sử Việt Nam (1954 – 1975)', 'Đại thắng mùa Xuân năm 1975', 'Nhận biết và hiểu diễn biến, ý nghĩa Đại thắng mùa Xuân 1975.', 'Xét tính Đúng/Sai về cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975:', { subDiscipline: 'HISTORY', subItems: [{ text: 'Cuộc Tổng tiến công mở màn bằng Chiến dịch Tây Nguyên.', isTrue: true }, { text: '11 giờ 30 phút ngày 30/4/1975, Chiến dịch Hồ Chí Minh toàn thắng, đất nước hoàn toàn thống nhất.', isTrue: true }, { text: 'Chiến dịch Điện Biên Phủ thuộc cuộc Tổng tiến công mùa Xuân 1975.', isTrue: false }, { text: 'Đại thắng mùa Xuân 1975 chỉ có ý nghĩa trong phạm vi khu vực Bắc Bộ.', isTrue: false }] }),
+                        makeQ(4, 3, 'M2', 1.0, 'Lịch sử Việt Nam từ 1975 đến nay', 'Mốc thời gian lịch sử', 'Ghi nhớ chính xác năm diễn ra Đại thắng mùa Xuân giải phóng hoàn toàn miền Nam.', 'Cuộc kháng chiến chống Mỹ, cứu nước của nhân dân Việt Nam kết thúc toàn thắng vào năm nào?', { subDiscipline: 'HISTORY', shortAnswer: '1975' }),
+                        makeQ(5, 4, 'M3', 1.5, 'Lịch sử Việt Nam từ 1986 đến nay', 'Thành tựu công cuộc Đổi mới', 'Trình bày thành tựu cơ bản của công cuộc Đổi mới từ 1986 đến nay và liên hệ trách nhiệm học sinh.', 'Nêu 3 thành tựu nổi bật của Việt Nam trong công cuộc Đổi mới từ năm 1986 đến nay và rút ra trách nhiệm của học sinh trong thời kỳ hội nhập.', { subDiscipline: 'HISTORY', essayGuide: 'Nêu đúng 3 thành tựu kinh tế, đời sống xã hội và đối ngoại – hội nhập quốc tế (1,0đ); liên hệ trách nhiệm học tập, làm chủ khoa học công nghệ và giữ gìn bản sắc dân tộc (0,5đ).' }),
+                        // B. PHÂN MÔN ĐỊA LÍ (5,0đ - HK II THCS)
+                        makeQ(6, 1, 'M1', 0.5, 'Địa lí các vùng kinh tế', 'Vùng Tây Nguyên', 'Nhận biết cây công nghiệp lâu năm chủ lực của vùng Tây Nguyên.', 'Loại cây công nghiệp lâu năm nào có diện tích và sản lượng lớn nhất cả nước tập trung ở Tây Nguyên?', { subDiscipline: 'GEOGRAPHY', options: ['Cà phê', 'Cây chè', 'Cây đay', 'Cây lúa mạch'], correctIndexes: [0] }),
+                        makeQ(7, 1, 'M1', 0.5, 'Địa lí các vùng kinh tế', 'Vùng Đông Nam Bộ', 'Nhận biết đặc điểm phát triển kinh tế vùng Đông Nam Bộ.', 'Vùng kinh tế dẫn đầu cả nước về phát triển công nghiệp, dịch vụ và thu hút vốn đầu tư nước ngoài là:', { subDiscipline: 'GEOGRAPHY', options: ['Đông Nam Bộ', 'Tây Nguyên', 'Trung du và miền núi Bắc Bộ', 'Bắc Trung Bộ'], correctIndexes: [0] }),
+                        makeQ(8, 1, 'M1', 0.5, 'Biển, đảo Việt Nam', 'Phát triển tổng hợp kinh tế biển', 'Nhận biết các ngành kinh tế biển chủ yếu của Việt Nam.', 'Ngành kinh tế biển nào sau đây gắn trực tiếp với khai thác tài nguyên sinh vật biển?', { subDiscipline: 'GEOGRAPHY', options: ['Đánh bắt và nuôi trồng hải sản', 'Khai thác dầu khí', 'Vận tải hàng hải', 'Sản xuất muối công nghiệp'], correctIndexes: [0] }),
+                        makeQ(9, 2, 'M2', 1.0, 'Biển, đảo Việt Nam', 'Bảo vệ môi trường và chủ quyền biển đảo', 'Hiểu tầm quan trọng của Biển Đông và chủ quyền biển đảo Việt Nam.', 'Xét tính Đúng/Sai về phát triển kinh tế biển và bảo vệ chủ quyền biển, đảo Việt Nam:', { subDiscipline: 'GEOGRAPHY', subItems: [{ text: 'Phát triển tổng hợp kinh tế biển phải gắn chặt với bảo vệ môi trường và giữ vững quốc phòng – an ninh.', isTrue: true }, { text: 'Hai quần đảo Hoàng Sa và Trường Sa là bộ phận lãnh thổ thiêng liêng không thể tách rời của Việt Nam.', isTrue: true }, { text: 'Khai thác thủy sản ven bờ bằng phương tiện hủy diệt giúp tăng nguồn lợi lâu dài.', isTrue: false }, { text: 'Biến đổi khí hậu và nước biển dâng không ảnh hưởng đến vùng ven biển Việt Nam.', isTrue: false }] }),
+                        makeQ(10, 3, 'M2', 1.0, 'Địa lí kinh tế', 'Tính tỉ trọng cơ cấu kinh tế', 'Tính tỉ trọng một ngành trong tổng giá trị GDP.', 'Một địa phương có tổng giá trị sản xuất 400 tỉ đồng, trong đó nông – lâm – thủy sản đạt 120 tỉ đồng. Tỉ trọng khu vực này chiếm bao nhiêu %?', { subDiscipline: 'GEOGRAPHY', shortAnswer: '30' }),
+                        makeQ(11, 4, 'M3', 1.5, 'Biển, đảo & Phát triển bền vững', 'Giải pháp bảo vệ môi trường biển đảo và sông ngòi địa phương', 'Đề xuất giải pháp phát triển kinh tế biển đảo gắn với bảo vệ môi trường.', 'Trình bày 3 giải pháp thiết thực để phát triển bền vững kinh tế biển, đảo Việt Nam gắn với bảo vệ tài nguyên môi trường biển.', { subDiscipline: 'GEOGRAPHY', essayGuide: 'Đánh bắt xa bờ hợp lý đi đôi với tái tạo nguồn lợi thủy sản (0,5đ); kiểm soát rác thải nhựa và ô nhiễm dầu trên biển (0,5đ); phát triển du lịch sinh thái biển bền vững và tăng cường tuyên truyền bảo vệ chủ quyền biển đảo (0,5đ).' })
+                    ];
+                }
+            }
 
             if (level === 'TH') {
                 if (subject === 'Lịch sử và Địa lí') {
@@ -1944,13 +2340,15 @@
         function loadStandardExamForSelection(notify = true) {
             const [gradeName, level] = document.getElementById('ai-grade').value.split('|');
             const subj = document.getElementById('ai-subject').value;
-            questionBank = getSubjectSampleBank(subj, level);
+            const termKey = getCurrentTermKey();
+            questionBank = getSubjectSampleBank(subj, level, termKey, gradeName);
             isUsingSampleBank = true;
             currentBankSubject = subj;
             currentBankLevel = level;
+            currentBankTermKey = termKey;
             markExamsDirty();
             runLayer1RuleEngine(false);
-            if (notify) showToast(`Đã nạp đề mẫu chuẩn 10,0đ môn ${subj} (${gradeName}) kèm Ma trận & Đặc tả!`, "success");
+            if (notify) showToast(`Đã nạp đề mẫu chuẩn 10,0đ môn ${subj} (${gradeName} – ${getTermMeta(termKey, level).label}) kèm Ma trận & Đặc tả!`, "success");
         }
 
         function createLocalStandardExam() {
@@ -1997,11 +2395,13 @@
             }
             isUsingSampleBank = true;
             syncHeaderFromStep1();
+            renderCurriculumScopeBox(true);
+            syncPromptFromCurriculumScope(false);
             syncNumExams(document.getElementById('ai-num-exams').value);
             loadStandardExamForSelection(false);
             generateShuffledExams(false);
             updateRightSidebar();
-            showToast("Đã nạp Preset & bộ câu hỏi chuẩn KH 9373 & 107 kèm Ma trận!", "info");
+            showToast("Đã nạp Preset & bộ câu hỏi chuẩn KH 9373 & 107 kèm Phạm vi PPCT và Ma trận!", "info");
         }
 
         // =========================================================================
@@ -2022,6 +2422,7 @@
             const subject = document.getElementById('ai-subject').value;
             const textbook = document.getElementById('ai-textbook').value || 'Kết nối tri thức với cuộc sống';
             const userPrompt = document.getElementById('ai-prompt').value.trim() || `Soạn đề kiểm tra môn ${subject} ${gradeName}`;
+            const scope = getSelectedCurriculumScope();
 
             const levelRule = level === 'TH'
                 ? 'Cấp Tiểu học (TT 27/2020 & TT 89/2026): Tổng ĐÚNG 10 điểm nguyên (không điểm thập phân), tỷ lệ M1 40% - M2 40% - M3 20%. Chỉ dùng part 1 (TN 4LC) và part 4 (Tự luận).'
@@ -2031,9 +2432,20 @@
                 ? '\nQUY ĐỊNH BẮT BUỘC VỚI MÔN LỊCH SỬ VÀ ĐỊA LÍ: Tách riêng 2 phân môn (5,0 điểm Lịch sử và 5,0 điểm Địa lí), KHÔNG xếp xen kẽ! Bắt buộc gắn trường "subDiscipline": "HISTORY" cho tất cả câu Lịch sử (xếp trước) và "subDiscipline": "GEOGRAPHY" cho tất cả câu Địa lí (xếp sau).'
                 : '';
 
+            const scopeListStr = scope.topics.map((x, i) =>
+                `${i + 1}. ${x.subDiscipline === 'HISTORY' ? '[Phân môn Lịch sử] ' : (x.subDiscipline === 'GEOGRAPHY' ? '[Phân môn Địa lí] ' : '')}Chủ đề: "${x.topic}" | Đơn vị KT: "${x.unit}" | YCCĐ: ${x.req}`
+            ).join('\n');
+
+            const scopeRule = scope.locked
+                ? `\nGIỚI HẠN PHẠM VI CHƯƠNG TRÌNH & CHUẨN YCCĐ BẮT BUỘC (${scope.tMeta.label} — ${scope.tMeta.weeks}):
+${scope.tMeta.note}
+CHỈ ĐƯỢC PHÉP biên soạn câu hỏi nằm gọn trong danh sách các chủ đề/YCCĐ sau đây (TUYỆT ĐỐI KHÔNG ra câu hỏi vượt chương trình hoặc lấy kiến thức học kỳ/tuần sau):
+${scopeListStr}`
+                : `\nGợi ý kỳ kiểm tra: ${scope.tMeta.label} (${scope.tMeta.weeks}).`;
+
             const systemPrompt = `Bạn là chuyên gia khảo thí của Trường TH và THCS Nguyễn Hữu Cảnh (xã Mỹ Hòa Hưng, tỉnh An Giang).
 Biên soạn đề kiểm tra định kỳ theo bộ sách "${textbook}" cho môn ${subject} - ${gradeName}.
-${levelRule}${splitRule}
+${levelRule}${splitRule}${scopeRule}
 CHỈ trả về JSON hợp lệ là mảng các đối tượng câu hỏi (không viết thêm bất kỳ lời giải thích nào bên ngoài JSON):
 [{"part":1,"level":"M1","points":1,"subDiscipline":"HISTORY hoặc GEOGRAPHY (chỉ bắt buộc với Lịch sử và Địa lí)","topic":"Tên mạch kiến thức / Chương","unit":"Tên nội dung / Đơn vị kiến thức","requirement":"Yêu cầu cần đạt theo GDPT 2018","question":"...","options":["...","...","...","..."],"correctIndex":0,"subItems":[],"shortAnswer":"","essayGuide":""}]
 Quy ước part: 1 (TN 4 lựa chọn), 2 (Đúng/Sai có đúng 4 subItems [{text, isTrue}]), 3 (Trả lời ngắn có shortAnswer), 4 (Tự luận có essayGuide). Không tự ghi tiền tố "Câu 1:", "A.", "a)".`;
@@ -2074,6 +2486,7 @@ Quy ước part: 1 (TN 4 lựa chọn), 2 (Đúng/Sai có đúng 4 subItems [{te
                 isUsingSampleBank = false;
                 currentBankSubject = subject;
                 currentBankLevel = level;
+                currentBankTermKey = scope.termKey;
                 markExamsDirty();
                 runLayer1RuleEngine(false);
                 generateShuffledExams(false);
@@ -2544,12 +2957,17 @@ Câu 5 [M3] (2đ): Giải thích vì sao lưỡi dao sắc dễ cắt thức ăn
 
             const [gradeName, level] = document.getElementById('ai-grade').value.split('|');
             const subject = document.getElementById('ai-subject').value;
+            const scope = getSelectedCurriculumScope();
+            const scopeAllowedText = scope.topics.map(x => `- ${x.topic} (${x.unit}): ${x.req}`).join('\n');
+
             const summaryJson = questionBank.map((q, i) => ({
                 qIndex: i,
                 cau: i + 1,
                 part: q.part,
                 level: q.level,
                 points: q.points,
+                topic: q.topic,
+                unit: q.unit,
                 question: q.question,
                 options: q.options,
                 correctIndexes: q.correctIndexes,
@@ -2557,8 +2975,15 @@ Câu 5 [M3] (2đ): Giải thích vì sao lưỡi dao sắc dễ cắt thức ăn
                 shortAnswer: q.shortAnswer
             }));
 
-            const sysPrompt = `Bạn là Chuyên gia Khảo thí Trường TH và THCS Nguyễn Hữu Cảnh. Hãy thẩm định chuyên môn đề kiểm tra môn ${subject} (${gradeName}, cấp ${level === 'TH' ? 'Tiểu học TT27' : 'THCS CV7991'}).
-Kiểm tra: sai kiến thức khoa học, đáp án đánh dấu sai, câu hỏi tối nghĩa/lộ đáp án, hoặc mức độ M1/M2/M3 chưa phù hợp lứa tuổi.
+            const sysPrompt = `Bạn là Chuyên gia Khảo thí Trường TH và THCS Nguyễn Hữu Cảnh. Hãy thẩm định chuyên môn đề kiểm tra ${scope.tMeta.label} (${scope.tMeta.weeks}) môn ${subject} (${gradeName}, cấp ${level === 'TH' ? 'Tiểu học TT27' : 'THCS CV7991'}, SGK Kết nối tri thức).
+Phạm vi chương trình & YCCĐ cho phép của kỳ này:
+${scopeAllowedText}
+
+Kiểm tra bắt buộc 4 tiêu chí:
+1. VƯỢT CHƯƠNG TRÌNH / LỆCH HỌC KỲ: Báo lỗi "critical" nếu câu hỏi kiểm tra kiến thức thuộc tuần sau hoặc học kỳ sau ngoài phạm vi ${scope.tMeta.label} (${scope.tMeta.weeks}).
+2. Sai kiến thức khoa học hoặc đáp án bị đánh dấu sai.
+3. Câu hỏi tối nghĩa, thiếu dữ kiện hoặc lộ đáp án.
+4. Mức độ M1/M2/M3 chưa phù hợp chuẩn YCCĐ lứa tuổi.
 CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả về []):
 [{"qIndex":0,"severity":"critical hoặc warning","category":"Tên lỗi ngắn","detail":"Phân tích ngắn gọn","suggestion":"Đề xuất sửa cụ thể"}]`;
 
@@ -2946,6 +3371,9 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
 
             document.getElementById('sb-level-pill').textContent = level === 'TH' ? 'Tiểu học (TT 27/89)' : 'THCS (CV 7991)';
             document.getElementById('sb-exam-meta').textContent = `${m.examTitle} • ${m.year}`;
+            const tMeta = getTermMeta(getCurrentTermKey(), level);
+            const sbScopeEl = document.getElementById('sb-scope-week');
+            if (sbScopeEl) sbScopeEl.textContent = `Phạm vi PPCT: ${tMeta.weeks} (${activeScopeTopics.filter(x => x.checked).length} chủ đề)`;
             document.getElementById('sb-subject-class').textContent = m.subjectClass;
             document.getElementById('sb-exam-type').textContent = m.examType;
 
@@ -4215,6 +4643,8 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
             const m = getSchoolMeta();
             const st = computeExamStats();
             const isTH = m.boxStyle === 'TH';
+            const scope = getSelectedCurriculumScope();
+            const scopeSummaryText = scope.topics.map(x => x.topic).filter((v, i, a) => a.indexOf(v) === i).join('; ');
             const critCnt = auditFindings.filter(f => f.severity === 'critical').length;
             const warnCnt = auditFindings.filter(f => f.severity === 'warning').length;
             const conclusion = critCnt > 0 ? 'CHƯA ĐẠT (Yêu cầu chỉnh sửa các lỗi nghiêm trọng trước khi duyệt in)'
@@ -4256,6 +4686,7 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
                     <div style="padding-left:12px; margin-top:4px; line-height:1.5;">
                         <div>- Kỳ kiểm tra: <strong>${escapeHtml(m.examTitle)}</strong> (${escapeHtml(m.examType)}) – ${escapeHtml(m.year)}.</div>
                         <div>- Đối tượng kiểm tra: <strong>${escapeHtml(m.subjectClass)}</strong> – Thời lượng: ${escapeHtml(m.duration)}.</div>
+                        <div>- Phạm vi PPCT đối chiếu: <strong>${escapeHtml(scope.tMeta.label)} (${escapeHtml(scope.tMeta.weeks)})</strong> — Chủ đề: ${escapeHtml(scopeSummaryText)}.</div>
                         <div>- Quy chuẩn đối chiếu: <strong>${isTH ? 'Cấp Tiểu học (Thông tư 27/2020, Thông tư 89/2026)' : 'Cấp THCS (Thông tư 22/2021, Thông tư 89/2026, Công văn 7991)'}</strong>.</div>
                         <div>- Số lượng mã đề dự kiến: <strong>${getExamCodesList().length} mã đề</strong> (${escapeHtml(getExamCodesList().join(', '))}) • Tổng số câu: <strong>${questionBank.length} câu</strong>.</div>
                     </div>
@@ -4969,6 +5400,8 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
             const m = getSchoolMeta();
             const st = computeExamStats();
             const isTH = m.boxStyle === 'TH';
+            const scope = getSelectedCurriculumScope();
+            const scopeSummaryText = scope.topics.map(x => x.topic).filter((v, i, a) => a.indexOf(v) === i).join('; ');
             const critCnt = auditFindings.filter(f => f.severity === 'critical').length;
             const warnCnt = auditFindings.filter(f => f.severity === 'warning').length;
             const conclusion = critCnt > 0 ? 'CHƯA ĐẠT' : (warnCnt > 0 ? 'CẦN CHỈNH SỬA NHẸ' : 'ĐẠT CHUẨN PHÊ DUYỆT');
@@ -4982,6 +5415,7 @@ CHỈ trả về mảng JSON các lỗi tìm thấy (nếu chuẩn hết trả v
             body += wPara(wRun('PHIẾU THẨM ĐỊNH ĐỀ KIỂM TRA ĐỊNH KỲ', { bold: true, size: 28 }), { align: 'center', before: 160, after: 40 });
             body += wPara(wRun('(Theo Kế hoạch 107/KH-TH&THCS.NHC, QĐ 108 & Kế hoạch 9373/KH-SGDĐT An Giang)', { italic: true, size: 22 }), { align: 'center', after: 120 });
             body += wPara(wRun(`1. Thông tin chung: ${m.examTitle} (${m.examType}) – ${m.year} | ${m.subjectClass} | Thời lượng: ${m.duration}`, { bold: true, size: 24 }), { after: 60 });
+            body += wPara(wRun(`   Phạm vi PPCT đối chiếu: ${scope.tMeta.label} (${scope.tMeta.weeks}) — Chủ đề: ${scopeSummaryText}.`, { italic: true, size: 23 }), { after: 60 });
             body += wPara(wRun(`2. Đối chiếu Ma trận: Tổng điểm ${formatPts(st.totalPts)}/10,0 điểm | Tỷ lệ M1-M2-M3: ${st.m1Pct}% – ${st.m2Pct}% – ${st.m3Pct}% (Chuẩn: ${isTH ? '40-40-20' : '40-30-30'}).`, { size: 24 }), { after: 80 });
             body += wPara(wRun('3. Bảng rà soát chi tiết lỗi & đề xuất hiệu chỉnh:', { bold: true, size: 24 }), { after: 60 });
 
