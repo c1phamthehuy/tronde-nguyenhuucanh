@@ -487,19 +487,17 @@
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Môn học</label>
                                 <select id="ai-subject" onchange="onGradeOrSubjectChanged()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:border-[#0f4c5c] focus:outline-none">
-                                    <option value="Toán" selected>Toán</option>
-                                    <option value="Tiếng Việt">Tiếng Việt</option>
-                                    <option value="Ngữ văn">Ngữ văn</option>
-                                    <option value="Lịch sử và Địa lí">Lịch sử và Địa lí (Tách riêng Sử – Địa)</option>
-                                    <option value="Lịch sử">Lịch sử (Môn độc lập THCS - 52 tiết)</option>
-                                    <option value="Địa lí">Địa lí (Môn độc lập THCS - 52 tiết)</option>
-                                    <option value="Khoa học">Khoa học</option>
-                                    <option value="Khoa học tự nhiên">Khoa học tự nhiên</option>
-                                    <option value="Tin học và Công nghệ">Tin học và Công nghệ</option>
-                                    <option value="Tin học">Tin học</option>
-                                    <option value="Công nghệ">Công nghệ</option>
-                                    <option value="Tiếng Anh">Tiếng Anh</option>
-                                    <option value="Giáo dục công dân">Giáo dục công dân</option>
+                                    <option value="Toán" selected>Toán (Tiểu học &amp; THCS)</option>
+                                    <option value="Tiếng Việt">Tiếng Việt (Tiểu học)</option>
+                                    <option value="Ngữ văn">Ngữ văn (THCS)</option>
+                                    <option value="Lịch sử và Địa lí">Lịch sử và Địa lí (Tiểu học &amp; THCS)</option>
+                                    <option value="Khoa học">Khoa học (Tiểu học)</option>
+                                    <option value="Khoa học tự nhiên">Khoa học tự nhiên (THCS)</option>
+                                    <option value="Tin học và Công nghệ">Tin học và Công nghệ (Tiểu học)</option>
+                                    <option value="Tin học">Tin học (THCS)</option>
+                                    <option value="Công nghệ">Công nghệ (THCS)</option>
+                                    <option value="Tiếng Anh">Tiếng Anh (Tiểu học &amp; THCS)</option>
+                                    <option value="Giáo dục công dân">Giáo dục công dân (THCS)</option>
                                 </select>
                             </div>
 
@@ -1425,6 +1423,11 @@
             tryNext();
         }
 
+        function getEffectiveApiKey() {
+            try { return (localStorage.getItem(LS_APIKEY_KEY) || '').trim(); }
+            catch (e) { return ''; }
+        }
+
         function getCurrentEducationLevel() {
             return document.getElementById('cfg-box-style')?.value === 'THCS' ? 'THCS' : 'TH';
         }
@@ -1764,7 +1767,7 @@
             });
 
             if (level === 'TH') {
-                if (subject === 'Lịch sử và Địa lí' || subject === 'Lịch sử' || subject === 'Địa lí') {
+                if (subject === 'Lịch sử và Địa lí') {
                     // Chuẩn TT 27 Tiểu học: 10 điểm nguyên = Phân môn Lịch sử (5đ: 3 TN + 1 TL) & Phân môn Địa lí (5đ: 3 TN + 1 TL)
                     // Tỉ lệ nhận thức: M1 = 4đ (40%), M2 = 4đ (40%), M3 = 2đ (20%)
                     return [
@@ -1902,40 +1905,6 @@
                     makeQ(9, 2, 'M2', 1.0, 'Địa lí vùng kinh tế', 'Phát triển bền vững Đồng bằng sông Cửu Long', 'Hiểu thách thức biến đổi khí hậu và hướng thích ứng ở ĐBSCL.', 'Xét tính Đúng/Sai về điều kiện tự nhiên và kinh tế vùng Đồng bằng sông Cửu Long:', { subDiscipline: 'GEOGRAPHY', subItems: [{ text: 'Đất phù sa ngọt ven sông Tiền, sông Hậu rất thuận lợi trồng lúa và cây ăn quả.', isTrue: true }, { text: 'Xâm nhập mặn và sạt lở bờ sông là những thách thức lớn do biến đổi khí hậu.', isTrue: true }, { text: 'Đồng bằng sông Cửu Long có khí hậu ôn đới lạnh quanh năm.', isTrue: false }, { text: 'Vùng này không có tiềm năng phát triển du lịch sinh thái miệt vườn.', isTrue: false }] }),
                     makeQ(10, 3, 'M2', 1.0, 'Địa lí dân cư', 'Tính mật độ dân số', 'Tính được mật độ dân số từ số dân và diện tích.', 'Một địa phương có diện tích 20 km² và dân số 24 000 người. Mật độ dân số là bao nhiêu người/km²?', { subDiscipline: 'GEOGRAPHY', shortAnswer: '1200' }),
                     makeQ(11, 4, 'M3', 1.5, 'Địa lí kinh tế - xã hội', 'Thích ứng biến đổi khí hậu tại địa phương', 'Đề xuất được giải pháp phát triển nông nghiệp thích ứng với biến đổi khí hậu ở ĐBSCL.', 'Đề xuất 3 giải pháp giúp người dân vùng Đồng bằng sông Cửu Long phát triển nông nghiệp bền vững thích ứng với biến đổi khí hậu.', { subDiscipline: 'GEOGRAPHY', essayGuide: 'Chuyển đổi cơ cấu cây trồng, vật nuôi chịu hạn/mặn (0,5đ); ứng dụng khoa học công nghệ tưới tiết kiệm và nông nghiệp sinh thái (0,5đ); bảo vệ nguồn nước, trồng cây chống sạt lở bờ sông (0,5đ).' })
-                ];
-            }
-            if (subject === 'Lịch sử') {
-                // Môn Lịch sử độc lập cấp THCS (52 tiết/năm - 45 phút, chuẩn CV 7991: 40-30-30)
-                return [
-                    makeQ(0, 1, 'M1', 0.5, 'Lịch sử thế giới hiện đại', 'Chiến tranh thế giới thứ hai', 'Nhận biết kết cục Chiến tranh thế giới thứ hai.', 'Chiến tranh thế giới thứ hai (1939 – 1945) kết thúc với sự thất bại hoàn toàn của phe nào?', { options: ['Phe Phát xít', 'Phe Đồng minh', 'Liên Hợp Quốc', 'Khối trung lập'], correctIndexes: [0] }),
-                    makeQ(1, 1, 'M1', 0.5, 'Lịch sử Việt Nam 1918 - 1945', 'Nguyễn Ái Quốc tìm đường cứu nước', 'Nhận biết sự kiện thành lập Đảng Cộng sản Việt Nam.', 'Đảng Cộng sản Việt Nam được thành lập vào ngày tháng năm nào?', { options: ['03/02/1930', '19/05/1941', '02/09/1945', '07/05/1954'], correctIndexes: [0] }),
-                    makeQ(2, 1, 'M1', 0.5, 'Lịch sử Việt Nam 1918 - 1945', 'Phong trào yêu nước đầu thế kỉ XX', 'Nhận biết địa điểm Nguyễn Tất Thành ra đi tìm đường cứu nước.', 'Ngày 5/6/1911, Nguyễn Tất Thành đã ra đi tìm đường cứu nước từ địa điểm nào?', { options: ['Bến cảng Nhà Rồng (Sài Gòn)', 'Cảng Hải Phòng', 'Cảng Đà Nẵng', 'Bến Ninh Kiều'], correctIndexes: [0] }),
-                    makeQ(3, 1, 'M1', 0.5, 'Lịch sử Việt Nam 1945 - 1975', 'Kháng chiến chống thực dân Pháp', 'Nhận biết chiến dịch kết thúc thắng lợi cuộc kháng chiến chống Pháp.', 'Chiến dịch nào đã giáng đòn quyết định buộc thực dân Pháp kí Hiệp định Giơ-ne-vơ năm 1954?', { options: ['Chiến dịch Điện Biên Phủ', 'Chiến dịch Việt Bắc', 'Chiến dịch Biên giới', 'Chiến dịch Tây Nguyên'], correctIndexes: [0] }),
-                    makeQ(4, 1, 'M1', 0.5, 'Lịch sử địa phương', 'Truyền thống quê hương An Giang', 'Nhận biết danh nhân lịch sử gắn với tỉnh An Giang.', 'Chủ tịch Tôn Đức Thắng – người chiến sĩ cộng sản kiên trung, sinh ra tại xã nào của tỉnh An Giang?', { options: ['Xã Mỹ Hòa Hưng', 'Xã Vĩnh Xương', 'Xã Tri Tôn', 'Xã Thoại Sơn'], correctIndexes: [0] }),
-                    makeQ(5, 1, 'M1', 0.5, 'Lịch sử Việt Nam 1945 - 1975', 'Kháng chiến chống Mỹ cứu nước', 'Nhận biết mốc thời gian giải phóng hoàn toàn miền Nam, thống nhất đất nước.', 'Chiến dịch Hồ Chí Minh lịch sử toàn thắng, giải phóng hoàn toàn miền Nam vào ngày nào?', { options: ['30/04/1975', '02/09/1945', '07/05/1954', '19/08/1945'], correctIndexes: [0] }),
-                    makeQ(6, 2, 'M1', 1.0, 'Lịch sử Việt Nam 1918 - 1945', 'Cách mạng tháng Tám năm 1945', 'Nhận biết và đánh giá các sự kiện trọng tâm của Cách mạng tháng Tám 1945.', 'Xét tính Đúng/Sai về sự kiện Cách mạng tháng Tám năm 1945 ở Việt Nam:', { subItems: [{ text: 'Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.', isTrue: true }, { text: 'Cách mạng tháng Tám đã xóa bỏ chế độ phong kiến tồn tại hàng nghìn năm ở nước ta.', isTrue: true }, { text: 'Cuộc tổng khởi nghĩa kéo dài suốt 5 năm mới giành được chính quyền.', isTrue: false }, { text: 'Nhân dân Nam Bộ không tham gia vào cuộc Tổng khởi nghĩa tháng Tám.', isTrue: false }] }),
-                    makeQ(7, 2, 'M2', 1.0, 'Lịch sử thế giới hiện đại', 'Trật tự thế giới sau năm 1945', 'Hiểu vai trò của tổ chức Liên Hợp Quốc và xu thế hòa bình, hợp tác.', 'Xét tính Đúng/Sai về tổ chức Liên Hợp Quốc sau Chiến tranh thế giới thứ hai:', { subItems: [{ text: 'Liên Hợp Quốc được thành lập năm 1945 nhằm duy trì hòa bình và an ninh thế giới.', isTrue: true }, { text: 'Việt Nam chính thức trở thành thành viên của Liên Hợp Quốc từ năm 1977.', isTrue: true }, { text: 'Liên Hợp Quốc là một liên minh quân sự chống lại các nước đang phát triển.', isTrue: false }, { text: 'Việt Nam chưa từng tham gia lực lượng gìn giữ hòa bình Liên Hợp Quốc.', isTrue: false }] }),
-                    makeQ(8, 3, 'M2', 1.0, 'Lịch sử Việt Nam 1945 - 1975', 'Mốc thời gian lịch sử', 'Ghi nhớ chính xác năm diễn ra chiến thắng lịch sử Điện Biên Phủ.', 'Chiến thắng lịch sử Điện Biên Phủ "lừng lẫy năm châu, chấn động địa cầu" diễn ra vào năm nào?', { shortAnswer: '1954' }),
-                    makeQ(9, 3, 'M2', 1.0, 'Lịch sử Việt Nam 1975 - nay', 'Công cuộc Đổi mới đất nước', 'Ghi nhớ năm Đại hội VI của Đảng mở đầu công cuộc Đổi mới.', 'Đại hội đại biểu toàn quốc lần thứ VI của Đảng Cộng sản Việt Nam khởi xướng đường lối Đổi mới diễn ra vào năm nào?', { shortAnswer: '1986' }),
-                    makeQ(10, 4, 'M3', 1.5, 'Lịch sử Việt Nam 1918 - 1945', 'Bài học lịch sử Cách mạng tháng Tám', 'Phân tích nguyên nhân thắng lợi và rút ra bài học lịch sử cho hiện nay.', 'Phân tích vai trò của tinh thần đại đoàn kết dân tộc đối với thắng lợi của Cách mạng tháng Tám năm 1945 và liên hệ trách nhiệm của thế hệ trẻ hôm nay.', { essayGuide: 'Phân tích sức mạnh đại đoàn kết toàn dân dưới sự lãnh đạo của Đảng tạo nên thắng lợi nhanh gọn (1,0đ); liên hệ trách nhiệm học tập, đoàn kết xây dựng quê hương của học sinh THCS (0,5đ).' }),
-                    makeQ(11, 4, 'M3', 1.5, 'Lịch sử địa phương', 'Bảo tồn di sản lịch sử An Giang', 'Đề xuất việc làm cụ thể góp phần phát huy truyền thống yêu nước tại địa phương.', 'Là học sinh Trường TH và THCS Nguyễn Hữu Cảnh (xã Mỹ Hòa Hưng), em hãy đề xuất 3 việc làm cụ thể để giữ gìn và lan tỏa giá trị truyền thống lịch sử quê hương Chủ tịch Tôn Đức Thắng.', { essayGuide: 'Nêu rõ 3 việc làm thiết thực, phù hợp lứa tuổi học sinh THCS (mỗi ý đúng, rõ ràng đạt 0,5đ).' })
-                ];
-            }
-            if (subject === 'Địa lí') {
-                // Môn Địa lí độc lập cấp THCS (52 tiết/năm - 45 phút, chuẩn CV 7991: 40-30-30)
-                return [
-                    makeQ(0, 1, 'M1', 0.5, 'Địa lí dân cư Việt Nam', 'Dân tộc và phân bố dân cư', 'Nhận biết đặc điểm phân bố dân cư Việt Nam.', 'Dân cư nước ta tập trung đông đúc nhất ở khu vực nào sau đây?', { options: ['Các đồng bằng châu thổ và ven biển', 'Vùng núi cao Tây Bắc', 'Vùng núi Trường Sơn', 'Các đảo xa bờ'], correctIndexes: [0] }),
-                    makeQ(1, 1, 'M1', 0.5, 'Địa lí các ngành kinh tế', 'Nông nghiệp, lâm nghiệp, thủy sản', 'Nhận biết vùng trọng điểm sản xuất lương thực lớn nhất cả nước.', 'Vùng sản xuất lúa gạo và nuôi trồng thủy sản lớn nhất cả nước ta là:', { options: ['Đồng bằng sông Cửu Long', 'Tây Nguyên', 'Trung du và miền núi Bắc Bộ', 'Duyên hải Nam Trung Bộ'], correctIndexes: [0] }),
-                    makeQ(2, 1, 'M1', 0.5, 'Địa lí các ngành kinh tế', 'Giao thông vận tải và dịch vụ', 'Nhận biết thế mạnh giao thông vận tải của vùng ĐBSCL.', 'Loại hình giao thông vận tải nào có thế mạnh nổi bật tại vùng Đồng bằng sông Cửu Long?', { options: ['Đường thủy nội địa', 'Đường sắt cao tốc', 'Đường ống dẫn dầu', 'Đường cáp treo'], correctIndexes: [0] }),
-                    makeQ(3, 1, 'M1', 0.5, 'Địa lí tự nhiên Việt Nam', 'Đặc điểm khí hậu Việt Nam', 'Nhận biết tính chất chung của khí hậu Việt Nam.', 'Khí hậu Việt Nam mang tính chất đặc trưng nào sau đây?', { options: ['Nhiệt đới ẩm gió mùa', 'Ôn đới hải dương', 'Cận cực giá lạnh', 'Hoang mạc khô hạn'], correctIndexes: [0] }),
-                    makeQ(4, 1, 'M1', 0.5, 'Địa lí các ngành kinh tế', 'Cây công nghiệp lâu năm', 'Nhận biết vùng chuyên canh cà phê lớn nhất nước ta.', 'Vùng chuyên canh cây cà phê lớn nhất nước ta hiện nay là:', { options: ['Tây Nguyên', 'Đồng bằng sông Hồng', 'Đồng bằng sông Cửu Long', 'Duyên hải Nam Trung Bộ'], correctIndexes: [0] }),
-                    makeQ(5, 1, 'M1', 0.5, 'Biển, đảo Việt Nam', 'Chủ quyền biển đảo', 'Nhận biết hai quần đảo lớn thuộc chủ quyền Việt Nam ở Biển Đông.', 'Hai quần đảo xa bờ thuộc chủ quyền thiêng liêng của Việt Nam trên Biển Đông là:', { options: ['Hoàng Sa và Trường Sa', 'Phú Quốc và Thổ Chu', 'Cát Bà và Bạch Long Vĩ', 'Côn Đảo và Phú Quý'], correctIndexes: [0] }),
-                    makeQ(6, 2, 'M1', 1.0, 'Địa lí tự nhiên Việt Nam', 'Đặc điểm sông ngòi và đất phù sa', 'Nhận biết đặc điểm chính của hệ thống sông Cửu Long.', 'Xét tính Đúng/Sai về điều kiện tự nhiên vùng Đồng bằng sông Cửu Long:', { subItems: [{ text: 'Đất phù sa ngọt ven sông Tiền, sông Hậu rất thuận lợi trồng lúa và cây ăn quả.', isTrue: true }, { text: 'Mạng lưới sông ngòi, kênh rạch chằng chịt thuận lợi cho giao thông và thủy sản.', isTrue: true }, { text: 'Đồng bằng sông Cửu Long có khí hậu ôn đới lạnh quanh năm.', isTrue: false }, { text: 'Địa hình vùng này chủ yếu là núi cao hiểm trở trên 2 000 m.', isTrue: false }] }),
-                    makeQ(7, 2, 'M2', 1.0, 'Địa lí vùng kinh tế', 'Phát triển bền vững Đồng bằng sông Cửu Long', 'Hiểu thách thức biến đổi khí hậu và tiềm năng kinh tế của vùng.', 'Xét tính Đúng/Sai về kinh tế và thách thức môi trường tại vùng ĐBSCL:', { subItems: [{ text: 'Xâm nhập mặn, hạn hán và sạt lở bờ sông là thách thức lớn do biến đổi khí hậu.', isTrue: true }, { text: 'Phát triển nông nghiệp công nghệ cao kết hợp du lịch sinh thái là hướng đi bền vững.', isTrue: true }, { text: 'Vùng ĐBSCL không có tiềm năng phát triển du lịch miệt vườn và sông nước.', isTrue: false }, { text: 'Nước biển dâng hoàn toàn không ảnh hưởng đến sản xuất nông nghiệp ở ĐBSCL.', isTrue: false }] }),
-                    makeQ(8, 3, 'M2', 1.0, 'Địa lí dân cư', 'Tính mật độ dân số', 'Tính được mật độ dân số từ số dân và diện tích.', 'Một địa phương có diện tích 20 km² và dân số 24 000 người. Mật độ dân số là bao nhiêu người/km²?', { shortAnswer: '1200' }),
-                    makeQ(9, 3, 'M2', 1.0, 'Địa lí kinh tế', 'Tính năng suất lúa', 'Tính được năng suất lúa (tạ/ha) từ sản lượng và diện tích gieo trồng.', 'Một cánh đồng có diện tích 50 ha thu hoạch được 3 500 tạ lúa. Năng suất lúa trung bình đạt bao nhiêu tạ/ha?', { shortAnswer: '70' }),
-                    makeQ(10, 4, 'M3', 1.5, 'Địa lí kinh tế - xã hội', 'Thích ứng biến đổi khí hậu tại địa phương', 'Đề xuất được giải pháp phát triển nông nghiệp thích ứng với biến đổi khí hậu ở ĐBSCL.', 'Đề xuất 3 giải pháp giúp người dân vùng Đồng bằng sông Cửu Long phát triển nông nghiệp bền vững thích ứng với biến đổi khí hậu.', { essayGuide: 'Chuyển đổi cơ cấu cây trồng, vật nuôi chịu hạn/mặn (0,5đ); ứng dụng khoa học công nghệ tưới tiết kiệm và nông nghiệp sinh thái (0,5đ); bảo vệ nguồn nước, trồng cây chống sạt lở bờ sông (0,5đ).' }),
-                    makeQ(11, 4, 'M3', 1.5, 'Địa lí địa phương', 'Phát triển du lịch sinh thái bền vững', 'Vận dụng kiến thức nêu giải pháp phát triển du lịch xanh gắn với bảo vệ môi trường tại xã cù lao Mỹ Hòa Hưng.', 'Nêu thế mạnh tự nhiên để phát triển du lịch sinh thái tại xã cù lao Mỹ Hòa Hưng (tỉnh An Giang) và đề xuất 2 giải pháp bảo vệ môi trường sông nước gắn với du lịch.', { essayGuide: 'Nêu đúng thế mạnh (cù lao giữa sông Hậu, cảnh quan miệt vườn trong lành, khí hậu ôn hòa) (0,5đ); đề xuất 2 giải pháp bảo vệ môi trường thiết thực (không xả rác xuống sông, hạn chế nhựa dùng 1 lần, trồng cây xanh) (1,0đ).' })
                 ];
             }
             if (['Tin học', 'Công nghệ', 'Tin học và Công nghệ', 'Giáo dục công dân'].includes(subject)) {
