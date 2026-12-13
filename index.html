@@ -165,19 +165,45 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 1.5cm 1.5cm 1.5cm 2.2cm;
+                margin: 0 !important;
+                @top-left { content: none; }
+                @top-center { content: none; }
+                @top-right { content: none; }
+                @bottom-left { content: none; }
+                @bottom-center { content: none; }
+                @bottom-right { content: none; }
             }
-            body {
+            html, body {
                 background: #ffffff !important;
                 margin: 0 !important;
                 padding: 0 !important;
             }
-            #app-root, .modal-backdrop, .toast-container {
-                display: none !important;
-            }
+            .no-print { display: none !important; }
             #print-root {
                 display: block !important;
                 width: 100% !important;
+            }
+            table.print-frame-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                border: none !important;
+            }
+            table.print-frame-table thead { display: table-header-group; }
+            table.print-frame-table tfoot { display: table-footer-group; }
+            table.print-frame-table thead td.print-margin-top {
+                height: 1.5cm !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+            table.print-frame-table tfoot td.print-margin-bottom {
+                height: 1.5cm !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+            table.print-frame-table tbody td.print-content-cell {
+                padding: 0 1.5cm 0 2.2cm !important;
+                border: none !important;
+                vertical-align: top;
             }
             #print-root .a4-paper {
                 width: 100% !important;
@@ -185,17 +211,19 @@
                 padding: 0 !important;
                 margin: 0 !important;
                 box-shadow: none !important;
+                page-break-after: always;
             }
+            #print-root .a4-paper:last-child { page-break-after: auto; }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
     <!-- HỆ THỐNG THÔNG BÁO TOAST -->
-    <div id="toast-container" class="toast-container fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md"></div>
+    <div id="toast-container" class="no-print toast-container fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md"></div>
 
     <!-- TOÀN BỘ GIAO DIỆN ỨNG DỤNG -->
-    <div id="app-root" class="min-h-screen flex flex-col">
+    <div id="app-root" class="no-print min-h-screen flex flex-col">
 
         <!-- HEADER THƯƠNG HIỆU NHÀ TRƯỜNG (TÊN TRƯỜNG 1 DÒNG GỌN ĐẸP) -->
         <header class="bg-gradient-to-r from-[#09323d] via-[#0f4c5c] to-[#16697a] text-white shadow-lg border-b border-white/15">
@@ -907,7 +935,7 @@
     </div>
 
     <!-- MODAL CẤU HÌNH GEMINI API KEY -->
-    <div id="apikey-modal" class="modal-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div id="apikey-modal" class="no-print modal-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h3 class="text-sm sm:text-base font-extrabold text-[#0f4c5c] flex items-center gap-2">
@@ -942,7 +970,7 @@
     </div>
 
     <!-- MODAL XÁC NHẬN AN TOÀN KHI CÒN LỖI NGHIÊM TRỌNG -->
-    <div id="safety-confirm-modal" class="modal-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div id="safety-confirm-modal" class="no-print modal-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 border-t-4 border-rose-600">
             <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
@@ -961,7 +989,7 @@
     </div>
 
     <!-- MODAL XEM & XUẤT PHIẾU THẨM ĐỊNH ĐỀ KIỂM TRA ĐỊNH KỲ -->
-    <div id="appraisal-modal" class="modal-backdrop fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div id="appraisal-modal" class="no-print modal-backdrop fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-6">
         <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
             <div class="px-5 py-3.5 bg-[#0f4c5c] text-white flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
@@ -1346,16 +1374,38 @@
 
         window.onload = function() {
             if (window.lucide) lucide.createIcons();
-            loadSchoolProfile();
             updateApiKeyHeaderStatus();
+            loadSchoolProfile();
             loadDefaultCleanExam();
             runLayer1RuleEngine(false);
-            generateShuffledExams(false); // Tự động sinh mã đề ngay khi khởi động
             updateRightSidebar();
         };
 
+        // Tự động xóa tiêu đề trang web khi mở hộp thoại In/PDF để tránh trình duyệt chèn vào đầu trang
+        let _savedDocTitle = document.title;
+        window.addEventListener('beforeprint', () => {
+            _savedDocTitle = document.title;
+            document.title = '\u200B';
+        });
+        window.addEventListener('afterprint', () => {
+            document.title = _savedDocTitle;
+        });
+
+        function wrapContentInPrintFrame(innerHtml) {
+            return `
+                <table class="print-frame-table">
+                    <thead><tr><td class="print-margin-top"></td></tr></thead>
+                    <tfoot><tr><td class="print-margin-bottom"></td></tr></tfoot>
+                    <tbody><tr><td class="print-content-cell">${innerHtml}</td></tr></tbody>
+                </table>`;
+        }
+
         function getEffectiveApiKey() {
-            try { return (localStorage.getItem('nhc_gemini_api_key') || '').trim(); } catch (e) { return ''; }
+            try {
+                return (localStorage.getItem('nhc_gemini_api_key') || '').trim();
+            } catch (e) {
+                return '';
+            }
         }
 
         function updateApiKeyHeaderStatus() {
@@ -2864,12 +2914,11 @@ Hướng dẫn chấm: (10 + 6) x 4 : 2 = 32 cm².`;
         }
         function printAppraisalPDF() {
             try {
-                const printRoot = document.getElementById('print-root');
-                printRoot.innerHTML = `<div class="print-exam-page">${buildAppraisalHtml()}</div>`;
-                setTimeout(() => window.print(), 180);
+                document.getElementById('print-root').innerHTML = wrapContentInPrintFrame(buildAppraisalHtml());
+                setTimeout(() => window.print(), 150);
             } catch (err) {
                 console.error(err);
-                showToast('Lỗi in Phiếu thẩm định PDF: ' + err.message, 'error');
+                showToast('Lỗi in PDF phiếu thẩm định: ' + err.message, 'error');
             }
         }
 
@@ -3272,28 +3321,24 @@ Hướng dẫn chấm: (10 + 6) x 4 : 2 = 32 cm².`;
         function printAllExamsPDF() {
             try {
                 ensureGeneratedExams();
-                const printRoot = document.getElementById('print-root');
-                const pagesHtml = generatedExams
-                    .map(ex => `<div class="print-exam-page">${buildExamPageHtml(ex, false)}</div>`)
-                    .join('') + `<div class="print-exam-page">${buildMasterAnswerKeyHtml()}</div>`;
-                printRoot.innerHTML = pagesHtml;
-                setTimeout(() => window.print(), 180);
+                const allPagesHtml = generatedExams.map(ex => buildExamPageHtml(ex, false)).join('') + buildMasterAnswerKeyHtml();
+                document.getElementById('print-root').innerHTML = wrapContentInPrintFrame(allPagesHtml);
+                setTimeout(() => window.print(), 150);
             } catch (err) {
                 console.error(err);
-                showToast('Lỗi xuất PDF: ' + err.message, 'error');
+                showToast('Lỗi in PDF tất cả mã đề: ' + err.message, 'error');
             }
         }
 
         function printCurrentExamPDF() {
             try {
                 ensureGeneratedExams();
-                const printRoot = document.getElementById('print-root');
                 const showAns = document.getElementById('toggle-show-answers')?.checked ?? false;
                 const html = currentPreviewTab === 'ANSWER_KEY'
                     ? buildMasterAnswerKeyHtml()
                     : buildExamPageHtml(generatedExams[currentPreviewTab] || generatedExams[0], showAns);
-                printRoot.innerHTML = `<div class="print-exam-page">${html}</div>`;
-                setTimeout(() => window.print(), 180);
+                document.getElementById('print-root').innerHTML = wrapContentInPrintFrame(html);
+                setTimeout(() => window.print(), 150);
             } catch (err) {
                 console.error(err);
                 showToast('Lỗi in PDF mã đang xem: ' + err.message, 'error');
